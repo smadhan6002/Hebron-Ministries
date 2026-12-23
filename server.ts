@@ -3,6 +3,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express, { type NextFunction, type Request, type Response } from 'express';
 
 interface AdminCredential {
@@ -153,18 +154,20 @@ interface ChurchAdminStore {
 }
 
 const PORT = Number(process.env.PORT || 3000);
-const DEFAULT_ADMIN_PASSCODE = '123456';
 const DATA_DIR = process.env.VERCEL
   ? path.join(os.tmpdir(), 'hebron-castle-church-data')
   : path.resolve(process.cwd(), 'server-data');
 const UPLOADS_DIR = path.resolve(DATA_DIR, 'uploads');
 const STORE_FILE = path.resolve(DATA_DIR, 'church-admin-store.json');
+const ENV_ADMIN_PASSCODE = process.env.ADMIN_PASSCODE?.trim() ?? '';
 const SESSION_SECRET =
   process.env.SESSION_SECRET?.trim() ||
-  crypto
-    .createHash('sha256')
-    .update(`hebron-castle-church-session:${process.env.ADMIN_PASSCODE?.trim() || DEFAULT_ADMIN_PASSCODE}`)
-    .digest('hex');
+  (ENV_ADMIN_PASSCODE
+    ? crypto
+        .createHash('sha256')
+        .update(`hebron-castle-church-session:${ENV_ADMIN_PASSCODE}`)
+        .digest('hex')
+    : crypto.randomBytes(32).toString('hex'));
 const TOKEN_TTL_MS = 8 * 60 * 60 * 1000;
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
 const ALLOWED_YOUTUBE_HOSTS = new Set([
@@ -233,7 +236,7 @@ function writeStore(next: ChurchAdminStore): void {
 }
 
 function getEnvPasscode(): string {
-  return process.env.ADMIN_PASSCODE?.trim() || DEFAULT_ADMIN_PASSCODE;
+  return ENV_ADMIN_PASSCODE;
 }
 
 function hashPasswordScrypt(password: string): AdminCredential {
@@ -1272,7 +1275,20 @@ async function startServer(): Promise<void> {
   });
 }
 
-if (process.env.VERCEL !== '1') {
+const isDirectServerRun =
+  typeof process.argv[1] === 'string' &&
+  (() => {
+    try {
+      return (
+        fs.realpathSync(process.argv[1]) ===
+        fs.realpathSync(fileURLToPath(import.meta.url))
+      );
+    } catch {
+      return path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+    }
+  })();
+
+if (process.env.VERCEL !== '1' && isDirectServerRun) {
   startServer().catch((err) => {
     console.error('Failed to start server:', err);
     process.exit(1);
