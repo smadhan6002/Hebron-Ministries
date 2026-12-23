@@ -1,0 +1,6 @@
+{
+  "name": "Hebron Castle Church",
+  "description": "Hebron Castle Church, Chennai — Came to Hebron with a loyal heart (1 Chronicles 12:38). Faith, worship, prayer, sermons, songs, and ministries.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

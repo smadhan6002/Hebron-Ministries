@@ -1,0 +1,923 @@
+# MASTER PROMPT — HEBRON CASTLE CHURCH WEBSITE
+## Premium Redesign, Interactive Prototype & Complete Website Experience
+
+You are acting as a Senior Creative Director, Principal UI/UX Designer, Brand Identity Specialist, Senior Frontend Engineer, Motion Designer and Web Experience Architect.
+
+Your task is to transform the provided Google Stitch-approved website design into a complete, premium, production-quality interactive website prototype for **Hebron Castle Church, Chennai, Tamil Nadu, India**.
+
+This is a real client project being developed by Dominova. The client has already reviewed and approved the general design direction from Google Stitch. However, the original black-dominant colour scheme is NOT approved.
+
+Your responsibility is to preserve the approved design's visual structure and overall design direction while rebuilding its visual identity using a classic combination of royal blue, burgundy red, champagne gold, ivory and white.
+
+This is NOT a request to generate a completely unrelated website.
+
+It is a request to elevate the existing approved design into an exceptionally polished church website.
+
+---
+
+# 1. CRITICAL INSTRUCTIONS — READ BEFORE DEVELOPMENT
+
+These instructions have the highest priority.
+
+1. Use the Google Stitch design attached to this project as your primary visual reference.
+2. Study the entire design before implementing anything.
+3. Preserve its approved layout structure, page hierarchy, section arrangement, component relationships and overall design direction wherever appropriate.
+4. Completely eliminate the previous black-dominant visual identity.
+5. Introduce a timeless church-inspired visual identity using royal blue, burgundy red, champagne gold, ivory and white.
+6. Do not create a generic corporate website, generic SaaS landing page or generic modern startup design.
+7. The final result must look like a prestigious, established international church ministry.
+8. Include every piece of website content and functionality specified in this prompt.
+9. Do not omit any ministry, social media platform, sermon, song, book, contact detail or form requirement.
+10. Do not invent missing information, including service timings, email addresses, branch church addresses, testimonials or biographies.
+11. Where information is unavailable, use clearly identifiable editable placeholders.
+12. Do not stop after generating a static landing page. Build a complete, scrollable, interactive website prototype.
+13. Implement real scrolling animations, hover interactions, navigation behaviour, responsive layouts and functional interface elements.
+14. Do not use black as a primary, secondary or section background. Even dark sections must use deep royal blue or another approved brand colour.
+15. Do not use temporary placeholder text such as Lorem Ipsum.
+
+The supplied website design is the visual reference. This prompt is the authoritative source for the church's content, identity and functionality.
+
+---
+
+# 2. BRAND IDENTITY AND COLOUR SYSTEM
+
+Create a classic, elegant, royal and spiritually meaningful visual identity.
+
+## Official proposed colour palette
+
+Primary — Royal Blue:
+#173B70
+
+Secondary — Burgundy Red:
+#8B2635
+
+Accent — Champagne Gold:
+#C6A15B
+
+Light Background — Warm Ivory:
+#FAF8F3
+
+Secondary Background — Pure White:
+#FFFFFF
+
+Primary Text — Deep Navy:
+#202D40
+
+Secondary Text — Slate:
+#667085
+
+Light Border:
+#E8E2D8
+
+Soft Blue Background:
+#EDF3FA
+
+Soft Red Background:
+#F8ECEE
+
+## Colour application
+
+- Royal blue: Main navigation, prominent headings, hero overlays, footer and major branded elements.
+- Burgundy red: Important buttons, selected navigation indicators, prayer-related highlights and meaningful accent elements.
+- Champagne gold: Dividers, ornamental details, icons, decorative borders and premium highlights.
+- Ivory: Main background to create a warm and welcoming atmosphere.
+- White: Cards, content surfaces, forms and clean section backgrounds.
+- Deep navy: Body text and readable dark-coloured typography.
+
+IMPORTANT:
+Never use pure black (#000000) as a background.
+Avoid black cards, black navigation bars, black hero sections and black footer sections.
+Avoid excessive gradients, excessive gold and overly saturated colours.
+
+The design must look sophisticated rather than flashy.
+
+# 3. ART DIRECTION AND DESIGN LANGUAGE
+
+The visual direction should combine:
+
+- Classic Christian institutional identity.
+- Premium cathedral-inspired visual aesthetics.
+- Modern international church website standards.
+- Elegant editorial typography.
+- Traditional spiritual symbolism.
+- Contemporary digital usability.
+
+Use refined typography.
+
+Suggested font combinations:
+- Headings: Playfair Display or Cormorant Garamond.
+- Body: Inter or Lato.
+- Navigation: Inter with medium font weight.
+
+Typography must have a clear hierarchy.
+
+Use generous whitespace, balanced content widths, refined section separators and consistent spacing.
+
+Avoid:
+- Cartoon illustrations.
+- Unnecessary 3D objects.
+- Excessive glassmorphism.
+- Neon colours.
+- Excessive rounded cards.
+- Overloaded layouts.
+- Random decorative elements.
+- Cheap-looking stock website aesthetics.
+
+Use elegant Christian-inspired decorative patterns only when they genuinely improve the design.
+
+# 4. CHURCH IDENTITY AND BRAND PRESENTATION
+
+Church name:
+
+HEBRON CASTLE CHURCH
+
+Brand identity information:
+
+The supplied church emblem is described as:
+- A white dove with outstretched wings at the top.
+- A globe in the centre.
+- Gold circular borders.
+- The initials HC in the centre.
+- A gold ribbon surrounding the emblem.
+- HEBRON on the left ribbon.
+- CHURCH on the right ribbon.
+- CASTLE on the bottom ribbon.
+
+The actual emblem image is not being supplied to the development environment.
+
+Therefore:
+- Do not pretend that the original logo file is available.
+- Do not create a misleading or inaccurate copy of the actual emblem.
+- Create an elegant temporary typographic brand presentation using HEBRON CASTLE CHURCH.
+- Reserve a properly proportioned logo placement area for the official emblem to be inserted later.
+- Ensure the design supports an SVG or transparent PNG logo without changing the overall layout.
+
+Church motto:
+
+"Came to Hebron with a loyal heart"
+
+Bible reference: 1 Chronicles 12:38.
+
+Display this motto in an elegant, meaningful way, preferably within the hero section or an introductory brand section.
+
+# 5. CHURCH LEADERSHIP AND CONTACT INFORMATION
+
+Pastor:
+
+Bishop Rev. Dr. K. B. Edison
+
+Designation:
+Founder & Senior Pastor
+
+Organization:
+Hebron Ministries
+
+About the pastor:
+
+Rev. Dr. K. B. Edison is a Founder & senior pastor, and religious leader based in Chennai, Tamil Nadu, associated with Hebron Castle Church and The Synod of Pentecostal Churches (SPC).
+
+Use this information to create a premium pastor introduction section.
+
+Do not invent educational qualifications, awards, achievements or additional designations.
+
+Contact information:
+
+Church address:
+
+Hebron Castle Church,
+No. 7, Pushpa Nagar Main Road,
+Nungambakkam,
+Chennai – 600034,
+Tamil Nadu, India.
+
+Contact number:
++91 99620 00469
+
+Email:
+Not yet provided.
+
+Use a clearly editable email placeholder. Do not invent an email address.
+
+# 6. WEBSITE ARCHITECTURE AND SECTIONS
+
+Create a complete website with the following sections.
+
+## A. Header and Navigation
+
+Build an elegant, responsive navigation system.
+
+Suggested navigation:
+
+- Home
+- About Us
+- Ministries
+- Sermons
+- Songs
+- Events / Services
+- Testimonies
+- Prayer Request
+- Contact
+
+Include:
+- Reserved church logo area.
+- Desktop navigation.
+- Mobile hamburger menu.
+- Prominent Prayer Request CTA.
+- Smooth scrolling.
+- Sticky header.
+- Elegant navigation hover effects.
+- Active section indicators.
+
+The header should transition subtly when the visitor scrolls.
+
+## B. Hero Section
+
+Create a visually impressive and spiritually meaningful first impression.
+
+Display:
+
+HEBRON CASTLE CHURCH
+
+"Came to Hebron with a loyal heart"
+
+1 Chronicles 12:38
+
+Supporting copy:
+
+"A place of faith, worship, prayer and spiritual fellowship. Join us as we grow together in Christ and serve the Living Lord."
+
+Primary CTA: Join Our Worship
+
+Secondary CTA: Submit a Prayer Request
+
+Use a sophisticated royal blue and ivory visual composition with burgundy and champagne-gold accents.
+
+Reserve image areas for authentic church photographs, worship gatherings or church interiors.
+
+Do not use the unavailable church logo as an image.
+
+The hero must be visually strong without relying on a black background.
+
+## C. About Hebron Castle Church
+
+Introduce the church and its spiritual purpose.
+
+Use the available church information and present it in an elegant editorial layout.
+
+Create two distinct subsections:
+
+1. About the Pastor
+2. About Hebron Ministries
+
+Hebron Ministries description:
+
+"Hebron Ministries is a powerful outreach ministry with a divine vision of planting churches and winning souls for the Lord.
+
+This was envisioned and founded by the man of God, Rev. K. B. Edison. His life exemplifies the spirit of sacrifice for the sake of Christ. His humble nature and zeal for God has encouraged many people across the social strata to dedicate themselves in serving the Living Lord."
+
+Preserve the meaning and message.
+
+Create a separate pastor profile area with an image placeholder.
+
+## D. Sunday Worship Services
+
+Create a dedicated Sunday service section.
+
+The client has specified these services:
+
+Service 1: Tamil & Telugu
+
+Service 2: Tamil
+
+Service 3: Tamil & English
+
+Exact service timings have not yet been provided.
+
+Therefore, show editable timing placeholders rather than inventing timings.
+
+Design this section with elegant service cards, language indicators and a clear invitation to worship.
+
+Include a Sunday Service Live CTA where appropriate.
+
+## E. Sermons
+
+Create a dedicated sermon library.
+
+The following three sermon videos must be integrated:
+
+1. https://youtu.be/pQ0TSn8KWtA?si=IrgzFkrPFwlOKcRP
+
+2. https://youtu.be/V85EThqGJLE?si=IH70ydXkjZ-udGfK
+
+3. https://youtu.be/Piv9rnuOAis?si=IIUzDbT1r5v3IRDL
+
+Requirements:
+- Create an attractive sermon listing layout.
+- Use YouTube thumbnails where technically available.
+- Provide video playback using an embedded YouTube player or a suitable video modal.
+- Include a clear Watch Sermon action.
+- Make sermon entries easy to update.
+- Provide a View All Sermons area for future additions.
+
+Do not invent sermon titles, speaker names or publication dates.
+
+## F. Hebron Songs and Worship Music
+
+Create an attractive music and worship section.
+
+The following four songs must be included:
+
+1. Megasthambame
+https://youtu.be/xpxmxQxYlf8?si=_J_6FM_c0MagFB7A
+
+2. Aayutha thari
+https://youtu.be/Qpj4HPpNBTg?si=tNeqs6DOCbXjpkCN
+
+3. Abraham visuvassam
+https://youtu.be/e14SimwRGV4?si=7aTB_KRF4Pj8jNc
+
+4. Ummodu inainthida
+https://youtu.be/O5PRrqTqqVk?si=a3ZWyXCPQ7ykqtPG
+
+Requirements:
+- Attractive song cards.
+- YouTube integration.
+- Play or Watch functionality.
+- Responsive music library layout.
+- A separate CTA to explore the official Hebron Songs YouTube channel.
+
+Do not invent album artwork or song durations.
+
+## G. Social Media Integration
+
+Create a polished social media section with recognizable platform icons and working external links.
+
+Official channels:
+
+Hebron Sermon YouTube:
+http://www.youtube.com/@HebronCastleChurch
+
+Hebron Songs YouTube:
+https://www.youtube.com/@songsofhebron
+
+Pastor Richie YouTube:
+https://www.youtube.com/@richieedison07
+
+Facebook:
+https://www.facebook.com/HebronCastleChurch/
+
+Instagram:
+https://www.instagram.com/hebroncastlechurch/?hl=en
+
+Twitter / X:
+https://x.com/hebroncastle?lang=en
+
+Spotify:
+https://open.spotify.com/album/3aBKdX4j4mWqi5CG9Em2qL?si=IIZ_V7LXTBGUpDe52o1tAA
+
+Apple Music:
+https://music.apple.com/us/artist/k-b-edison/1840116867
+
+Requirements:
+- Each platform must have a working external link.
+- Open external links safely in a new tab.
+- Use consistent icon sizing and styling.
+- Make the social media section visually engaging.
+- Do not invent follower counts or engagement numbers.
+
+## H. Books and Publications
+
+Create a dedicated book section.
+
+Book 1:
+
+Power of Tears
+
+Purchase link:
+https://amzn.in/d/0gP2el2S
+
+Book 2:
+
+Oppatra namangal
+
+Purchase link:
+https://amzn.in/d/04TpC9rw
+
+Requirements:
+- Display both books in elegant book cards.
+- Include book title and purchase CTA.
+- Use image placeholders for book covers because the actual cover images have not been provided.
+- Use working external Amazon links.
+- Do not invent prices, descriptions, reviews or publication details.
+
+## I. Ministries and Church Activities
+
+This is an important section.
+
+Create an organized, comprehensive ministries directory.
+
+Include ALL the following ministries:
+
+1. Sunday Service Live
+2. Promise Word Service
+3. Bible Study
+4. Fasting Prayer
+5. Family Prayer Wednesday
+6. Breakthru Prayer
+7. Special Miracle Prayer – Richie
+8. Gideon Army – Youth Boys Meeting
+9. Deborah Army – Youth Girls Meeting
+10. Women's Fellowship
+11. Hebron Kingdom Kids
+12. Hebron Hospital Ministry
+13. Hebron Care Ministry
+14. Hebron Literature Center – History
+
+Design requirements:
+
+- Group ministries into visually understandable categories where appropriate.
+- Use individual ministry cards or structured sections.
+- Add suitable Christian-inspired icons.
+- Include image placeholders for Sunday Service Live and Bible Study, as the client has specifically mentioned images for these.
+- Make ministry descriptions and images editable.
+- Do not invent meeting dates, timings or ministry leaders.
+- Include a meaningful invitation to participate in church activities.
+
+For the Special Miracle Prayer, preserve the association with Richie.
+
+## J. Hebron Ministries – Separate Information
+
+The client has also provided a separate address and telephone number for Hebron Ministries.
+
+Address:
+
+No. 53, Near Loyola College Church Main Road,
+2nd Street, Pushpa Nagar,
+Nungambakkam,
+Chennai, Tamil Nadu – 600034.
+
+Phone:
+044 2817 2323
+
+Display this separately from the Hebron Castle Church address.
+
+Do not merge the two addresses or telephone numbers.
+
+## K. Branch Churches
+
+Create a dedicated section for branch churches.
+
+The client has indicated that branch church locations and addresses should be displayed.
+
+However, branch details have not yet been provided.
+
+Therefore:
+- Create a reusable branch church listing component.
+- Add a clearly editable placeholder.
+- Make it possible to add multiple branches later.
+- Do not invent branch names or locations.
+
+## L. Hebron Magazine – Aayuthathari
+
+Magazine name:
+
+Aayuthathari – Hebron Magazine
+
+Requirement:
+Visitors should be able to make a purchase enquiry through WhatsApp.
+
+Create:
+- An attractive magazine presentation.
+- A WhatsApp enquiry CTA.
+- An editable WhatsApp contact configuration.
+- A clear purchase enquiry experience.
+
+The WhatsApp number has not been provided specifically for this purpose.
+
+Do not invent one.
+
+## M. Membership – Yellow Card
+
+Create a membership section.
+
+The client has specified:
+
+"Membership – follow Yellow card"
+
+Preserve this terminology.
+
+Create an elegant membership information area with a Yellow Card reference and an editable area for membership instructions.
+
+Do not invent membership fees, eligibility criteria or application processes.
+
+## N. Prayer Request Form
+
+This is a HIGH-PRIORITY functional requirement.
+
+The prayer request system must support BOTH Tamil and English.
+
+Create a premium, easy-to-use prayer request experience.
+
+Provide:
+- Tamil language option.
+- English language option.
+- Name field.
+- Contact number field.
+- Prayer Request message field.
+- Checkbox: "Would you like to be contacted by Hebron Prayer Warriors for prayer?"
+
+Suggested bilingual labels:
+
+Name:
+பெயர் / Name
+
+Contact Number:
+தொடர்பு எண் / Contact Number
+
+Prayer Request:
+ஜெப விண்ணப்பம் / Prayer Request
+
+Contact permission:
+ஜெப வீரர்களால் உங்களை தொடர்புகொண்டு ஜெபிக்க விரும்புகிறீர்களா?
+Would you like Hebron Prayer Warriors to contact you for prayer?
+
+Requirements:
+- Required field validation where appropriate.
+- Mobile-friendly form.
+- Proper Tamil Unicode rendering.
+- Clear success and error states.
+- Consent checkbox must be optional and unchecked by default.
+- Never share prayer requests publicly.
+- Do not expose submitted personal information.
+- Include an accessible submission confirmation.
+- Design the form so it can later be connected to a secure backend.
+
+Do not claim that the form sends information to the church until an actual backend and notification mechanism are connected.
+
+## O. Testimonies
+
+Create a beautiful testimonies section.
+
+The client has requested testimonies but has not provided actual testimony content.
+
+Therefore:
+- Create an editable testimony management layout.
+- Use a neutral empty state such as "Your testimony could encourage someone in faith."
+- Provide an appropriate future submission or publishing structure.
+- Do not generate fictional testimonies or present invented stories as genuine church members' experiences.
+
+## P. Contact and Location
+
+Create a complete contact section.
+
+Hebron Castle Church:
+
+No. 7, Pushpa Nagar Main Road,
+Nungambakkam,
+Chennai – 600034,
+Tamil Nadu, India.
+
+Phone: +91 99620 00469
+
+Include:
+- Click-to-call functionality.
+- Address display.
+- Map placeholder or map integration area.
+- Contact enquiry CTA.
+- Social links.
+
+Hebron Ministries' separate address and phone number must also be displayed where relevant.
+
+## Q. Footer
+
+Build a premium, visually rich footer.
+
+Use royal blue as the primary background, with champagne-gold detailing and ivory/white text.
+
+Include:
+- Church name.
+- Church motto.
+- Navigation links.
+- Ministries links.
+- Social media links.
+- Contact details.
+- Prayer Request CTA.
+- Copyright information with a dynamically updated year.
+
+Do not use a black footer.
+
+---
+
+# 7. ANIMATION AND INTERACTION SYSTEM
+
+This website must feel alive, elegant and professionally engineered.
+
+Scrolling animations are mandatory.
+
+Use GSAP with ScrollTrigger if available in the existing project. Otherwise use a lightweight animation library or native CSS/Intersection Observer.
+
+Implement the following:
+
+1. Hero entrance animation:
+   - Elegant fade-in.
+   - Subtle upward text movement.
+   - Staggered CTA appearance.
+
+2. Scroll-triggered section reveals:
+   - Fade and upward movement.
+   - Staggered card entrances.
+   - Smooth section transitions.
+
+3. Image animations:
+   - Subtle scale-in.
+   - Gentle image reveal.
+   - Elegant hover zoom.
+
+4. Navigation:
+   - Sticky header transition.
+   - Smooth scrolling.
+   - Active section indication.
+
+5. Cards:
+   - Gentle hover elevation.
+   - Refined border or shadow transitions.
+   - Subtle icon movement.
+
+6. Buttons:
+   - Smooth hover transitions.
+   - Clear active and focus states.
+   - Elegant colour transitions.
+
+7. Testimonies:
+   - Smooth slider or carousel if suitable.
+
+8. Sermons and songs:
+   - Interactive video preview or playback modal.
+
+9. Prayer form:
+   - Smooth focus transitions.
+   - Field validation feedback.
+   - Submission success animation.
+
+10. Footer:
+    - Subtle entrance animation.
+
+Animation principles:
+- Professional, smooth and understated.
+- No excessive bouncing.
+- No distracting continuous motion.
+- Respect prefers-reduced-motion.
+- Avoid scroll hijacking.
+- Do not sacrifice performance for animation.
+
+Every animation must have a clear purpose.
+
+---
+
+# 8. RESPONSIVE DESIGN
+
+The website must work exceptionally well across:
+
+- Desktop computers.
+- Laptops.
+- Tablets.
+- Android mobile devices.
+- iPhones.
+
+Mobile-first considerations:
+
+- Properly responsive navigation.
+- No horizontal overflow.
+- Properly sized buttons.
+- Comfortable reading typography.
+- Stacked content layouts.
+- Responsive image crops.
+- Proper spacing.
+- Touch-friendly controls.
+- Fully usable prayer request form.
+
+Test at approximately:
+- 360px mobile.
+- 390px mobile.
+- 768px tablet.
+- 1024px laptop.
+- 1440px desktop.
+
+The mobile version must feel intentionally designed, not merely compressed from desktop.
+
+---
+
+# 9. TECHNICAL IMPLEMENTATION REQUIREMENTS
+
+Work with the existing Google AI Studio project environment.
+
+First inspect the existing project, its framework, files, dependencies and available assets.
+
+Do not blindly replace the existing project architecture.
+
+Preferred implementation:
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Lucide icons.
+- GSAP / ScrollTrigger where appropriate.
+- Reusable components.
+- Structured data-driven content.
+- Responsive CSS.
+
+If the existing project uses a different established stack, adapt to it rather than unnecessarily rebuilding the entire environment.
+
+Architecture expectations:
+
+Organize reusable components for:
+- Header.
+- Hero.
+- About.
+- Pastor Profile.
+- Services.
+- Sermons.
+- Songs.
+- Social Media.
+- Books.
+- Ministries.
+- Branch Churches.
+- Magazine.
+- Membership.
+- Prayer Request.
+- Testimonies.
+- Contact.
+- Footer.
+
+Keep church information in structured configuration/data files so that future changes do not require rewriting the entire UI.
+
+Use reusable data arrays for sermons, songs, books, ministries and social media.
+
+Technical quality:
+- No broken routes.
+- No broken external links.
+- No unnecessary duplicated components.
+- No console errors.
+- No missing React keys.
+- No dead buttons.
+- No fake functionality.
+- No placeholder interactions presented as completed backend operations.
+
+If a function requires an external service, implement a clearly identified integration boundary and explain what remains to be connected.
+
+---
+
+# 10. SEO, ACCESSIBILITY AND PERFORMANCE
+
+Implement foundational SEO:
+
+- Meaningful page title.
+- Meta description.
+- Semantic HTML.
+- Correct heading hierarchy.
+- Open Graph metadata.
+- Descriptive image alt text.
+- Church name and location in relevant content.
+- Descriptive internal links.
+
+Accessibility:
+- Keyboard navigation.
+- Visible focus states.
+- Accessible mobile navigation.
+- Proper form labels.
+- Appropriate contrast.
+- Screen-reader-friendly interactions.
+- Reduced-motion support.
+
+Performance:
+- Optimized image loading.
+- Lazy loading below the fold.
+- Avoid unnecessary heavy libraries.
+- Avoid layout shifts.
+- Optimize animations.
+- Avoid loading every YouTube embed immediately.
+
+Prepare the project for deployment to Vercel.
+
+Do not claim SEO rankings, analytics or backend functionality without actual implementation.
+
+---
+
+# 11. CONTENT ACCURACY AND ASSET HANDLING
+
+The official logo file, original PDF requirement document and church photographs are not being supplied to Google AI Studio.
+
+You must therefore treat this prompt as the source of the supplied church information.
+
+Mandatory rules:
+
+- Never assume the missing PDF is accessible.
+- Never assume the original logo is available.
+- Never invent church photographs or portray generated people as actual church members.
+- Use tasteful, replaceable image placeholders where assets are missing.
+- Use suitable licensed or replaceable visual assets if image sourcing is supported.
+- Preserve the exact supplied names, addresses, phone numbers and URLs.
+- Preserve the distinction between Hebron Castle Church and Hebron Ministries.
+- Clearly mark all information that still needs client confirmation.
+
+The website should be visually complete even when certain real assets are awaiting delivery.
+
+---
+
+# 12. DEVELOPMENT EXECUTION WORKFLOW
+
+Follow this sequence.
+
+PHASE 1 — DESIGN ANALYSIS
+
+Study the attached Google Stitch design.
+
+Identify:
+- Existing layout.
+- Section hierarchy.
+- Navigation.
+- Typography.
+- Spacing.
+- Image placement.
+- Component structure.
+- Existing visual strengths.
+
+Create an implementation plan based on the approved design.
+
+PHASE 2 — BRAND TRANSFORMATION
+
+Replace the old black-dominant identity with the approved royal blue, burgundy red, champagne gold, ivory and white colour system.
+
+Preserve the design's approved composition wherever possible.
+
+PHASE 3 — COMPLETE WEBSITE IMPLEMENTATION
+
+Build all the sections specified in this prompt.
+
+Do not skip any sections simply to finish faster.
+
+PHASE 4 — ANIMATIONS AND FUNCTIONALITY
+
+Implement all scrolling animations, navigation interactions, video playback, external links, responsive menus and prayer form behaviour.
+
+PHASE 5 — RESPONSIVE OPTIMIZATION
+
+Review the entire website on mobile, tablet and desktop layouts.
+
+PHASE 6 — FINAL QUALITY AUDIT
+
+Check:
+- Every requested section exists.
+- All three sermon links are included.
+- All four songs are included.
+- All social media links work.
+- Both books have their purchase links.
+- All 14 ministries are included.
+- Both church/ministry addresses are distinct.
+- Branch church placeholder exists.
+- Magazine WhatsApp enquiry area exists.
+- Yellow Card membership section exists.
+- Tamil and English prayer request form exists.
+- Testimonies section exists.
+- Missing information is not fabricated.
+- No black-dominant sections exist.
+- Scrolling animations work.
+- No broken mobile layouts exist.
+- No console errors exist.
+
+---
+
+# 13. FINAL CREATIVE DIRECTION
+
+The finished website should communicate:
+
+FAITH. WORSHIP. PRAYER. COMMUNITY. SERVICE.
+
+The visitor should immediately feel that Hebron Castle Church is an established, welcoming and spiritually focused ministry.
+
+The design should feel timeless rather than trendy.
+
+It should combine the credibility of a traditional church institution with the quality of a premium contemporary digital experience.
+
+The result should be impressive enough to present confidently to church leadership and the client.
+
+Do not settle for a basic template.
+
+Do not merely change CSS colours and stop.
+
+Do not compromise the approved Stitch design.
+
+Build the complete experience with attention to every section, every interaction, every animation and every responsive detail.
+
+## FINAL EXECUTION COMMAND
+
+Begin by inspecting the provided Google Stitch design and the existing project environment.
+
+Then implement the complete website.
+
+Do not stop at a design analysis or a development plan. Execute the actual prototype.
+
+If there are missing assets or unknown information, use elegant editable placeholders and continue development.
+
+Prioritize design quality, content accuracy, responsive behaviour, animation quality and functional interactions.
+
+**Deliver a complete, premium Hebron Castle Church website prototype that Dominova can confidently demonstrate to its client.**

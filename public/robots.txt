@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin-login
+Disallow: /api/
+Disallow: /uploads/
+
+Sitemap: https://hebronministriesorg.vercel.app/sitemap.xml
