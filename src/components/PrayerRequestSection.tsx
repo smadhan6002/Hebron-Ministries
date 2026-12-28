@@ -212,15 +212,15 @@ export function PrayerRequestSection({ inMinistries = false }: PrayerRequestSect
       id="prayer-request"
       className={`py-10 transition-colors duration-200 sm:py-14 ${
         inMinistries
-          ? 'border-t border-slate-200/80 bg-[#F8FAFC]/55 dark:border-[#F4B41A]/20 dark:bg-[#09193D]'
-          : 'bg-[#FFFFFF] dark:bg-[#0B1E47]'
+          ? 'border-t border-[#8B1E3F]/15 bg-[#FCF8F9] dark:border-[#D4AF65]/20 dark:bg-[#10091A]'
+          : 'bg-[#FFFFFF] dark:bg-[#10091A]'
       }`}
     >
       <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
         <Reveal>
-          <div className="overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-[0_20px_50px_-20px_rgba(11,30,71,0.14)] dark:border-[#F4B41A]/25 dark:bg-[#10285A]">
+          <div className="overflow-hidden rounded-3xl border border-[#8B1E3F]/15 bg-white shadow-[0_20px_50px_-20px_rgba(16,9,26,0.14)] dark:border-[#D4AF65]/25 dark:bg-[#1B102C]">
             {/* Sanctuary Prayer Altar Visual Strip */}
-            <div className="relative h-48 overflow-hidden bg-[#0B1E47] sm:h-56">
+            <div className="relative h-48 overflow-hidden bg-[#10091A] sm:h-56">
               {!altarImgFailed ? (
                 <img
                   src={SANCTUARY_VISUALS.prayerAltar.src}
@@ -492,7 +492,7 @@ export function PrayerRequestSection({ inMinistries = false }: PrayerRequestSect
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#F4B41A] px-7 py-3 font-tamil text-sm font-bold text-[#0B1E47] shadow-sm shadow-amber-900/15 transition-all duration-200 ease-editorial hover:bg-[#E0A10C] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+                      className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#8B1E3F] px-7 py-3 font-tamil text-sm font-bold text-white shadow-sm transition-all duration-200 ease-editorial hover:bg-[#9B1C31] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#D4AF65] dark:text-[#10091A] dark:hover:bg-[#e3c179]"
                     >
                       <Send className="h-4 w-4" aria-hidden="true" />
                       <span>{submitting ? copy.submittingBtn : copy.submitBtn}</span>

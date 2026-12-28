@@ -132,6 +132,33 @@ export function PrayerRequestsAdminPanel({
     }
   };
 
+  const handleQuickPrayerStatus = async (
+    id: string,
+    status: PrayerRequestStatus
+  ) => {
+    if (saving) return;
+    setActionError('');
+    setActionSuccess('');
+    setSaving(true);
+    try {
+      await onUpdate(id, { status });
+      if (selectedId === id) {
+        setEditStatus(status);
+      }
+      setActionSuccess(
+        t(`Prayer request marked as ${status}.`, 'ஜெப விண்ணப்ப நிலை புதுப்பிக்கப்பட்டது.')
+      );
+    } catch (err) {
+      setActionError(
+        err instanceof Error
+          ? err.message
+          : t('Could not update prayer request status.', 'நிலையைப் புதுப்பிக்க முடியவில்லை.')
+      );
+    } finally {
+      setSaving(false);
+    }
+  };
+
   const handleDelete = async (id: string) => {
     if (deletingId) return;
     setActionError('');
@@ -299,11 +326,31 @@ export function PrayerRequestsAdminPanel({
                     </p>
                   </div>
 
-                  <div className="flex shrink-0 items-center gap-2 self-end sm:self-start">
+                  <div className="flex shrink-0 flex-wrap items-center gap-1.5 self-end sm:self-start">
+                    {item.status === 'new' && (
+                      <button
+                        type="button"
+                        disabled={saving}
+                        onClick={() => void handleQuickPrayerStatus(item.id, 'read')}
+                        className="inline-flex h-8 items-center rounded-lg border border-blue-200 bg-blue-50 px-2.5 font-tamil text-[11px] font-semibold text-blue-800 transition-colors hover:bg-blue-100 disabled:opacity-60 dark:border-blue-400/35 dark:bg-blue-950/40 dark:text-blue-200"
+                      >
+                        {t('Mark Reviewed', 'பார்க்கப்பட்டது')}
+                      </button>
+                    )}
+                    {item.status !== 'completed' && (
+                      <button
+                        type="button"
+                        disabled={saving}
+                        onClick={() => void handleQuickPrayerStatus(item.id, 'completed')}
+                        className="inline-flex h-8 items-center rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 font-tamil text-[11px] font-semibold text-emerald-800 transition-colors hover:bg-emerald-100 disabled:opacity-60 dark:border-emerald-500/35 dark:bg-emerald-950/40 dark:text-emerald-200"
+                      >
+                        {t('Complete', 'முடிந்தது')}
+                      </button>
+                    )}
                     <button
                       type="button"
                       onClick={() => openDetails(item)}
-                      className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 font-tamil text-xs font-semibold text-[#0B1E47] transition-colors hover:border-[#F4B41A] hover:text-[#1B5CE6] dark:border-[#F4B41A]/30 dark:bg-[#0B1E47] dark:text-slate-200"
+                      className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 font-tamil text-xs font-semibold text-[#10091A] transition-colors hover:border-[#D4AF65] hover:text-[#8B1E3F] dark:border-[#D4AF65]/30 dark:bg-[#10091A] dark:text-slate-200"
                     >
                       <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>{t('View', 'காண்க')}</span>
@@ -545,6 +592,36 @@ export function MembershipApplicationsAdminPanel({
     }
   };
 
+  const handleQuickMembershipStatus = async (
+    id: string,
+    status: MembershipApplicationStatus
+  ) => {
+    if (saving) return;
+    setActionError('');
+    setActionSuccess('');
+    setSaving(true);
+    try {
+      await onUpdate(id, { status });
+      if (selectedId === id) {
+        setEditStatus(status);
+      }
+      setActionSuccess(
+        t(
+          `Application marked as ${status}.`,
+          'விண்ணப்ப நிலை வெற்றிகரமாக மாற்றப்பட்டது.'
+        )
+      );
+    } catch (err) {
+      setActionError(
+        err instanceof Error
+          ? err.message
+          : t('Could not update application status.', 'நிலையைப் புதுப்பிக்க முடியவில்லை.')
+      );
+    } finally {
+      setSaving(false);
+    }
+  };
+
   const handleDelete = async (id: string) => {
     if (deletingId) return;
     setActionError('');
@@ -723,11 +800,41 @@ export function MembershipApplicationsAdminPanel({
                     </p>
                   </div>
 
-                  <div className="flex shrink-0 items-center gap-2 self-end sm:self-start">
+                  <div className="flex shrink-0 flex-wrap items-center gap-1.5 self-end sm:self-start">
+                    {item.status === 'new' && (
+                      <button
+                        type="button"
+                        disabled={saving}
+                        onClick={() => void handleQuickMembershipStatus(item.id, 'reviewed')}
+                        className="inline-flex h-8 items-center rounded-lg border border-blue-200 bg-blue-50 px-2.5 font-tamil text-[11px] font-semibold text-blue-800 transition-colors hover:bg-blue-100 disabled:opacity-60 dark:border-blue-400/35 dark:bg-blue-950/40 dark:text-blue-200"
+                      >
+                        {t('Review', 'பரிசீலி')}
+                      </button>
+                    )}
+                    {item.status !== 'approved' && (
+                      <button
+                        type="button"
+                        disabled={saving}
+                        onClick={() => void handleQuickMembershipStatus(item.id, 'approved')}
+                        className="inline-flex h-8 items-center rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 font-tamil text-[11px] font-semibold text-emerald-800 transition-colors hover:bg-emerald-100 disabled:opacity-60 dark:border-emerald-500/35 dark:bg-emerald-950/40 dark:text-emerald-200"
+                      >
+                        {t('Approve', 'ஒப்புதல்')}
+                      </button>
+                    )}
+                    {item.status !== 'rejected' && (
+                      <button
+                        type="button"
+                        disabled={saving}
+                        onClick={() => void handleQuickMembershipStatus(item.id, 'rejected')}
+                        className="inline-flex h-8 items-center rounded-lg border border-rose-200 bg-rose-50 px-2.5 font-tamil text-[11px] font-semibold text-rose-800 transition-colors hover:bg-rose-100 disabled:opacity-60 dark:border-rose-500/35 dark:bg-rose-950/40 dark:text-rose-200"
+                      >
+                        {t('Reject', 'நிராகரி')}
+                      </button>
+                    )}
                     <button
                       type="button"
                       onClick={() => openDetails(item)}
-                      className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 font-tamil text-xs font-semibold text-[#0B1E47] transition-colors hover:border-[#F4B41A] hover:text-[#1B5CE6] dark:border-[#F4B41A]/30 dark:bg-[#0B1E47] dark:text-slate-200"
+                      className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 font-tamil text-xs font-semibold text-[#10091A] transition-colors hover:border-[#D4AF65] hover:text-[#8B1E3F] dark:border-[#D4AF65]/30 dark:bg-[#10091A] dark:text-slate-200"
                     >
                       <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>{t('Details', 'விவரம்')}</span>

@@ -42,20 +42,20 @@ export function TestimoniesSection({ isMainPage = false }: TestimoniesSectionPro
   return (
     <section
       id="testimonies"
-      className="border-t border-slate-200/80 bg-[#FFFFFF] py-10 transition-colors duration-200 sm:py-14 dark:border-[#F4B41A]/20 dark:bg-[#0B1E47]"
+      className="border-t border-[#8B1E3F]/15 bg-[#FFFFFF] py-10 transition-colors duration-200 sm:py-14 dark:border-[#D4AF65]/20 dark:bg-[#10091A]"
     >
       <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
         <Reveal>
           <div className="text-center">
-            <p className="font-tamil text-xs font-semibold tracking-[0.18em] text-[#1B5CE6] uppercase dark:text-[#F4B41A]">
+            <p className="font-tamil text-xs font-semibold tracking-[0.18em] text-[#8B1E3F] uppercase dark:text-[#D4AF65]">
               {t('Faith & Praise Reports', 'விசுவாசம் & துதி அறிக்கைகள்')}
             </p>
             {isMainPage ? (
-              <h1 className="mt-2 font-tamil font-display text-3xl font-bold tracking-tight text-[#0B1E47] [text-wrap:balance] sm:text-4xl dark:text-white">
+              <h1 className="mt-2 font-tamil font-display text-3xl font-bold tracking-tight text-[#10091A] [text-wrap:balance] sm:text-4xl dark:text-white">
                 {siteSettings.testimoniesHeading || t('Testimonies', 'சாட்சிகள்')}
               </h1>
             ) : (
-              <h2 className="mt-2 font-tamil font-display text-3xl font-bold tracking-tight text-[#0B1E47] [text-wrap:balance] sm:text-4xl dark:text-white">
+              <h2 className="mt-2 font-tamil font-display text-3xl font-bold tracking-tight text-[#10091A] [text-wrap:balance] sm:text-4xl dark:text-white">
                 {siteSettings.testimoniesHeading || t('Testimonies', 'சாட்சிகள்')}
               </h2>
             )}
@@ -67,20 +67,20 @@ export function TestimoniesSection({ isMainPage = false }: TestimoniesSectionPro
           {cards.map((item) => (
             <article
               key={item.id}
-              className="flex h-full flex-col justify-between rounded-3xl border border-slate-200/90 bg-[#F8FAFC]/70 p-6 shadow-sm transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#F4B41A] hover:shadow-md sm:p-7 dark:border-[#F4B41A]/20 dark:bg-[#10285A]"
+              className="flex h-full flex-col justify-between rounded-3xl border border-[#8B1E3F]/15 bg-[#FCF8F9] p-6 shadow-sm transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#8B1E3F] hover:shadow-md sm:p-7 dark:border-[#D4AF65]/25 dark:bg-[#1B102C]"
             >
               <div>
                 <Quote
-                  className="h-7 w-7 text-[#1B5CE6] dark:text-[#F4B41A]"
+                  className="h-7 w-7 text-[#8B1E3F] dark:text-[#D4AF65]"
                   aria-hidden="true"
                 />
-                <blockquote className="mt-4 font-tamil text-sm leading-relaxed font-medium text-[#0B1E47] sm:text-base dark:text-slate-100">
+                <blockquote className="mt-4 font-tamil text-sm leading-relaxed font-medium text-[#10091A] sm:text-base dark:text-slate-100">
                   {item.quote}
                 </blockquote>
               </div>
 
-              <div className="mt-6 border-t border-slate-200/80 pt-4 dark:border-[#F4B41A]/15">
-                <p className="font-tamil text-sm font-bold text-[#0B1E47] dark:text-white">
+              <div className="mt-6 border-t border-[#8B1E3F]/10 pt-4 dark:border-[#D4AF65]/15">
+                <p className="font-tamil text-sm font-bold text-[#10091A] dark:text-white">
                   {item.authorName}
                 </p>
                 <p className="font-tamil text-xs text-slate-500 dark:text-slate-300">

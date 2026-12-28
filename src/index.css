@@ -2,13 +2,15 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-azure: #F4B41A;
-  --color-azure-hover: #E0A10C;
+  --color-azure: #D4AF65;
+  --color-azure-hover: #C0984B;
   --color-navy: #0B1E47;
-  --color-navy-deep: #071430;
-  --color-cobalt: #1B5CE6;
-  --color-gold: #F4B41A;
-  --color-gold-deep: #1B5CE6;
+  --color-navy-deep: #10091A;
+  --color-maroon: #8B1E3F;
+  --color-burgundy: #9B1C31;
+  --color-cobalt: #8B1E3F;
+  --color-gold: #D4AF65;
+  --color-gold-deep: #8B1E3F;
   --color-gold-soft: #FEF3C7;
   --color-ivory: #FFFFFF;
 
@@ -27,8 +29,8 @@
   }
 
   html.dark {
-    background-color: #0b1e47;
-    color: #f8fafc;
+    background-color: #10091a;
+    color: #ffffff;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -36,7 +38,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #d99b0e;
+    outline: 2px solid #d4af65;
     outline-offset: 2px;
   }
 
@@ -60,11 +62,15 @@
   .church-wordmark {
     font-family: "Exotic 350", "Exotc350 Bd BT", "Expletus Sans", "Outfit", sans-serif;
     font-variant: small-caps;
-    color: #D49B00;
+    color: #8b1e3f;
   }
 
   .dark .church-wordmark {
-    color: #F4B41A;
+    color: #d4af65;
+  }
+
+  footer .church-wordmark {
+    color: #d4af65;
   }
 }
 

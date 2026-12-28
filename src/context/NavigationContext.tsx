@@ -11,6 +11,7 @@ import { prefersReducedMotion, refreshScrollTriggers } from '../lib/gsapConfig';
 export type PageId =
   | 'home'
   | 'about'
+  | 'branches'
   | 'services'
   | 'sermons'
   | 'songs'
@@ -26,6 +27,7 @@ export type PageId =
 const PAGE_PATHS: Record<PageId, string> = {
   home: '/',
   about: '/about',
+  branches: '/branches',
   services: '/services',
   sermons: '/sermons',
   songs: '/songs',
@@ -42,25 +44,33 @@ const PAGE_PATHS: Record<PageId, string> = {
 const SLUG_TO_PAGE: Record<string, PageId> = {
   home: 'home',
   about: 'about',
+  'about-us': 'about',
+  branches: 'branches',
+  'branch-churches': 'branches',
   services: 'services',
   sermons: 'sermons',
   songs: 'songs',
   ministries: 'ministries',
   'prayer-helpline': 'ministries',
   publications: 'publications',
+  books: 'publications',
   membership: 'membership',
-  branches: 'about',
+  register: 'membership',
   testimonies: 'testimonies',
   'prayer-request': 'prayer-request',
   offering: 'offering',
   offerings: 'offering',
   give: 'offering',
   contact: 'contact',
+  'contact-us': 'contact',
   connect: 'contact',
   'motto-banner': 'home',
   'promise-word': 'home',
+  bishop: 'home',
   admin: 'admin',
   'admin-login': 'admin',
+  'admin/login': 'admin',
+  'admin/dashboard': 'admin',
 };
 
 function resolvePageFromLocation(): PageId {
@@ -119,7 +129,8 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     if (
       initialHash === 'branches' ||
       initialHash === 'motto-banner' ||
-      initialHash === 'promise-word'
+      initialHash === 'promise-word' ||
+      initialHash === 'bishop'
     ) {
       scrollToSectionElement(initialHash);
     } else if (initialHash === 'prayer-helpline') {
@@ -136,7 +147,8 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
       if (
         rawHash === 'branches' ||
         rawHash === 'motto-banner' ||
-        rawHash === 'promise-word'
+        rawHash === 'promise-word' ||
+        rawHash === 'bishop'
       ) {
         scrollToSectionElement(rawHash);
       } else if (rawHash === 'prayer-helpline') {
@@ -156,7 +168,7 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const navigateTo = useCallback((target: PageId | string, options?: NavigateOptions) => {
-    const clean = target.replace(/^#/, '').replace(/^\/+/, '').toLowerCase();
+    const clean = target.replace(/^#/, '').replace(/^\/+|\/+$/g, '').toLowerCase();
     const resolved = SLUG_TO_PAGE[clean] ?? 'home';
 
     setSelectedMediaId(options?.mediaId ?? null);
@@ -164,26 +176,20 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     setCurrentPage(resolved);
 
     const nextUrl =
-      clean === 'motto-banner' || clean === 'promise-word'
+      clean === 'motto-banner' || clean === 'promise-word' || clean === 'bishop'
         ? `/#${clean}`
-        : clean === 'branches'
-          ? `/about#branches`
-          : clean === 'prayer-helpline'
-            ? `/ministries#prayer-request`
-            : clean === 'admin-login'
-              ? '/admin-login'
-              : PAGE_PATHS[resolved];
+        : clean === 'prayer-helpline'
+          ? `/ministries#prayer-request`
+          : clean === 'admin-login' || clean === 'admin/login'
+            ? '/admin/login'
+            : PAGE_PATHS[resolved];
 
     const currentUrl = `${window.location.pathname}${window.location.hash}`;
     if (currentUrl !== nextUrl) {
       window.history.pushState(null, '', nextUrl);
     }
 
-    if (
-      clean === 'motto-banner' ||
-      clean === 'branches' ||
-      clean === 'promise-word'
-    ) {
+    if (clean === 'motto-banner' || clean === 'promise-word' || clean === 'bishop') {
       scrollToSectionElement(clean);
     } else if (clean === 'prayer-helpline') {
       scrollToSectionElement('prayer-request');

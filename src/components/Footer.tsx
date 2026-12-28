@@ -11,18 +11,19 @@ import {
   SUNDAY_SERVICES,
 } from '../data/churchData';
 import { PAGE_PATHS } from '../lib/seo';
+import { SocialChannelIcon } from './SocialChannelIcon';
 
 const FOOTER_NAV: Array<{ page: PageId; en: string; ta: string }> = [
   { page: 'home', en: 'Home', ta: 'முகப்பு' },
   { page: 'about', en: 'About Us', ta: 'எங்களைப் பற்றி' },
   { page: 'services', en: 'Sunday Services', ta: 'ஞாயிறு ஆராதனைகள்' },
+  { page: 'branches', en: 'Branch Churches', ta: 'கிளை திருச்சபைகள்' },
   { page: 'sermons', en: 'Sermons', ta: 'தேவ செய்திகள்' },
   { page: 'songs', en: 'Hebron Songs', ta: 'எபிரோன் பாடல்கள்' },
   { page: 'publications', en: 'Books & Magazine', ta: 'நூல்கள் & இதழ்' },
-  { page: 'membership', en: 'Membership & Branches', ta: 'அங்கத்துவம் & கிளைகள்' },
-  { page: 'testimonies', en: 'Testimonies', ta: 'சாட்சிகள்' },
+  { page: 'offering', en: 'Tithe & Offering', ta: 'காணிக்கை & தசமபாகம்' },
+  { page: 'membership', en: 'Membership Register', ta: 'உறுப்பினர் பதிவு' },
   { page: 'contact', en: 'Contact', ta: 'தொடர்பு' },
-  { page: 'admin', en: 'Admin Login', ta: 'நிர்வாகி உள்நுழைவு' },
 ];
 
 export function Footer() {
@@ -42,7 +43,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t-2 border-[#F4B41A]/50 bg-[#0B1E47] text-slate-100 dark:border-[#F4B41A]/40 dark:bg-[#071430]">
+    <footer className="border-t-2 border-[#D4AF65]/50 bg-[#10091A] text-slate-100 dark:border-[#D4AF65]/40 dark:bg-[#0A0510]">
       <div className="w-full px-4 py-10 sm:px-6 lg:px-10 lg:py-12 xl:px-14">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand & Motto Column */}
@@ -60,41 +61,48 @@ export function Footer() {
                     className="h-full w-auto object-contain"
                   />
                 ) : (
-                  <span className="font-display text-sm font-bold text-[#F4B41A]">HC</span>
+                  <span className="font-display text-sm font-bold text-[#D4AF65]">HC</span>
                 )}
               </span>
               <div>
                 <p className="church-wordmark text-[28px] font-bold leading-none tracking-[0.03em] sm:text-[30px]">
                   {siteSettings.churchName || CHURCH_INFO.shortName}
                 </p>
-                <p className="font-tamil text-xs font-medium text-[#F4B41A]">
-                  {t('Nungambakkam · Chennai', 'நுங்கம்பாக்கம் · சென்னை')}
+                <p className="font-tamil text-xs font-medium text-[#D4AF65]">
+                  {t('Hebron Castle Church · Nungambakkam · Chennai', 'எபிரோன் கோட்டை திருச்சபை · நுங்கம்பாக்கம் · சென்னை')}
                 </p>
               </div>
             </div>
 
             <blockquote className="mt-4 font-tamil font-display text-sm leading-relaxed font-medium text-slate-100">
               “{siteSettings.mottoVerse || (lang === 'ta' ? CHURCH_INFO.mottoTa : CHURCH_INFO.motto)}”
-              <footer className="mt-1 font-tamil text-xs font-semibold tracking-wider text-[#F4B41A] uppercase not-italic">
+              <footer className="mt-1 font-tamil text-xs font-semibold tracking-wider text-[#D4AF65] uppercase not-italic">
                 {siteSettings.mottoReference ||
                   (lang === 'ta' ? CHURCH_INFO.mottoReferenceTa : CHURCH_INFO.mottoReference)}
               </footer>
             </blockquote>
 
-            <div className="mt-5">
+            <div className="mt-5 flex flex-wrap gap-2.5">
               <a
                 href="/prayer-request"
                 onClick={(e) => handlePageLink(e, 'prayer-request')}
-                className="inline-flex min-h-[40px] items-center justify-center rounded-full bg-[#F4B41A] px-5 py-2 font-tamil text-xs font-bold text-[#0B1E47] shadow-sm shadow-amber-500/20 transition-all duration-200 ease-editorial hover:bg-[#E0A10C] active:scale-[0.98]"
+                className="inline-flex min-h-[40px] items-center justify-center rounded-full bg-[#D4AF65] px-5 py-2 font-tamil text-xs font-bold text-[#10091A] shadow-sm transition-all duration-200 ease-editorial hover:bg-[#c19948] active:scale-[0.98]"
               >
                 {t('Submit Prayer Request', 'ஜெப விண்ணப்பம் சமர்ப்பிக்கவும்')}
+              </a>
+              <a
+                href="/offering"
+                onClick={(e) => handlePageLink(e, 'offering')}
+                className="inline-flex min-h-[40px] items-center justify-center rounded-full bg-[#8B1E3F] px-5 py-2 font-tamil text-xs font-bold text-white shadow-sm transition-all duration-200 ease-editorial hover:bg-[#9B1C31] active:scale-[0.98]"
+              >
+                {t('Tithe & Offering', 'காணிக்கை')}
               </a>
             </div>
           </div>
 
           {/* Navigation Column */}
           <div className="lg:col-span-2">
-            <h3 className="font-tamil text-xs font-semibold tracking-[0.18em] text-[#F4B41A] uppercase">
+            <h3 className="font-tamil text-xs font-semibold tracking-[0.18em] text-[#D4AF65] uppercase">
               {t('Navigation', 'வழிசெலுத்தல்')}
             </h3>
             <ul className="mt-3.5 space-y-2 font-tamil text-xs">
@@ -103,7 +111,7 @@ export function Footer() {
                   <a
                     href={PAGE_PATHS[item.page]}
                     onClick={(e) => handlePageLink(e, item.page)}
-                    className="text-slate-200 transition-colors duration-200 hover:text-[#F4B41A]"
+                    className="text-slate-200 transition-colors duration-200 hover:text-[#D4AF65]"
                   >
                     {lang === 'ta' ? item.ta : item.en}
                   </a>
@@ -114,7 +122,7 @@ export function Footer() {
 
           {/* Ministries Links Column */}
           <div className="lg:col-span-3">
-            <h3 className="font-tamil text-xs font-semibold tracking-[0.18em] text-[#F4B41A] uppercase">
+            <h3 className="font-tamil text-xs font-semibold tracking-[0.18em] text-[#D4AF65] uppercase">
               {t('Ministries', 'ஊழியங்கள்')}
             </h3>
             <ul className="mt-3.5 space-y-2 font-tamil text-xs">
@@ -123,7 +131,7 @@ export function Footer() {
                   <a
                     href="/ministries"
                     onClick={(e) => handlePageLink(e, 'ministries')}
-                    className="text-slate-200 transition-colors duration-200 hover:text-[#F4B41A]"
+                    className="text-slate-200 transition-colors duration-200 hover:text-[#D4AF65]"
                   >
                     {lang === 'ta' ? ministry.nameTa : ministry.name}
                   </a>
@@ -133,7 +141,7 @@ export function Footer() {
                 <a
                   href="/ministries"
                   onClick={(e) => handlePageLink(e, 'ministries')}
-                  className="font-semibold text-[#F4B41A] transition-colors duration-200 hover:text-amber-300"
+                  className="font-semibold text-[#D4AF65] transition-colors duration-200 hover:text-[#f0cf88]"
                 >
                   {t('View all ministries →', 'அனைத்து ஊழியங்களையும் காண்க →')}
                 </a>
@@ -143,7 +151,7 @@ export function Footer() {
 
           {/* Church Address & Contact Column */}
           <div className="lg:col-span-3">
-            <h3 className="font-tamil text-xs font-semibold tracking-[0.18em] text-[#F4B41A] uppercase">
+            <h3 className="font-tamil text-xs font-semibold tracking-[0.18em] text-[#D4AF65] uppercase">
               {t('Address & Contact', 'முகவரி & தொடர்பு')}
             </h3>
 
@@ -154,7 +162,7 @@ export function Footer() {
                 </p>
                 <address className="mt-1.5 flex items-start gap-2 not-italic">
                   <MapPin
-                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F4B41A]"
+                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D4AF65]"
                     aria-hidden="true"
                   />
                   <span className="space-y-0.5">
@@ -173,12 +181,12 @@ export function Footer() {
                 </address>
                 <p className="mt-2.5 flex items-center gap-2">
                   <Phone
-                    className="h-3.5 w-3.5 shrink-0 text-[#F4B41A]"
+                    className="h-3.5 w-3.5 shrink-0 text-[#D4AF65]"
                     aria-hidden="true"
                   />
                   <a
                     href={churchPhoneHref}
-                    className="font-semibold tabular-nums text-white transition-colors hover:text-[#F4B41A]"
+                    className="font-semibold tabular-nums text-white transition-colors hover:text-[#D4AF65]"
                   >
                     {churchPhoneDisplay}
                   </a>
@@ -188,7 +196,7 @@ export function Footer() {
                     href={CHURCH_INFO.address.mapsQueryUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-semibold text-[#F4B41A] transition-colors hover:text-amber-300"
+                    className="inline-flex items-center gap-1 font-semibold text-[#D4AF65] transition-colors hover:text-[#f0cf88]"
                   >
                     <span>{t('Open in Google Maps', 'கூகுள் வரைபடத்தில் திறக்க')}</span>
                     <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -196,8 +204,8 @@ export function Footer() {
                 </p>
               </div>
 
-              <div className="border-t border-[#1E3A73] pt-3.5">
-                <p className="flex items-center gap-1.5 font-semibold text-[#F4B41A]">
+              <div className="border-t border-white/10 pt-3.5">
+                <p className="flex items-center gap-1.5 font-semibold text-[#D4AF65]">
                   <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>{t('Sunday Worship Services', 'ஞாயிறு ஆராதனை நேரங்கள்')}</span>
                 </p>
@@ -229,20 +237,22 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Official Channels Strip + Copyright */}
-        <div className="mt-10 border-t border-[#1E3A73] pt-6">
+        {/* Official Channels Strip with Official Icons + Copyright + DOMINOVA */}
+        <div className="mt-10 border-t border-white/10 pt-6">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-            <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs">
+            <div className="flex flex-wrap gap-2.5 text-xs">
               {SOCIAL_CHANNELS.map((channel) => (
                 <a
                   key={channel.id}
                   href={channel.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-tamil text-slate-200 transition-colors duration-200 hover:text-[#F4B41A]"
+                  aria-label={lang === 'ta' ? channel.nameTa : channel.name}
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 font-tamil text-slate-200 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D4AF65]/60 hover:bg-white/10 hover:text-[#D4AF65]"
                 >
+                  <SocialChannelIcon platform={channel.platform} size="sm" />
                   <span>{lang === 'ta' ? channel.nameTa : channel.name}</span>
-                  <ArrowUpRight className="h-3 w-3 text-[#F4B41A]" aria-hidden="true" />
+                  <ArrowUpRight className="h-3 w-3 text-[#D4AF65]" aria-hidden="true" />
                 </a>
               ))}
             </div>
@@ -260,7 +270,7 @@ export function Footer() {
                   href="https://www.instagram.com/dominova.tech?lqvp=MTNqNG83Z2RxMmkzbg=="
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold tracking-wide text-[#F4B41A] underline decoration-[#F4B41A]/50 underline-offset-4 transition-colors hover:text-amber-300"
+                  className="font-semibold tracking-wide text-[#D4AF65] underline decoration-[#D4AF65]/50 underline-offset-4 transition-colors hover:text-[#f0cf88]"
                 >
                   DOMINOVA
                 </a>

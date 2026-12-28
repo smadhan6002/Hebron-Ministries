@@ -2,6 +2,8 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import { AboutSection } from './components/AboutSection';
+import { BishopSection } from './components/BishopSection';
+import { BranchesSection } from './components/BranchesSection';
 import { ContactSection } from './components/ContactSection';
 import { EventsSection } from './components/EventsSection';
 import { Footer } from './components/Footer';
@@ -70,18 +72,16 @@ function ChurchAppContent() {
             <Hero onOpenVisitModal={() => setVisitModalOpen(true)} />
             <TestimoniesSection />
             <PromiseWordSection />
+            <BishopSection />
             <EventsSection />
             <SermonsSection homePreview onSelectVideo={setActiveVideo} />
             <SongsSection homePreview onSelectVideo={setActiveVideo} />
           </>
         );
       case 'about':
-        return (
-          <>
-            <AboutSection />
-            <MembershipAndBranchesSection homePreview />
-          </>
-        );
+        return <AboutSection />;
+      case 'branches':
+        return <BranchesSection />;
       case 'services':
         return <ServicesSection />;
       case 'sermons':
@@ -125,7 +125,7 @@ function ChurchAppContent() {
   return (
     <MotionConfig reducedMotion="user">
       <SeoHead />
-      <div className="flex min-h-screen flex-col overflow-x-hidden bg-[#FFFFFF] text-[#0B1E47] transition-colors duration-200 dark:bg-[#0B1E47] dark:text-[#F8FAFC]">
+      <div className="flex min-h-screen flex-col overflow-x-hidden bg-[#FFFFFF] text-[#0B1E47] transition-colors duration-200 dark:bg-[#10091A] dark:text-white">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-[#F4B41A] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#0B1E47] focus:shadow-lg"
@@ -162,7 +162,7 @@ function ChurchAppContent() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 12 }}
               transition={{ duration: 0.2 }}
-              className="fixed right-5 bottom-5 z-30 inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-[#0B1E47] shadow-lg transition-colors hover:border-[#F4B41A] hover:bg-[#F4B41A] hover:text-[#0B1E47] dark:border-[#F4B41A]/40 dark:bg-[#10285A] dark:text-[#F4B41A] dark:hover:border-[#F4B41A] dark:hover:bg-[#F4B41A] dark:hover:text-[#0B1E47]"
+              className="fixed right-5 bottom-5 z-30 inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-[#8B1E3F] shadow-lg transition-colors hover:border-[#D4AF65] hover:bg-[#8B1E3F] hover:text-white dark:border-[#D4AF65]/40 dark:bg-[#1B102C] dark:text-[#D4AF65] dark:hover:border-[#D4AF65] dark:hover:bg-[#D4AF65] dark:hover:text-[#10091A]"
             >
               <ArrowUp className="h-4 w-4" aria-hidden="true" />
             </motion.button>

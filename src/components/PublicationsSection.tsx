@@ -98,15 +98,15 @@ export function PublicationsSection() {
   return (
     <section
       id="publications"
-      className="bg-[#FFFFFF] py-10 transition-colors duration-200 sm:py-14 dark:bg-[#0B1E47]"
+      className="bg-[#FFFFFF] py-10 transition-colors duration-200 sm:py-14 dark:bg-[#10091A]"
     >
       <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
         <Reveal>
           <div className="max-w-2xl">
-            <p className="font-tamil text-xs font-semibold tracking-[0.18em] text-[#1B5CE6] uppercase dark:text-[#F4B41A]">
+            <p className="font-tamil text-xs font-semibold tracking-[0.18em] text-[#8B1E3F] uppercase dark:text-[#D4AF65]">
               {t('Books & Christian Literature', 'நூல்கள் & கிறிஸ்தவ இலக்கியம்')}
             </p>
-            <h1 className="mt-2 font-tamil font-display text-3xl font-bold tracking-tight text-[#0B1E47] [text-wrap:balance] sm:text-4xl dark:text-white">
+            <h1 className="mt-2 font-tamil font-display text-3xl font-bold tracking-tight text-[#10091A] [text-wrap:balance] sm:text-4xl dark:text-white">
               {t('Books & Publications', 'நூல்கள் மற்றும் வெளியீடுகள்')}
             </h1>
             <GoldRule className="mt-4" />
@@ -120,24 +120,26 @@ export function PublicationsSection() {
         </Reveal>
 
         <Reveal delay={0.05} className="mt-8">
-          <div className="overflow-hidden rounded-3xl border border-slate-200/90 bg-[#F8FAFC]/80 p-6 sm:p-7 dark:border-[#F4B41A]/20 dark:bg-[#10285A]">
-            <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-              <img
-                src={siteSettings.hlcImage || '/assets/aistudio/hebron_literature_centre.jpg'}
-                alt="Hebron Literature Centre building exterior"
-                loading="lazy"
-                referrerPolicy="no-referrer"
-                className="h-44 w-full shrink-0 rounded-2xl object-cover sm:w-56"
-              />
-              <div>
-                <p className="font-tamil text-xs font-semibold tracking-[0.16em] text-[#1B5CE6] uppercase dark:text-[#F4B41A]">
+          <div className="overflow-hidden rounded-3xl border border-[#8B1E3F]/15 bg-[#FCF8F9] p-6 shadow-sm sm:p-8 dark:border-[#D4AF65]/25 dark:bg-[#1B102C]">
+            <div className="flex flex-col gap-6 md:flex-row md:items-center">
+              <div className="aspect-[4/3] w-full shrink-0 overflow-hidden rounded-2xl border-2 border-[#D4AF65]/45 bg-[#10091A] shadow-md md:w-80 lg:w-96">
+                <img
+                  src={siteSettings.hlcImage || '/assets/aistudio/hebron_literature_centre.jpg'}
+                  alt="Hebron Literature Centre building exterior"
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full object-contain object-center"
+                />
+              </div>
+              <div className="flex-1">
+                <p className="font-tamil text-xs font-semibold tracking-[0.16em] text-[#8B1E3F] uppercase dark:text-[#D4AF65]">
                   {t('Church Bookshop & Literature Heritage', 'திருச்சபை புத்தக நிலையம் & இலக்கிய பாரம்பரியம்')}
                 </p>
-                <h3 className="mt-1 font-tamil font-display text-xl font-bold text-[#0B1E47] sm:text-2xl dark:text-white">
+                <h2 className="mt-1.5 font-tamil font-display text-2xl font-bold text-[#10091A] sm:text-3xl dark:text-white">
                   {siteSettings.hlcTitle ||
                     t('Hebron Literature Centre (HLC)', 'எபிரோன் இலக்கிய மையம் (HLC)')}
-                </h3>
-                <p className="mt-2 font-tamil text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                </h2>
+                <p className="mt-3 font-tamil text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
                   {siteSettings.hlcDescription ||
                     t(
                       "Dedicated on January 26, 1999, and headed by Sis. Phebe Edison, the center's unique architectural torch design stems from a vision Pastor Edison had of angels distributing glowing Bibles into dark areas. HLC distributes at least 5,000 Holy Bibles annually.",
@@ -153,15 +155,15 @@ export function PublicationsSection() {
           {BOOKS.map((book) => (
             <article
               key={book.id}
-              className="group flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-sm transition-[transform,border-color,box-shadow] duration-200 ease-editorial hover:-translate-y-1 hover:border-[#F4B41A] hover:shadow-lg sm:flex-row dark:border-[#F4B41A]/20 dark:bg-[#10285A] dark:hover:border-[#F4B41A]"
+              className="group flex h-full flex-col overflow-hidden rounded-3xl border border-[#8B1E3F]/15 bg-white shadow-sm transition-[transform,border-color,box-shadow] duration-200 ease-editorial hover:-translate-y-1 hover:border-[#8B1E3F] hover:shadow-lg sm:flex-row dark:border-[#D4AF65]/20 dark:bg-[#1B102C] dark:hover:border-[#D4AF65]"
             >
               <button
                 type="button"
                 onClick={() => setSelectedBook(book)}
                 aria-label={`Open preview for ${book.title}`}
-                className="flex shrink-0 flex-col items-center justify-center border-b border-slate-200/80 bg-[#F8FAFC]/80 p-5 text-center transition-colors hover:bg-slate-50 sm:w-52 sm:border-r sm:border-b-0 dark:border-[#F4B41A]/20 dark:bg-[#081636]/70 dark:hover:bg-[#081636]"
+                className="flex shrink-0 flex-col items-center justify-center border-b border-[#8B1E3F]/10 bg-[#FCF8F9] p-5 text-center transition-colors hover:bg-[#F7EFF2] sm:w-52 sm:border-r sm:border-b-0 dark:border-[#D4AF65]/20 dark:bg-[#120A1E] dark:hover:bg-[#10091A]"
               >
-                <div className="aspect-[3/4] w-36 overflow-hidden rounded-xl border-2 border-[#F4B41A]/50 bg-[#0B1E47] shadow-sm dark:border-[#F4B41A]/40">
+                <div className="aspect-[3/4] w-36 overflow-hidden rounded-xl border-2 border-[#D4AF65]/50 bg-[#10091A] shadow-sm dark:border-[#D4AF65]/40">
                   {!bookImgFailed[book.id] ? (
                     <img
                       src={book.image}
@@ -171,14 +173,14 @@ export function PublicationsSection() {
                       onError={() =>
                         setBookImgFailed((prev) => ({ ...prev, [book.id]: true }))
                       }
-                      className="h-full w-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.04]"
+                      className="h-full w-full object-contain transition-transform duration-500 ease-editorial group-hover:scale-[1.04]"
                     />
                   ) : (
-                    <div className="flex h-full w-full flex-col items-center justify-between bg-[#0B1E47] p-4 text-white">
-                      <span className="text-[10px] font-semibold tracking-[0.18em] text-[#F4B41A] uppercase">
+                    <div className="flex h-full w-full flex-col items-center justify-between bg-[#10091A] p-4 text-white">
+                      <span className="text-[10px] font-semibold tracking-[0.18em] text-[#D4AF65] uppercase">
                         Hebron Literature
                       </span>
-                      <BookMarked className="h-7 w-7 text-[#F4B41A]" aria-hidden="true" />
+                      <BookMarked className="h-7 w-7 text-[#D4AF65]" aria-hidden="true" />
                       <span className="font-display text-xs font-semibold">{book.title}</span>
                     </div>
                   )}
@@ -190,10 +192,10 @@ export function PublicationsSection() {
 
               <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
                 <div>
-                  <p className="font-tamil text-xs font-semibold tracking-wider text-[#1B5CE6] uppercase dark:text-[#F4B41A]">
+                  <p className="font-tamil text-xs font-semibold tracking-wider text-[#8B1E3F] uppercase dark:text-[#D4AF65]">
                     {t('Published Book', 'வெளியிடப்பட்ட நூல்')}
                   </p>
-                  <h3 className="mt-2 font-tamil font-display text-2xl font-bold text-[#0B1E47] dark:text-white">
+                  <h3 className="mt-2 font-tamil font-display text-2xl font-bold text-[#10091A] dark:text-white">
                     {lang === 'ta' ? book.titleTa : book.title}
                   </h3>
                   <p className="mt-3 font-tamil text-sm leading-relaxed text-slate-600 dark:text-slate-300">
@@ -204,12 +206,12 @@ export function PublicationsSection() {
                   </p>
                 </div>
 
-                <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-5 dark:border-[#F4B41A]/15">
+                <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-5 dark:border-[#D4AF65]/15">
                   <a
                     href={book.amazonUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#F4B41A] px-5 py-2.5 font-tamil text-sm font-bold text-[#0B1E47] transition-all duration-200 ease-editorial hover:bg-[#E0A10C] active:scale-[0.98]"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#8B1E3F] px-5 py-2.5 font-tamil text-sm font-bold text-white transition-all duration-200 ease-editorial hover:bg-[#9B1C31] active:scale-[0.98] dark:bg-[#D4AF65] dark:text-[#10091A] dark:hover:bg-[#e3c179]"
                   >
                     <span>{t('Purchase on Amazon', 'அமேசானில் வாங்க')}</span>
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -217,7 +219,7 @@ export function PublicationsSection() {
                   <button
                     type="button"
                     onClick={() => setSelectedBook(book)}
-                    className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-slate-200 bg-white px-4 py-2.5 font-tamil text-xs font-semibold text-[#0B1E47] transition-colors hover:border-[#F4B41A] hover:text-[#1B5CE6] dark:border-[#F4B41A]/30 dark:bg-[#0B1E47] dark:text-slate-200"
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#8B1E3F]/20 bg-white px-4 py-2.5 font-tamil text-xs font-semibold text-[#10091A] transition-colors hover:border-[#8B1E3F] hover:text-[#8B1E3F] dark:border-[#D4AF65]/30 dark:bg-[#10091A] dark:text-slate-200"
                   >
                     {t('Book Details', 'நூல் விவரம்')}
                   </button>
@@ -229,22 +231,22 @@ export function PublicationsSection() {
 
         {/* Hebron Magazine — Aayuthathari */}
         <Reveal delay={0.08} className="mt-12">
-          <div className="overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-[0_14px_40px_-20px_rgba(11,30,71,0.12)] transition-shadow duration-300 hover:shadow-lg dark:border-[#F4B41A]/20 dark:bg-[#10285A]">
+          <div className="overflow-hidden rounded-3xl border border-[#D4AF65]/35 bg-white shadow-[0_14px_40px_-20px_rgba(16,9,26,0.14)] transition-shadow duration-300 hover:shadow-lg dark:border-[#D4AF65]/30 dark:bg-[#1B102C]">
             <div className="grid grid-cols-1 items-stretch lg:grid-cols-12">
-              <div className="relative flex items-center justify-center border-b border-slate-200/80 bg-[#F8FAFC]/80 p-8 lg:col-span-4 lg:border-r lg:border-b-0 dark:border-[#F4B41A]/20 dark:bg-[#081636]/70">
-                <RevealMedia parallax className="aspect-[3/4] w-full max-w-[240px] overflow-hidden rounded-2xl border-2 border-[#F4B41A]/50 bg-white shadow-md dark:border-[#F4B41A]/40">
+              <div className="relative flex items-center justify-center border-b border-[#8B1E3F]/10 bg-[#FCF8F9] p-6 sm:p-8 lg:col-span-5 lg:border-r lg:border-b-0 dark:border-[#D4AF65]/20 dark:bg-[#120A1E]">
+                <RevealMedia parallax className="w-full max-w-[300px] overflow-hidden rounded-2xl border-2 border-[#D4AF65]/60 bg-[#10091A] p-1 shadow-xl sm:max-w-[320px]">
                   {!magImageFailed ? (
                     <img
                       src={siteSettings.magazineCoverImage || MAGAZINE_CONFIG.image}
-                      alt="Aayuthathari – Hebron Magazine editorial edition presentation"
+                      alt="Aayuthathari – Hebron Castle Church Monthly Magazine Vol. 01 Issue 01"
                       loading="lazy"
                       referrerPolicy="no-referrer"
                       onError={() => setMagImageFailed(true)}
-                      className="h-full w-full object-cover transition-transform duration-500 ease-editorial hover:scale-[1.03]"
+                      className="h-auto w-full rounded-xl object-contain transition-transform duration-500 ease-editorial hover:scale-[1.02]"
                     />
                   ) : (
-                    <div className="flex h-full w-full flex-col items-center justify-center bg-[#0B1E47] p-6 text-center text-white">
-                      <BookMarked className="h-10 w-10 text-[#F4B41A]" aria-hidden="true" />
+                    <div className="flex aspect-[3/4] w-full flex-col items-center justify-center bg-[#10091A] p-6 text-center text-white">
+                      <BookMarked className="h-10 w-10 text-[#D4AF65]" aria-hidden="true" />
                       <p className="mt-3 font-display text-lg font-bold">Aayuthathari</p>
                       <p className="mt-1 text-xs text-slate-300">Hebron Magazine</p>
                     </div>
@@ -252,11 +254,11 @@ export function PublicationsSection() {
                 </RevealMedia>
               </div>
 
-              <div className="flex flex-col justify-center p-6 sm:p-10 lg:col-span-8">
-                <p className="font-tamil text-xs font-semibold tracking-[0.18em] text-[#1B5CE6] uppercase dark:text-[#F4B41A]">
+              <div className="flex flex-col justify-center p-6 sm:p-10 lg:col-span-7">
+                <p className="font-tamil text-xs font-semibold tracking-[0.18em] text-[#8B1E3F] uppercase dark:text-[#D4AF65]">
                   {t('Church Publication', 'திருச்சபை மாத இதழ்')}
                 </p>
-                <h3 className="mt-2 font-tamil font-display text-2xl font-bold tracking-tight text-[#0B1E47] sm:text-3xl dark:text-white">
+                <h3 className="mt-2 font-tamil font-display text-2xl font-bold tracking-tight text-[#10091A] sm:text-3xl dark:text-white">
                   {siteSettings.magazineTitle ||
                     (lang === 'ta' ? MAGAZINE_CONFIG.titleTa : MAGAZINE_CONFIG.title)}
                 </h3>
@@ -272,7 +274,7 @@ export function PublicationsSection() {
                   <button
                     type="button"
                     onClick={handleWhatsAppEnquiry}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#F4B41A] px-5 py-2.5 font-tamil text-sm font-bold text-[#0B1E47] shadow-sm transition-all duration-200 ease-editorial hover:bg-[#E0A10C] active:scale-[0.98]"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#8B1E3F] px-5 py-2.5 font-tamil text-sm font-bold text-white shadow-sm transition-all duration-200 ease-editorial hover:bg-[#9B1C31] active:scale-[0.98] dark:bg-[#D4AF65] dark:text-[#10091A] dark:hover:bg-[#e3c179]"
                   >
                     <MessageCircle className="h-4 w-4" aria-hidden="true" />
                     <span>{t('Enquire on WhatsApp', 'வாட்ஸ்அப்பில் விசாரிக்க')}</span>
@@ -281,9 +283,9 @@ export function PublicationsSection() {
                   <button
                     type="button"
                     onClick={() => setShowConfig((prev) => !prev)}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2.5 font-tamil text-xs font-semibold text-[#0B1E47] transition-colors duration-200 hover:border-[#F4B41A] hover:text-[#1B5CE6] dark:border-[#F4B41A]/30 dark:bg-[#0B1E47] dark:text-slate-200"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#8B1E3F]/20 bg-white px-4 py-2.5 font-tamil text-xs font-semibold text-[#10091A] transition-colors duration-200 hover:border-[#8B1E3F] hover:text-[#8B1E3F] dark:border-[#D4AF65]/30 dark:bg-[#10091A] dark:text-slate-200"
                   >
-                    <Settings2 className="h-4 w-4 text-[#1B5CE6] dark:text-[#F4B41A]" aria-hidden="true" />
+                    <Settings2 className="h-4 w-4 text-[#8B1E3F] dark:text-[#D4AF65]" aria-hidden="true" />
                     <span>
                       {showConfig
                         ? t('Hide Enquiry Options', 'விருப்பங்களை மறைக்க')
@@ -299,9 +301,9 @@ export function PublicationsSection() {
                 )}
 
                 {(showConfig || !hasValidNumber) && (
-                  <div className="mt-6 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5 dark:border-[#F4B41A]/25 dark:bg-[#081636]">
+                  <div className="mt-6 rounded-2xl border border-[#8B1E3F]/15 bg-[#FCF8F9] p-5 dark:border-[#D4AF65]/25 dark:bg-[#10091A]">
                     <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-                      <p className="font-tamil text-xs font-semibold tracking-wider text-[#0B1E47] uppercase dark:text-white">
+                      <p className="font-tamil text-xs font-semibold tracking-wider text-[#10091A] uppercase dark:text-white">
                         {t('Editable WhatsApp Enquiry Configuration', 'வாட்ஸ்அப் விசாரணை அமைப்பு')}
                       </p>
                       <span className="font-tamil text-xs text-slate-500 dark:text-slate-300">
@@ -340,7 +342,7 @@ export function PublicationsSection() {
                             'Pending official magazine WhatsApp number',
                             'அதிகாரப்பூர்வ எண் விரைவில்'
                           )}
-                          className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-[#0B1E47] transition-colors placeholder:text-slate-400 focus:border-[#D99B0E] focus:outline-none dark:border-[#F4B41A]/30 dark:bg-[#0B1E47] dark:text-white"
+                          className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-[#10091A] transition-colors placeholder:text-slate-400 focus:border-[#8B1E3F] focus:outline-none dark:border-[#D4AF65]/30 dark:bg-[#1B102C] dark:text-white"
                         />
                       </div>
 
@@ -357,16 +359,16 @@ export function PublicationsSection() {
                             type="text"
                             value={enquiryText}
                             onChange={(e) => setEnquiryText(e.target.value)}
-                            className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs text-[#0B1E47] focus:border-[#D99B0E] focus:outline-none dark:border-[#F4B41A]/30 dark:bg-[#0B1E47] dark:text-white"
+                            className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs text-[#10091A] focus:border-[#8B1E3F] focus:outline-none dark:border-[#D4AF65]/30 dark:bg-[#1B102C] dark:text-white"
                           />
                           <button
                             type="button"
                             onClick={handleCopyMessage}
-                            className="inline-flex min-h-[34px] shrink-0 items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1.5 font-tamil text-xs font-semibold text-[#0B1E47] transition-colors hover:border-[#F4B41A] hover:text-[#1B5CE6] dark:border-[#F4B41A]/30 dark:bg-[#0B1E47] dark:text-slate-200"
+                            className="inline-flex min-h-[34px] shrink-0 items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1.5 font-tamil text-xs font-semibold text-[#10091A] transition-colors hover:border-[#8B1E3F] hover:text-[#8B1E3F] dark:border-[#D4AF65]/30 dark:bg-[#1B102C] dark:text-slate-200"
                           >
                             {copiedMessage ? (
                               <>
-                                <Check className="h-3.5 w-3.5 text-[#1B5CE6] dark:text-[#F4B41A]" aria-hidden="true" />
+                                <Check className="h-3.5 w-3.5 text-[#8B1E3F] dark:text-[#D4AF65]" aria-hidden="true" />
                                 <span>{t('Copied', 'நகல்')}</span>
                               </>
                             ) : (
@@ -399,7 +401,7 @@ export function PublicationsSection() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
             onClick={() => setSelectedBook(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#06112B]/80 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#10091A]/85 p-4 backdrop-blur-md"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 16 }}
@@ -407,14 +409,14 @@ export function PublicationsSection() {
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-xl overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl dark:border-[#F4B41A]/30 dark:bg-[#10285A]"
+              className="w-full max-w-xl overflow-hidden rounded-3xl border border-[#D4AF65]/30 bg-white shadow-2xl dark:bg-[#1B102C]"
             >
-              <div className="flex items-center justify-between border-b border-slate-200/80 bg-[#F8FAFC] px-6 py-4 dark:border-[#F4B41A]/20 dark:bg-[#081636]">
+              <div className="flex items-center justify-between border-b border-[#8B1E3F]/10 bg-[#FCF8F9] px-6 py-4 dark:border-[#D4AF65]/20 dark:bg-[#120A1E]">
                 <div>
-                  <p className="font-tamil text-[11px] font-semibold tracking-[0.16em] text-[#1B5CE6] uppercase dark:text-[#F4B41A]">
+                  <p className="font-tamil text-[11px] font-semibold tracking-[0.16em] text-[#8B1E3F] uppercase dark:text-[#D4AF65]">
                     {t('Hebron Publications', 'எபிரோன் வெளியீடுகள்')}
                   </p>
-                  <h3 id="book-modal-title" className="font-tamil font-display text-xl font-bold text-[#0B1E47] dark:text-white">
+                  <h3 id="book-modal-title" className="font-tamil font-display text-xl font-bold text-[#10091A] dark:text-white">
                     {lang === 'ta' ? selectedBook.titleTa : selectedBook.title}
                   </h3>
                 </div>
@@ -422,7 +424,7 @@ export function PublicationsSection() {
                   type="button"
                   onClick={() => setSelectedBook(null)}
                   aria-label="Close book details"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-[#0B1E47] transition-colors hover:border-[#F4B41A] hover:text-[#1B5CE6] dark:border-[#F4B41A]/30 dark:bg-[#10285A] dark:text-[#F4B41A]"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-[#10091A] transition-colors hover:border-[#8B1E3F] hover:text-[#8B1E3F] dark:border-[#D4AF65]/30 dark:bg-[#10091A] dark:text-[#D4AF65]"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -430,22 +432,22 @@ export function PublicationsSection() {
 
               <div className="grid grid-cols-1 gap-6 p-6 sm:grid-cols-12 sm:p-8">
                 <div className="flex justify-center sm:col-span-5">
-                  <div className="aspect-[3/4] w-44 overflow-hidden rounded-xl border-2 border-[#F4B41A]/50 bg-[#0B1E47] shadow-md dark:border-[#F4B41A]/40">
+                  <div className="aspect-[3/4] w-44 overflow-hidden rounded-xl border-2 border-[#D4AF65]/50 bg-[#10091A] shadow-md dark:border-[#D4AF65]/40">
                     <img
                       src={selectedBook.image}
                       alt={selectedBook.imageAlt}
                       referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-contain"
                     />
                   </div>
                 </div>
 
                 <div className="flex flex-col justify-between sm:col-span-7">
                   <div>
-                    <p className="font-tamil text-xs font-semibold tracking-wider text-[#1B5CE6] uppercase dark:text-[#F4B41A]">
+                    <p className="font-tamil text-xs font-semibold tracking-wider text-[#8B1E3F] uppercase dark:text-[#D4AF65]">
                       {lang === 'ta' ? PASTOR_INFO.organizationTa : PASTOR_INFO.organization}
                     </p>
-                    <h4 className="mt-1 font-tamil font-display text-2xl font-bold text-[#0B1E47] dark:text-white">
+                    <h4 className="mt-1 font-tamil font-display text-2xl font-bold text-[#10091A] dark:text-white">
                       {lang === 'ta' ? selectedBook.titleTa : selectedBook.title}
                     </h4>
                     <p className="mt-3 font-tamil text-sm leading-relaxed text-slate-600 dark:text-slate-300">
@@ -455,12 +457,12 @@ export function PublicationsSection() {
                     </p>
                   </div>
 
-                  <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-5 dark:border-[#F4B41A]/15">
+                  <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-5 dark:border-[#D4AF65]/15">
                     <a
                       href={selectedBook.amazonUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#F4B41A] px-4 py-2 font-tamil text-xs font-bold text-[#0B1E47] transition-colors hover:bg-[#E0A10C]"
+                      className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#8B1E3F] px-4 py-2 font-tamil text-xs font-bold text-white transition-colors hover:bg-[#9B1C31] dark:bg-[#D4AF65] dark:text-[#10091A]"
                     >
                       <span>{t('Purchase on Amazon', 'அமேசானில் வாங்க')}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -468,11 +470,11 @@ export function PublicationsSection() {
                     <button
                       type="button"
                       onClick={() => handleCopyBookLink(selectedBook)}
-                      className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 font-tamil text-xs font-semibold text-[#0B1E47] transition-colors hover:border-[#F4B41A] hover:text-[#1B5CE6] dark:border-[#F4B41A]/30 dark:bg-[#0B1E47] dark:text-slate-200"
+                      className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 font-tamil text-xs font-semibold text-[#10091A] transition-colors hover:border-[#8B1E3F] hover:text-[#8B1E3F] dark:border-[#D4AF65]/30 dark:bg-[#10091A] dark:text-slate-200"
                     >
                       {copiedBookLink ? (
                         <>
-                          <Check className="h-3.5 w-3.5 text-[#1B5CE6] dark:text-[#F4B41A]" aria-hidden="true" />
+                          <Check className="h-3.5 w-3.5 text-[#8B1E3F] dark:text-[#D4AF65]" aria-hidden="true" />
                           <span>{t('Link Copied', 'நகலெடுக்கப்பட்டது')}</span>
                         </>
                       ) : (

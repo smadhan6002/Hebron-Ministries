@@ -23,6 +23,7 @@ import {
 } from '../data/churchData';
 import { SupabaseServiceError } from '../lib/supabase';
 import {
+  changeAdminPassword as changeSupabaseAdminPassword,
   getVerifiedAdminSession,
   signInAdmin,
   signOutAdmin,
@@ -242,6 +243,7 @@ interface ChurchContentContextValue {
   refreshAuthStatus: () => Promise<void>;
   loginAdmin: (email: string, password: string) => Promise<void>;
   logoutAdmin: () => Promise<void>;
+  changeAdminPassword: (currentPassword: string, newPassword: string) => Promise<void>;
   addSong: (input: AddSongInput) => Promise<ManagedSongItem>;
   editSong: (id: string, input: UpdateSongInput) => Promise<ManagedSongItem>;
   deleteSong: (id: string) => Promise<void>;
@@ -357,6 +359,15 @@ export function ChurchContentProvider({ children }: { children: ReactNode }) {
       setAdminSession(null);
     }
   }, []);
+
+  const changeAdminPassword = useCallback(
+    async (currentPassword: string, newPassword: string): Promise<void> => {
+      await runAdminMutation(() =>
+        changeSupabaseAdminPassword(currentPassword, newPassword)
+      );
+    },
+    [runAdminMutation]
+  );
 
   const addSong = useCallback(
     async (input: AddSongInput): Promise<ManagedSongItem> => {
@@ -686,6 +697,7 @@ export function ChurchContentProvider({ children }: { children: ReactNode }) {
         refreshAuthStatus,
         loginAdmin,
         logoutAdmin,
+        changeAdminPassword,
         addSong,
         editSong,
         deleteSong,

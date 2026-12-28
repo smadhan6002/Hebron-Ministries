@@ -1,44 +1,76 @@
-import { useEffect, useState, type MouseEvent } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import {
-  HeartHandshake,
-  Lock,
+  Check,
+  ChevronDown,
   Menu,
-  Moon,
+  Palette,
   Phone,
-  ShieldCheck,
-  Sun,
+  UserPlus,
   X,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useChurchContent } from '../context/ChurchContentContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useNavigation, type PageId } from '../context/NavigationContext';
-import { useTheme } from '../context/ThemeContext';
+import { useTheme, type AppearancePreset } from '../context/ThemeContext';
 import { CHURCH_INFO, CHURCH_LOGO } from '../data/churchData';
-import { PAGE_PATHS } from '../lib/seo';
 
 const NAV_ITEMS: Array<{
   id: PageId;
+  href: string;
   en: string;
   ta: string;
 }> = [
-  { id: 'home', en: 'Home', ta: 'முகப்பு' },
-  { id: 'about', en: 'About Us', ta: 'எங்களைப் பற்றி' },
-  { id: 'services', en: 'Services', ta: 'ஆராதனை' },
-  { id: 'ministries', en: 'Ministries', ta: 'ஊழியங்கள்' },
-  { id: 'publications', en: 'Books & Magazine', ta: 'நூல்கள் & இதழ்' },
-  { id: 'membership', en: 'Membership', ta: 'அங்கத்துவம்' },
-  { id: 'contact', en: 'Contact Us', ta: 'தொடர்பு' },
+  { id: 'home', href: '/', en: 'Home', ta: 'முகப்பு' },
+  { id: 'about', href: '/about', en: 'About Us', ta: 'எங்களைப் பற்றி' },
+  { id: 'services', href: '/services', en: 'Services', ta: 'ஆராதனை' },
+  { id: 'ministries', href: '/ministries', en: 'Ministries', ta: 'ஊழியங்கள்' },
+  { id: 'branches', href: '/branches', en: 'Branch Churches', ta: 'கிளை சபைகள்' },
+  { id: 'publications', href: '/publications', en: 'Books & Magazine', ta: 'நூல்கள் & இதழ்' },
+  { id: 'contact', href: '/contact', en: 'Contact Us', ta: 'தொடர்பு' },
+];
+
+const APPEARANCE_OPTIONS: Array<{
+  id: AppearancePreset;
+  nameEn: string;
+  nameTa: string;
+  descEn: string;
+  descTa: string;
+  swatchBg: string;
+  swatchAccent: string;
+}> = [
+  {
+    id: 'theme4',
+    nameEn: 'Theme 4 · Classic Ivory & Maroon',
+    nameTa: 'தீம் 4 · வெள்ளை & மெரூன்',
+    descEn: 'Daylight sanctuary theme',
+    descTa: 'பகல் ஆலயத் தோற்றம்',
+    swatchBg: '#FFFFFF',
+    swatchAccent: '#8B1E3F',
+  },
+  {
+    id: 'theme5',
+    nameEn: 'Theme 5 · Midnight & Gold',
+    nameTa: 'தீம் 5 · இரவு & தங்கம்',
+    descEn: 'Rich dark sanctuary theme',
+    descTa: 'இருண்ட ஆலயத் தோற்றம்',
+    swatchBg: '#10091A',
+    swatchAccent: '#D4AF65',
+  },
 ];
 
 export function Header() {
   const { lang, setLang, t } = useLanguage();
   const { currentPage, navigateTo } = useNavigation();
-  const { theme, toggleTheme } = useTheme();
-  const { isAdminAuthenticated, siteSettings } = useChurchContent();
+  const { appearancePreset, setAppearancePreset } = useTheme();
+  const { siteSettings } = useChurchContent();
+
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [appearanceMenuOpen, setAppearanceMenuOpen] = useState(false);
   const [logoFailed, setLogoFailed] = useState(false);
+
+  const appearanceRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -53,11 +85,22 @@ export function Header() {
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setMobileMenuOpen(false);
+        setAppearanceMenuOpen(false);
+      }
+    };
+    const handleClickOutside = (e: globalThis.MouseEvent) => {
+      if (
+        appearanceRef.current &&
+        !appearanceRef.current.contains(e.target as Node)
+      ) {
+        setAppearanceMenuOpen(false);
       }
     };
     document.addEventListener('keydown', handleEscape);
+    document.addEventListener('mousedown', handleClickOutside);
     return () => {
       document.removeEventListener('keydown', handleEscape);
+      document.removeEventListener('mousedown', handleClickOutside);
     };
   }, []);
 
@@ -70,6 +113,7 @@ export function Header() {
     if (closeMobile) {
       setMobileMenuOpen(false);
     }
+    setAppearanceMenuOpen(false);
     navigateTo(page);
   };
 
@@ -77,17 +121,18 @@ export function Header() {
     <header
       className={`sticky top-0 z-40 border-b transition-[background-color,border-color,box-shadow] duration-200 ease-editorial ${
         scrolled
-          ? 'border-slate-200/90 bg-[#FFFFFF]/95 shadow-[0_6px_24px_-12px_rgba(11,30,71,0.12)] backdrop-blur-md dark:border-[#F4B41A]/20 dark:bg-[#0B1E47]/95'
-          : 'border-slate-200/70 bg-[#FFFFFF] dark:border-[#F4B41A]/15 dark:bg-[#0B1E47]'
+          ? 'border-slate-200/90 bg-[#FFFFFF]/95 shadow-[0_6px_24px_-12px_rgba(16,9,26,0.16)] backdrop-blur-md dark:border-[#D4AF65]/25 dark:bg-[#10091A]/95'
+          : 'border-slate-200/75 bg-[#FFFFFF] dark:border-[#D4AF65]/20 dark:bg-[#10091A]'
       }`}
     >
-      <div className="flex h-16 w-full items-center justify-between gap-2 px-3 sm:h-20 sm:px-6 lg:h-[82px] lg:px-10 xl:px-14">
-        {/* Zone 1: Frameless Transparent Crest + Prominent Wordmark */}
+      {/* Top Bar: Official Crest + Brand Wordmark + Utility Controls */}
+      <div className="relative z-30 flex h-16 w-full items-center justify-between gap-2 px-3 sm:h-20 sm:px-6 lg:h-[82px] lg:px-10 xl:px-14">
+        {/* Official Church Logo + Deep Maroon HEBRON MINISTRIES Wordmark */}
         <a
           href="/"
           onClick={(e) => handleNavClick(e, 'home', mobileMenuOpen)}
           className="group flex min-w-0 items-center gap-2.5 whitespace-nowrap focus-visible:rounded-md sm:gap-3.5"
-          aria-label="Hebron Castle Church Home"
+          aria-label="Hebron Ministries | Hebron Castle Church Home"
         >
           <span className="flex h-10 shrink-0 items-center justify-center transition-transform duration-200 ease-editorial group-hover:scale-105 sm:h-12 lg:h-14">
             {!logoFailed ? (
@@ -100,58 +145,125 @@ export function Header() {
                 className="h-full w-auto object-contain"
               />
             ) : (
-              <span className="font-display text-sm font-bold tracking-tight text-[#1B5CE6] dark:text-[#F4B41A]">
+              <span className="font-display text-sm font-bold tracking-tight text-[#8B1E3F] dark:text-[#D4AF65]">
                 HC
               </span>
             )}
           </span>
-          <span className="church-wordmark truncate text-[15px] font-bold leading-none tracking-[0.015em] sm:text-[32px] lg:text-[38px] xl:text-[44px]">
-            {siteSettings.churchName || CHURCH_INFO.shortName}
+          <span className="church-wordmark truncate text-[15px] font-bold leading-none tracking-[0.02em] sm:text-[30px] lg:text-[36px] xl:text-[42px]">
+            {siteSettings.churchName || CHURCH_INFO.name}
           </span>
         </a>
 
-        {/* Zone 3: Quick Utility Circles + Compact Language Switcher + Primary CTA + Admin Login */}
-        <div className="flex shrink-0 items-center gap-1 sm:gap-1.5 xl:gap-2">
+        {/* Utility Controls: Phone, Appearance (Theme 4 / Theme 5), Language, Maroon Offering, Gold Register */}
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <a
             href={CHURCH_INFO.address.phoneHref}
             aria-label={t('Call church office', 'திருச்சபையை அழைக்க')}
             title={CHURCH_INFO.address.phoneDisplay}
-            className="hidden h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-[#0B1E47] transition-colors hover:border-[#F4B41A] hover:bg-slate-50 hover:text-[#1B5CE6] 2xl:inline-flex dark:border-[#F4B41A]/30 dark:bg-[#10285A] dark:text-[#F4B41A] dark:hover:border-[#F4B41A]"
+            className="hidden h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-[#8B1E3F] transition-colors hover:border-[#D4AF65] hover:bg-[#FFF9EC] 2xl:inline-flex dark:border-[#D4AF65]/30 dark:bg-[#1B102C] dark:text-[#D4AF65] dark:hover:border-[#D4AF65]"
           >
             <Phone className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
 
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={
-              theme === 'dark'
-                ? t('Switch to light mode', 'வெளிச்ச நிலைக்கு மாற்றவும்')
-                : t('Switch to dark mode', 'இருண்ட நிலைக்கு மாற்றவும்')
-            }
-            className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 bg-white text-[#0B1E47] transition-colors hover:border-[#F4B41A] hover:bg-slate-50 hover:text-[#1B5CE6] sm:h-8 sm:w-8 dark:border-[#F4B41A]/30 dark:bg-[#10285A] dark:text-[#F4B41A] dark:hover:border-[#F4B41A]"
-          >
-            {theme === 'dark' ? (
-              <Sun className="h-3.5 w-3.5" aria-hidden="true" />
-            ) : (
-              <Moon className="h-3.5 w-3.5" aria-hidden="true" />
-            )}
-          </button>
+          {/* Appearance Dropdown Button (Theme 4 & Theme 5) */}
+          <div ref={appearanceRef} className="relative z-50">
+            <button
+              type="button"
+              onClick={() => setAppearanceMenuOpen((prev) => !prev)}
+              aria-expanded={appearanceMenuOpen}
+              aria-haspopup="menu"
+              aria-label={t('Appearance theme settings', 'தோற்றம் (Appearance) தேர்வு')}
+              className="inline-flex h-8 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 font-tamil text-[11px] font-semibold text-[#0B1E47] shadow-xs transition-colors hover:border-[#8B1E3F] hover:text-[#8B1E3F] sm:px-3 dark:border-[#D4AF65]/35 dark:bg-[#1B102C] dark:text-[#D4AF65] dark:hover:border-[#D4AF65]"
+            >
+              <Palette className="h-3.5 w-3.5 shrink-0 text-[#8B1E3F] dark:text-[#D4AF65]" aria-hidden="true" />
+              <span className="hidden sm:inline">{t('Appearance', 'தோற்றம்')}</span>
+              <span className="rounded bg-[#8B1E3F]/10 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#8B1E3F] dark:bg-[#D4AF65]/15 dark:text-[#D4AF65]">
+                {appearancePreset === 'theme4' ? 'T4' : 'T5'}
+              </span>
+              <ChevronDown
+                className={`hidden h-3 w-3 transition-transform sm:block ${
+                  appearanceMenuOpen ? 'rotate-180' : ''
+                }`}
+                aria-hidden="true"
+              />
+            </button>
 
-          {/* Compact Language Switcher */}
+            <AnimatePresence>
+              {appearanceMenuOpen && (
+                <motion.div
+                  role="menu"
+                  aria-label={t('Choose Appearance Theme', 'தோற்றத் தீம் தேர்வு')}
+                  initial={{ opacity: 0, y: 6, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 4, scale: 0.98 }}
+                  transition={{ duration: 0.16 }}
+                  className="absolute right-0 z-50 mt-2 w-72 overflow-hidden rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl sm:w-80 dark:border-[#D4AF65]/35 dark:bg-[#1A102B]"
+                >
+                  <p className="px-3 py-1.5 font-tamil text-[10px] font-bold tracking-wider text-[#8B1E3F] uppercase dark:text-[#D4AF65]">
+                    {t('Select Appearance', 'தோற்றத்தைத் தேர்ந்தெடுக்கவும்')}
+                  </p>
+                  {APPEARANCE_OPTIONS.map((opt) => {
+                    const active = appearancePreset === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        role="menuitemradio"
+                        aria-checked={active}
+                        onClick={() => {
+                          setAppearancePreset(opt.id);
+                          setAppearanceMenuOpen(false);
+                        }}
+                        className={`flex w-full items-center justify-between gap-2.5 rounded-xl px-3 py-2.5 text-left transition-colors ${
+                          active
+                            ? 'bg-[#8B1E3F]/10 text-[#8B1E3F] dark:bg-[#D4AF65]/15 dark:text-[#D4AF65]'
+                            : 'text-[#0B1E47] hover:bg-slate-50 dark:text-slate-100 dark:hover:bg-white/5'
+                        }`}
+                      >
+                        <div className="flex min-w-0 items-center gap-2.5">
+                          <span
+                            aria-hidden="true"
+                            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-slate-300 shadow-xs"
+                            style={{ backgroundColor: opt.swatchBg }}
+                          >
+                            <span
+                              className="h-2.5 w-2.5 rounded-full"
+                              style={{ backgroundColor: opt.swatchAccent }}
+                            />
+                          </span>
+                          <div className="min-w-0">
+                            <p className="truncate font-tamil text-xs font-bold">
+                              {lang === 'ta' ? opt.nameTa : opt.nameEn}
+                            </p>
+                            <p className="truncate font-tamil text-[10px] opacity-75">
+                              {lang === 'ta' ? opt.descTa : opt.descEn}
+                            </p>
+                          </div>
+                        </div>
+                        {active && <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
+                      </button>
+                    );
+                  })}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          {/* Language Switcher */}
           <div
             role="group"
             aria-label={t('Change language', 'மொழியை மாற்றவும்')}
-            className="inline-flex shrink-0 items-center gap-0.5 rounded-full border border-slate-200 bg-slate-50/90 p-0.5 dark:border-[#F4B41A]/25 dark:bg-[#10285A]"
+            className="inline-flex shrink-0 items-center gap-0.5 rounded-full border border-slate-200 bg-slate-50/90 p-0.5 dark:border-[#D4AF65]/30 dark:bg-[#1B102C]"
           >
             <button
               type="button"
               onClick={() => setLang('en')}
               aria-pressed={lang === 'en'}
-              className={`rounded-full px-1.5 py-0.5 text-[10.5px] font-semibold leading-tight transition-colors whitespace-nowrap shrink-0 xl:px-2 xl:text-[11px] ${
+              className={`rounded-full px-2 py-0.5 text-[10.5px] font-semibold leading-tight transition-colors whitespace-nowrap shrink-0 xl:px-2.5 xl:text-[11px] ${
                 lang === 'en'
-                  ? 'bg-[#F4B41A] text-[#0B1E47] shadow-xs'
-                  : 'text-slate-700 hover:text-[#0B1E47] dark:text-slate-200 dark:hover:text-[#F4B41A]'
+                  ? 'bg-[#8B1E3F] text-white shadow-xs dark:bg-[#D4AF65] dark:text-[#10091A]'
+                  : 'text-slate-700 hover:text-[#8B1E3F] dark:text-slate-200 dark:hover:text-[#D4AF65]'
               }`}
             >
               <span className="hidden 2xl:inline">English</span>
@@ -161,70 +273,43 @@ export function Header() {
               type="button"
               onClick={() => setLang('ta')}
               aria-pressed={lang === 'ta'}
-              className={`font-tamil rounded-full px-1.5 py-0.5 text-[10.5px] font-semibold leading-tight transition-colors whitespace-nowrap shrink-0 xl:px-2 xl:text-[11px] ${
+              className={`font-tamil rounded-full px-2 py-0.5 text-[10.5px] font-semibold leading-tight transition-colors whitespace-nowrap shrink-0 xl:px-2.5 xl:text-[11px] ${
                 lang === 'ta'
-                  ? 'bg-[#F4B41A] text-[#0B1E47] shadow-xs'
-                  : 'text-slate-700 hover:text-[#0B1E47] dark:text-slate-200 dark:hover:text-[#F4B41A]'
+                  ? 'bg-[#8B1E3F] text-white shadow-xs dark:bg-[#D4AF65] dark:text-[#10091A]'
+                  : 'text-slate-700 hover:text-[#8B1E3F] dark:text-slate-200 dark:hover:text-[#D4AF65]'
               }`}
             >
               தமிழ்
             </button>
           </div>
 
+          {/* Maroon Offering CTA Button (Noticeable on Desktop & Mobile Header) */}
           <a
             href="/offering"
-            onClick={(e) => handleNavClick(e, 'offering')}
-            className="hidden h-8 items-center gap-1.5 rounded-full border border-[#1B5CE6]/30 bg-white px-2.5 font-tamil text-[11px] font-bold text-[#1B5CE6] shadow-xs transition-all duration-200 ease-editorial hover:border-[#1B5CE6] hover:bg-[#1B5CE6] hover:text-white active:scale-[0.98] whitespace-nowrap shrink-0 md:inline-flex xl:px-3.5 xl:text-xs dark:border-[#F4B41A]/40 dark:bg-[#10285A] dark:text-[#F4B41A] dark:hover:bg-[#F4B41A] dark:hover:text-[#0B1E47]"
+            onClick={(e) => handleNavClick(e, 'offering', mobileMenuOpen)}
+            className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[#8B1E3F] px-3 font-tamil text-[11px] font-bold text-white shadow-sm shadow-[#8B1E3F]/30 transition-all duration-200 ease-editorial hover:bg-[#9B1C31] focus-visible:ring-2 focus-visible:ring-[#D4AF65] active:scale-[0.98] whitespace-nowrap shrink-0 xl:px-4 xl:text-xs dark:bg-[#9B1C31] dark:hover:bg-[#8B1E3F]"
           >
             <span>{t('Offering', 'காணிக்கை')}</span>
           </a>
 
+          {/* Register CTA Button (Membership) */}
           <a
-            href="/prayer-request"
-            onClick={(e) => handleNavClick(e, 'prayer-request')}
-            className="hidden h-8 items-center gap-1.5 rounded-full bg-[#F4B41A] px-2.5 font-tamil text-[11px] font-bold text-[#0B1E47] shadow-sm shadow-amber-500/25 transition-all duration-200 ease-editorial hover:bg-[#E0A10C] active:scale-[0.98] whitespace-nowrap shrink-0 md:inline-flex xl:px-3.5 xl:text-xs"
+            href="/membership"
+            onClick={(e) => handleNavClick(e, 'membership')}
+            className="hidden h-8 items-center gap-1.5 rounded-full border border-[#D4AF65] bg-[#D4AF65] px-3 font-tamil text-[11px] font-bold text-[#10091A] shadow-xs transition-all duration-200 ease-editorial hover:bg-[#c39d52] active:scale-[0.98] whitespace-nowrap shrink-0 md:inline-flex xl:px-4 xl:text-xs"
           >
-            <HeartHandshake className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>{t('Prayer Request', 'ஜெப விண்ணப்பம்')}</span>
+            <UserPlus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>{t('Register', 'பதிவு')}</span>
           </a>
 
-          <a
-            href="/admin"
-            onClick={(e) => handleNavClick(e, 'admin')}
-            aria-label={
-              isAdminAuthenticated
-                ? t('Admin Portal', 'நிர்வாகி பக்கம்')
-                : t('Admin Login', 'நிர்வாகி உள்நுழைவு')
-            }
-            className={`inline-flex h-7 items-center gap-1 rounded-full border px-2 font-tamil text-[10.5px] font-semibold transition-all duration-200 ease-editorial whitespace-nowrap shrink-0 sm:h-8 sm:gap-1.5 sm:px-2.5 sm:text-[11px] xl:px-3 xl:text-xs ${
-              currentPage === 'admin'
-                ? 'border-[#0B1E47] bg-[#0B1E47] text-[#F4B41A] shadow-xs dark:border-[#F4B41A] dark:bg-[#F4B41A] dark:text-[#0B1E47]'
-                : 'border-[#0B1E47]/20 bg-white text-[#0B1E47] hover:border-[#F4B41A] hover:bg-slate-50 hover:text-[#1B5CE6] dark:border-[#F4B41A]/35 dark:bg-[#10285A] dark:text-[#F4B41A] dark:hover:border-[#F4B41A] dark:hover:bg-[#163472]'
-            }`}
-          >
-            {isAdminAuthenticated ? (
-              <ShieldCheck className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
-            ) : (
-              <Lock className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
-            )}
-            <span className="sm:hidden">{t('Admin', 'நிர்வாகி')}</span>
-            <span className="hidden sm:inline 2xl:hidden">
-              {isAdminAuthenticated ? t('Admin Portal', 'நிர்வாகி') : t('Admin Login', 'நிர்வாகி')}
-            </span>
-            <span className="hidden 2xl:inline">
-              {isAdminAuthenticated
-                ? t('Admin Portal', 'நிர்வாகி பக்கம்')
-                : t('Admin Login', 'நிர்வாகி உள்நுழைவு')}
-            </span>
-          </a>
-
+          {/* Mobile Hamburger Menu Button */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-[#0B1E47] transition-colors hover:border-[#F4B41A] hover:text-[#1B5CE6] sm:h-9 sm:w-9 lg:hidden dark:border-[#F4B41A]/30 dark:bg-[#10285A] dark:text-[#F4B41A]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-[#8B1E3F] transition-colors hover:border-[#D4AF65] hover:bg-[#FFF9EC] sm:h-9 sm:w-9 lg:hidden dark:border-[#D4AF65]/35 dark:bg-[#1B102C] dark:text-[#D4AF65]"
           >
             {mobileMenuOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />
@@ -235,30 +320,29 @@ export function Header() {
         </div>
       </div>
 
-      {/* Zone 2: Dedicated Single-Line Navigation Bar */}
+      {/* Desktop Single-Line Primary Navigation Bar (No Prayer Altar, No Admin) */}
       <nav
         aria-label="Primary navigation"
-        className="hidden border-t border-slate-200/70 bg-[#F8FAFC]/60 px-6 lg:block lg:px-10 xl:px-14 dark:border-[#F4B41A]/15 dark:bg-[#081636]/70"
+        className="relative z-10 hidden border-t border-slate-200/75 bg-[#FAF8F9]/90 px-6 lg:block lg:px-10 xl:px-14 dark:border-[#D4AF65]/20 dark:bg-[#160D24]/90"
       >
         <div className="flex h-11 items-center justify-center gap-6 xl:gap-9">
           {NAV_ITEMS.map((link) => {
             const isActive = currentPage === link.id;
-
             return (
               <a
                 key={link.id}
-                href={PAGE_PATHS[link.id]}
+                href={link.href}
                 onClick={(e) => handleNavClick(e, link.id)}
                 className={`group relative py-2 font-tamil text-[13.5px] font-semibold whitespace-nowrap shrink-0 transition-colors duration-200 ${
                   isActive
-                    ? 'text-[#1B5CE6] dark:text-[#F4B41A]'
-                    : 'text-[#0B1E47] hover:text-[#1B5CE6] dark:text-slate-200 dark:hover:text-[#F4B41A]'
+                    ? 'text-[#8B1E3F] dark:text-[#D4AF65]'
+                    : 'text-[#0B1E47] hover:text-[#8B1E3F] dark:text-slate-100 dark:hover:text-[#D4AF65]'
                 }`}
               >
                 {lang === 'ta' ? link.ta : link.en}
                 <span
                   aria-hidden="true"
-                  className={`absolute inset-x-0 bottom-0 h-[2.5px] origin-center rounded-full bg-[#F4B41A] transition-transform duration-200 ease-editorial ${
+                  className={`absolute inset-x-0 bottom-0 h-[2.5px] origin-center rounded-full bg-[#8B1E3F] transition-transform duration-200 ease-editorial dark:bg-[#D4AF65] ${
                     isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                   }`}
                 />
@@ -278,68 +362,77 @@ export function Header() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden border-t border-slate-200 bg-[#FFFFFF] text-[#0B1E47] lg:hidden dark:border-[#F4B41A]/20 dark:bg-[#0B1E47] dark:text-slate-100"
+            className="overflow-hidden border-t border-slate-200 bg-[#FFFFFF] text-[#0B1E47] lg:hidden dark:border-[#D4AF65]/25 dark:bg-[#10091A] dark:text-slate-100"
           >
             <div className="w-full space-y-1 px-4 py-4 sm:px-6">
               {NAV_ITEMS.map((link) => {
                 const isActive = currentPage === link.id;
                 return (
-                  <div key={link.id}>
-                    <a
-                      href={PAGE_PATHS[link.id]}
-                      onClick={(e) => handleNavClick(e, link.id, true)}
-                      className={`flex min-h-[42px] items-center justify-between rounded-xl px-3.5 py-2 font-tamil text-sm font-medium transition-colors ${
-                        isActive
-                          ? 'bg-slate-50 text-[#1B5CE6] dark:bg-[#10285A] dark:text-[#F4B41A]'
-                          : 'text-[#0B1E47] hover:bg-slate-50/60 dark:text-slate-200 dark:hover:bg-[#10285A]/60'
-                      }`}
-                    >
-                      <span>{lang === 'ta' ? link.ta : link.en}</span>
-                      {isActive && (
-                        <span className="text-xs font-semibold text-[#1B5CE6] dark:text-[#F4B41A]">
-                          {t('Current', 'தற்போது')}
-                        </span>
-                      )}
-                    </a>
-                  </div>
+                  <a
+                    key={link.id}
+                    href={link.href}
+                    onClick={(e) => handleNavClick(e, link.id, true)}
+                    className={`flex min-h-[42px] items-center justify-between rounded-xl px-3.5 py-2 font-tamil text-sm font-medium transition-colors ${
+                      isActive
+                        ? 'bg-[#8B1E3F]/10 font-bold text-[#8B1E3F] dark:bg-[#1B102C] dark:text-[#D4AF65]'
+                        : 'text-[#0B1E47] hover:bg-slate-50 dark:text-slate-100 dark:hover:bg-[#1B102C]/60'
+                    }`}
+                  >
+                    <span>{lang === 'ta' ? link.ta : link.en}</span>
+                    {isActive && (
+                      <span className="text-xs font-semibold text-[#8B1E3F] dark:text-[#D4AF65]">
+                        {t('Current', 'தற்போது')}
+                      </span>
+                    )}
+                  </a>
                 );
               })}
 
-              <a
-                href="/admin"
-                onClick={(e) => handleNavClick(e, 'admin', true)}
-                className={`mt-1 flex min-h-[42px] items-center justify-between rounded-xl px-3.5 py-2 font-tamil text-sm font-medium transition-colors ${
-                  currentPage === 'admin'
-                    ? 'bg-slate-50 text-[#1B5CE6] dark:bg-[#10285A] dark:text-[#F4B41A]'
-                    : 'text-[#0B1E47] hover:bg-slate-50/60 dark:text-slate-200 dark:hover:bg-[#10285A]/60'
-                }`}
-              >
-                <span className="inline-flex items-center gap-2">
-                  <Lock className="h-3.5 w-3.5 text-[#1B5CE6] dark:text-[#F4B41A]" aria-hidden="true" />
-                  <span>{t('Admin Login', 'நிர்வாகி உள்நுழைவு')}</span>
-                </span>
-                {currentPage === 'admin' && (
-                  <span className="text-xs font-semibold text-[#1B5CE6] dark:text-[#F4B41A]">
-                    {t('Current', 'தற்போது')}
-                  </span>
-                )}
-              </a>
+              {/* Theme 4 / Theme 5 Switcher inside Mobile Menu */}
+              <div className="mt-2 rounded-2xl border border-slate-200 bg-slate-50/70 p-3 dark:border-[#D4AF65]/25 dark:bg-[#1B102C]">
+                <p className="font-tamil text-[11px] font-bold tracking-wider text-[#8B1E3F] uppercase dark:text-[#D4AF65]">
+                  {t('Appearance Theme', 'தோற்றத் தீம்')}
+                </p>
+                <div className="mt-2 grid grid-cols-2 gap-2">
+                  {APPEARANCE_OPTIONS.map((opt) => {
+                    const active = appearancePreset === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setAppearancePreset(opt.id)}
+                        className={`flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 font-tamil text-xs font-semibold transition-colors ${
+                          active
+                            ? 'border-[#8B1E3F] bg-[#8B1E3F] text-white dark:border-[#D4AF65] dark:bg-[#D4AF65] dark:text-[#10091A]'
+                            : 'border-slate-200 bg-white text-[#0B1E47] dark:border-[#D4AF65]/30 dark:bg-[#10091A] dark:text-slate-200'
+                        }`}
+                      >
+                        <span>
+                          {opt.id === 'theme4'
+                            ? t('Theme 4', 'தீம் 4')
+                            : t('Theme 5', 'தீம் 5')}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
 
               <div className="grid grid-cols-2 gap-2 pt-2.5">
                 <a
                   href="/offering"
                   onClick={(e) => handleNavClick(e, 'offering', true)}
-                  className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[#1B5CE6]/30 bg-white px-4 py-2 font-tamil text-sm font-bold text-[#1B5CE6] transition-colors hover:bg-[#1B5CE6] hover:text-white dark:border-[#F4B41A]/40 dark:bg-[#10285A] dark:text-[#F4B41A]"
+                  className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#8B1E3F] px-4 py-2 font-tamil text-sm font-bold text-white transition-colors hover:bg-[#9B1C31] dark:bg-[#9B1C31]"
                 >
                   <span>{t('Offering', 'காணிக்கை')}</span>
                 </a>
                 <a
-                  href="/prayer-request"
-                  onClick={(e) => handleNavClick(e, 'prayer-request', true)}
-                  className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#F4B41A] px-4 py-2 font-tamil text-sm font-bold text-[#0B1E47] transition-colors hover:bg-[#E0A10C]"
+                  href="/membership"
+                  onClick={(e) => handleNavClick(e, 'membership', true)}
+                  className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#D4AF65] px-4 py-2 font-tamil text-sm font-bold text-[#10091A] transition-colors hover:bg-[#c39d52]"
                 >
-                  <HeartHandshake className="h-4 w-4" aria-hidden="true" />
-                  <span>{t('Prayer Request', 'ஜெப விண்ணப்பம்')}</span>
+                  <UserPlus className="h-4 w-4" aria-hidden="true" />
+                  <span>{t('Register', 'பதிவு')}</span>
                 </a>
               </div>
             </div>

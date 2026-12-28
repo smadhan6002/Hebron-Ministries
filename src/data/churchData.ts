@@ -71,6 +71,8 @@ export interface MinistryItem {
   timingsTa?: string[];
   instagramUrl?: string;
   instagramHandle?: string;
+  youtubePlaylistUrl?: string;
+  isHistoricalPoster?: boolean;
 }
 
 export interface SocialChannel {
@@ -242,6 +244,17 @@ export const SUNDAY_SERVICES: SundayServiceItem[] = [
     note: 'Morning bilingual Tamil & English Sunday worship service.',
     noteTa: 'தமிழ் மற்றும் ஆங்கிலம் இருமொழி ஞாயிறு ஆராதனை வழிபாடு.',
   },
+  {
+    id: 'service-4',
+    serviceLabel: 'Service 4 — Special Miracle and Healing Service',
+    serviceLabelTa: 'ஆராதனை 4 — சிறப்பு அற்புதம் மற்றும் குணமாக்கும் ஆராதனை',
+    languages: 'All Congregations',
+    languagesTa: 'அனைத்து சபையாரும்',
+    timingPlaceholder: '6:00 PM – 8:00 PM',
+    timingPlaceholderTa: 'மாலை 6:00 – 8:00 மணி',
+    note: 'Sunday evening Special Miracle and Healing Service — prayer for healing, deliverance, and restoration.',
+    noteTa: 'ஞாயிறு மாலை சிறப்பு அற்புதம் மற்றும் குணமாக்கும் ஆராதனை — சுகம், விடுதலை மற்றும் ஆசீர்வாதத்திற்கான சிறப்பு ஜெபக் கூடுகை.',
+  },
 ];
 
 export const SERMONS_CHANNEL_PLAYLIST_ID = 'UUn782Y4QPdFFw6G8LBMQfOg';
@@ -293,11 +306,11 @@ export const SERMONS: SermonItem[] = [
     url: 'https://www.youtube.com/watch?v=TXGIqND6mio',
     label: 'Sermon Message 04',
     labelTa: 'தேவ செய்தி 04',
-    titlePlaceholder: 'Sunday Live — Isaiah 65:20',
-    titlePlaceholderTa: 'ஞாயிறு நேரலை செய்தி — ஏசாயா 65:20',
+    titlePlaceholder: 'Sunday Worship — Isaiah 65:20',
+    titlePlaceholderTa: 'ஞாயிறு தேவ செய்தி — ஏசாயா 65:20',
     speakerPlaceholder: 'Bishop Rev. Dr. K. B. Edison',
     speakerPlaceholderTa: 'பிஷப் ரெவ். டாக்டர் கே. பி. எடிசன்',
-    datePlaceholder: 'Sunday Live Archive',
+    datePlaceholder: 'Sunday Worship Archive',
     datePlaceholderTa: 'ஞாயிறு ஆராதனை தொகுப்பு',
   },
   {
@@ -319,11 +332,11 @@ export const SERMONS: SermonItem[] = [
     url: 'https://www.youtube.com/watch?v=OvPtObqWeBg',
     label: 'Sermon Message 06',
     labelTa: 'தேவ செய்தி 06',
-    titlePlaceholder: 'Sunday Live — Genesis 10:6',
-    titlePlaceholderTa: 'ஞாயிறு நேரலை செய்தி — ஆதியாகமம் 10:6',
+    titlePlaceholder: 'Sunday Worship — Genesis 10:6',
+    titlePlaceholderTa: 'ஞாயிறு தேவ செய்தி — ஆதியாகமம் 10:6',
     speakerPlaceholder: 'Bishop Rev. Dr. K. B. Edison',
     speakerPlaceholderTa: 'பிஷப் ரெவ். டாக்டர் கே. பி. எடிசன்',
-    datePlaceholder: 'Sunday Live Archive',
+    datePlaceholder: 'Sunday Worship Archive',
     datePlaceholderTa: 'ஞாயிறு ஆராதனை தொகுப்பு',
   },
   {
@@ -358,11 +371,11 @@ export const SERMONS: SermonItem[] = [
     url: 'https://www.youtube.com/watch?v=ODRL74VJ1QM',
     label: 'Sermon Message 09',
     labelTa: 'தேவ செய்தி 09',
-    titlePlaceholder: 'Sunday Live — Genesis 10:6–8',
-    titlePlaceholderTa: 'ஞாயிறு நேரலை செய்தி — ஆதியாகமம் 10:6–8',
+    titlePlaceholder: 'Sunday Worship — Genesis 10:6–8',
+    titlePlaceholderTa: 'ஞாயிறு தேவ செய்தி — ஆதியாகமம் 10:6–8',
     speakerPlaceholder: 'Bishop Rev. Dr. K. B. Edison',
     speakerPlaceholderTa: 'பிஷப் ரெவ். டாக்டர் கே. பி. எடிசன்',
-    datePlaceholder: 'Sunday Live Archive',
+    datePlaceholder: 'Sunday Worship Archive',
     datePlaceholderTa: 'ஞாயிறு ஆராதனை தொகுப்பு',
   },
 ];
@@ -621,16 +634,103 @@ export const MINISTRIES: MinistryItem[] = [
     category: 'Worship & Word',
     iconKey: 'scroll',
     image: '/assets/aistudio/Promise_word_image_34d4aff2.png',
-    imageAlt: 'Promise Word Service visual featuring Rev. Dr. K. B. Edison',
+    imageAlt: 'Promise Word Service visual featuring Bishop Rev. Dr. K. B. Edison',
     isPosterGraphic: true,
     descriptionPlaceholder:
-      'Monthly consecration and Promise Word worship service sharing God’s scriptural promises and blessing prayers.',
+      'Held on the first day of every month, sharing God’s scriptural Promise Word, consecration, and blessing prayers for families.',
     descriptionPlaceholderTa:
-      'தேவனுடைய வாக்குத்தத்த வசனங்களையும் ஆசீர்வாத ஜெபங்களையும் பகிரும் வாக்குத்தத்த ஆராதனை.',
-    timings: ['Morning: 6:00 AM – 7:30 AM', 'Evening: 6:00 PM – 8:00 PM'],
-    timingsTa: ['காலை: 6:00 – 7:30 மணி', 'மாலை: 6:00 – 8:00 மணி'],
-    schedulePlaceholder: 'Morning: 6:00 AM – 7:30 AM · Evening: 6:00 PM – 8:00 PM',
-    schedulePlaceholderTa: 'காலை: 6:00 – 7:30 · மாலை: 6:00 – 8:00',
+      'ஒவ்வொரு மாதத்தின் முதல் நாளிலும் தேவனுடைய வாக்குத்தத்த வசனங்களையும் ஆசீர்வாத ஜெபங்களையும் பகிரும் சிறப்பு ஆராதனை.',
+    timings: [
+      '1st of Every Month · Morning: 6:00 AM – 7:30 AM',
+      '1st of Every Month · Evening: 6:00 PM – 8:00 PM',
+    ],
+    timingsTa: [
+      'மாதத்தின் முதல் நாள் · காலை: 6:00 – 7:30 மணி',
+      'மாதத்தின் முதல் நாள் · மாலை: 6:00 – 8:00 மணி',
+    ],
+    schedulePlaceholder: '1st of Every Month · Morning 6:00 AM – 7:30 AM · Evening 6:00 PM – 8:00 PM',
+    schedulePlaceholderTa: 'மாதத்தின் முதல் நாள் · காலை 6:00 – 7:30 · மாலை 6:00 – 8:00',
+    youtubePlaylistUrl: 'https://youtube.com/playlist?list=PLvO91yVDExyKfBSYnYLvfcHjfQ3BZxYTE&si=Ygyu2W0LivD78oRK',
+  },
+  {
+    id: 'special-miracle-prayer-richie',
+    name: 'Special Miracle Prayer – Richie',
+    nameTa: 'சிறப்பு அற்புத ஜெபம் – போதகர் ரிச்சி',
+    category: 'Prayer Fellowships',
+    iconKey: 'hand-heart',
+    image: '/images/special-prayer-richie-poster.jpg',
+    imageAlt: 'Hebron Castle Church Prophetic Healing and Deliverance Service poster with Richie Edison',
+    isPosterGraphic: true,
+    isHistoricalPoster: true,
+    associationNote: 'With Richie Edison · Prophetic Healing & Deliverance Service',
+    associationNoteTa: 'போதகர் ரிச்சி எடிசன் · தீர்க்கதரிசன குணமாக்குதல் மற்றும் விடுதலை ஆராதனை',
+    descriptionPlaceholder:
+      'Special Prophetic Healing & Deliverance Prayer service ministered in association with Pastor Richie Edison at Peter Mansion (Edi Builders), Nungambakkam.',
+    descriptionPlaceholderTa:
+      'போதகர் ரிச்சி எடிசன் அவர்களுடன் இணைந்து நுங்கம்பாக்கம் பீட்டர் மேன்ஷனில் நடத்தப்பட்ட சிறப்பு குணமாக்குதல் மற்றும் விடுதலை ஜெபக் கூட்டம்.',
+    timings: [
+      'Event Poster Date: 20 September 2026',
+      'Time: 6:00 PM – 8:30 PM',
+      'Venue: Peter Mansion (Edi Builders), 17 PushpaNagar Main Road, Nungambakkam, Chennai – 34',
+    ],
+    timingsTa: [
+      'நிகழ்வு சுவரொட்டி தேதி: 20 செப்டம்பர் 2026',
+      'நேரம்: மாலை 6:00 – 8:30 மணி',
+      'இடம்: பீட்டர் மேன்ஷன் (Edi Builders), 17 புஷ்பா நகர் பிரதான சாலை, நுங்கம்பாக்கம், சென்னை – 34',
+    ],
+    schedulePlaceholder: 'Poster Record: 20 September 2026 · 6:00 PM – 8:30 PM',
+    schedulePlaceholderTa: 'சுவரொட்டி பதிவு: 20 செப்டம்பர் 2026 · மாலை 6:00 – 8:30',
+    youtubePlaylistUrl: 'https://youtube.com/playlist?list=PLvO91yVDExyLufPJemOTNxVKnHcTR5hig&si=MTJg89iF5TeYt2tz',
+  },
+  {
+    id: 'family-prayer-wednesday',
+    name: 'Family Prayer – Wednesday',
+    nameTa: 'குடும்ப ஜெபம் – புதன்',
+    category: 'Prayer Fellowships',
+    iconKey: 'home',
+    image: '/assets/aistudio/64816db9-1e03-44c9-8244-4fd2365928dc_de3e23b1.jpg',
+    imageAlt: 'Believers worshipping and praying together during Wednesday Family Prayer',
+    descriptionPlaceholder:
+      'Midweek Wednesday prayer fellowship uniting households in praise, Scripture encouragement, and earnest prayer for family harmony and blessing.',
+    descriptionPlaceholderTa:
+      'குடும்பங்களின் சமாதானம், ஐக்கியம் மற்றும் ஆசீர்வாதத்திற்காக ஒவ்வொரு புதன்கிழமையும் நடைபெறும் குடும்ப ஜெப ஐக்கியம்.',
+    timings: [
+      'Every Wednesday: 10:00 AM – 12:00 PM',
+      'Venue: Hebron Literature Centre, Nungambakkam',
+    ],
+    timingsTa: [
+      'ஒவ்வொரு புதன்கிழமையும்: காலை 10:00 – மதியம் 12:00 மணி',
+      'இடம்: எபிரோன் இலக்கிய மையம், நுங்கம்பாக்கம்',
+    ],
+    schedulePlaceholder: 'Wednesdays · 10:00 AM – 12:00 PM · Hebron Literature Centre',
+    schedulePlaceholderTa: 'புதன்கிழமை · காலை 10:00 – மதியம் 12:00 · எபிரோன் இலக்கிய மையம்',
+  },
+  {
+    id: 'breakthru-prayer',
+    name: 'Breakthrough Prayer',
+    nameTa: 'தடைகளை உடைக்கும் ஜெபம் (Breakthrough Prayer)',
+    category: 'Prayer Fellowships',
+    iconKey: 'sparkles',
+    image: '/images/breakthrough-prayer-poster.jpg',
+    imageAlt: 'Hebron Castle Church Breakthrough Prayer poster showing November 16 to 21 schedule at Hebron Literature Centre',
+    isPosterGraphic: true,
+    isHistoricalPoster: true,
+    descriptionPlaceholder:
+      'Focused faith and intercessory prayer gathering standing in the gap for spiritual breakthrough, deliverance, and household blessing.',
+    descriptionPlaceholderTa:
+      'ஆவிக்குரிய விடுதலைக்காகவும் வாழ்க்கையின் தடைகள் உடையவும் ஏறெடுக்கப்படும் விசுவாச ஜெப ஐக்கியம்.',
+    timings: [
+      'Printed Poster Schedule (Past Date): Nov 16th – 21st (Mon – Sat)',
+      'Time: 10:00 AM – 12:30 PM',
+      'Venue: Hebron Literature Centre, No 53, Pushpanagar 2nd Main Road, Nungambakkam, Chennai – 34',
+    ],
+    timingsTa: [
+      'சுவரொட்டி அட்டவணை (முந்தைய நிகழ்வு): நவம்பர் 16 – 21 (திங்கள் – சனி)',
+      'நேரம்: காலை 10:00 – மதியம் 12:30 மணி',
+      'இடம்: எபிரோன் இலக்கிய மையம், எண் 53, புஷ்பா நகர் 2வது பிரதான சாலை, நுங்கம்பாக்கம், சென்னை – 34',
+    ],
+    schedulePlaceholder: 'Poster Record: Nov 16th – 21st (Mon – Sat) · 10:00 AM – 12:30 PM',
+    schedulePlaceholderTa: 'முந்தைய சுவரொட்டி: நவம்பர் 16 – 21 (திங்கள் – சனி) · காலை 10:00 – 12:30',
   },
   {
     id: 'bible-study',
@@ -645,6 +745,7 @@ export const MINISTRIES: MinistryItem[] = [
       'Deep, verse-by-verse exposition of the Holy Scriptures designed to ground believers in sound biblical doctrine and daily Christian living.',
     descriptionPlaceholderTa:
       'விசுவாசிகளை சத்திய வேத உபதேசத்திலும் அன்றாட கிறிஸ்தவ வாழ்விலும் உறுதியாக்கும் ஆழமான வேத ஆராய்ச்சி பாடம்.',
+    youtubePlaylistUrl: 'https://youtube.com/playlist?list=PLvO91yVDExyJOFJAAAW7EQTKL4m20jKlH&si=OYNJZqVmPR_cIKBG',
   },
   {
     id: 'fasting-prayer',
@@ -660,54 +761,6 @@ export const MINISTRIES: MinistryItem[] = [
       'தேவ கிருபை, ஆவிக்குரிய எழுப்புதல் மற்றும் குடும்பங்களின் ஆசீர்வாதத்திற்காக சபையார் கூடி ஏறெடுக்கும் உபவாச ஜெபம்.',
   },
   {
-    id: 'family-prayer-wednesday',
-    name: 'Family Prayer – Wednesday',
-    nameTa: 'குடும்ப ஜெபம் – புதன்',
-    category: 'Prayer Fellowships',
-    iconKey: 'home',
-    image: '/assets/aistudio/64816db9-1e03-44c9-8244-4fd2365928dc_de3e23b1.jpg',
-    imageAlt: 'Believers worshipping and praying together during Wednesday Family Prayer',
-    descriptionPlaceholder:
-      'Midweek Wednesday Family Prayer fellowship uniting households in praise, Scripture encouragement, and prayer for family harmony and blessing.',
-    descriptionPlaceholderTa:
-      'குடும்பங்களின் சமாதானம், ஐக்கியம் மற்றும் ஆசீர்வாதத்திற்காக ஒவ்வொரு புதன்கிழமையும் நடைபெறும் குடும்ப ஜெப ஐக்கியம்.',
-  },
-  {
-    id: 'gideon-army',
-    name: 'Gideon Army – Youth Boys Meeting',
-    nameTa: 'கிதியோன் சேனை – வாலிப சகோதரர்கள் கூட்டம்',
-    category: 'Generations & Youth',
-    iconKey: 'shield',
-    image: '/assets/aistudio/13cb0647-0961-499d-ba1b-391750ccd900_a14cb6a5.jpg',
-    imageAlt: 'Young men gathered together in Gideon Army fellowship at Hebron Castle Church',
-    descriptionPlaceholder:
-      'Mentoring young men in godly character, Scripture devotion, bold faith, and active service for Christ.',
-    descriptionPlaceholderTa:
-      'வாலிப சகோதரர்களை தேவ பக்தியிலும் வேத சத்தியத்திலும் கிறிஸ்துவுக்கான சேவையிலும் வழிநடத்தும் ஐக்கியம்.',
-    timings: ['12:00 PM – 1:00 PM'],
-    timingsTa: ['மதியம் 12:00 – 1:00 மணி'],
-    schedulePlaceholder: '12:00 PM – 1:00 PM',
-    schedulePlaceholderTa: 'மதியம் 12:00 – 1:00 மணி',
-    instagramUrl: 'https://www.instagram.com/gideon._.army/',
-    instagramHandle: '@gideon._.army',
-  },
-  {
-    id: 'deborah-army',
-    name: 'Deborah Army – Youth Girls Meeting',
-    nameTa: 'தெபோரா சேனை – இளம் பெண்கள் கூட்டம்',
-    category: 'Generations & Youth',
-    iconKey: 'crown',
-    image: '/assets/aistudio/deborah_army_69c60f6e.png',
-    imageAlt: 'Deborah Army Youth Girls Meeting ministry banner',
-    isPosterGraphic: true,
-    descriptionPlaceholder:
-      'Empowering young women in Scripture, prayer, and godly purpose to arise, shine, and serve Christ faithfully.',
-    descriptionPlaceholderTa:
-      'வேத வசனம், ஜெபம் மற்றும் கிறிஸ்துவுக்குள்ளான சேவையில் இளம் பெண்களை எழும்பி பிரகாசிக்க ஊக்குவிக்கும் ஐக்கியம்.',
-    instagramUrl: 'https://www.instagram.com/debor_ah_army/',
-    instagramHandle: '@debor_ah_army',
-  },
-  {
     id: 'womens-fellowship',
     name: "Women's Fellowship",
     nameTa: 'பெண்கள் ஐக்கியம்',
@@ -717,9 +770,13 @@ export const MINISTRIES: MinistryItem[] = [
     imageAlt: "Hebron Women's Fellowship graphic featuring Matthew 18:20",
     isPosterGraphic: true,
     descriptionPlaceholder:
-      'A nurturing sisterhood fellowship where women gather to pray together, grow in God’s Word, encourage families, and serve in love.',
+      'A nurturing sisterhood fellowship where women gather every Sunday morning to pray together, grow in God’s Word, and encourage families.',
     descriptionPlaceholderTa:
-      'பெண்கள் ஒன்றிணைந்து ஜெபிக்கவும், தேவ வசனத்தில் வளரவும், குடும்பங்களை ஆவிக்குரிய விதத்தில் தாங்கவும் கூடும் அன்பின் ஐக்கியம்.',
+      'பெண்கள் ஒவ்வொரு ஞாயிறு காலையும் ஒன்றிணைந்து ஜெபிக்கவும், தேவ வசனத்தில் வளரவும் கூடும் அன்பின் ஐக்கியம்.',
+    timings: ['Every Sunday: 8:00 AM – 9:00 AM'],
+    timingsTa: ['ஒவ்வொரு ஞாயிறும்: காலை 8:00 – 9:00 மணி'],
+    schedulePlaceholder: 'Every Sunday · 8:00 AM – 9:00 AM',
+    schedulePlaceholderTa: 'ஒவ்வொரு ஞாயிறும் · காலை 8:00 – 9:00 மணி',
   },
   {
     id: 'hebron-kingdom-kids',
@@ -734,6 +791,50 @@ export const MINISTRIES: MinistryItem[] = [
       'Vibrant children’s ministry nurturing young hearts with Bible stories, worship songs, scripture memory, and joyful Christian fellowship.',
     descriptionPlaceholderTa:
       'சிறுவர்களின் உள்ளங்களில் வேத கதைகள், ஆராதனைப் பாடல்கள் மற்றும் கிறிஸ்தவ நற்பண்புகளை விதைக்கும் சிறுவர் ஊழியம்.',
+    timings: ['10:30 AM – 11:00 AM'],
+    timingsTa: ['காலை 10:30 – 11:00 மணி'],
+    schedulePlaceholder: '10:30 AM – 11:00 AM',
+    schedulePlaceholderTa: 'காலை 10:30 – 11:00 மணி',
+    youtubePlaylistUrl: 'https://youtube.com/playlist?list=PLvO91yVDExyKjXnRpaH3KCcpUdYqhjFlv&si=vOfdEk55JxIvtQgG',
+  },
+  {
+    id: 'deborah-army',
+    name: 'Deborah Army – Youth Girls Meeting',
+    nameTa: 'தெபோரா சேனை – இளம் பெண்கள் கூட்டம்',
+    category: 'Generations & Youth',
+    iconKey: 'crown',
+    image: '/assets/aistudio/deborah_army_69c60f6e.png',
+    imageAlt: 'Deborah Army Youth Girls Meeting ministry banner',
+    isPosterGraphic: true,
+    descriptionPlaceholder:
+      'Empowering young women in Scripture, prayer, and godly purpose to arise, shine, and serve Christ faithfully.',
+    descriptionPlaceholderTa:
+      'வேத வசனம், ஜெபம் மற்றும் கிறிஸ்துவுக்குள்ளான சேவையில் இளம் பெண்களை எழும்பி பிரகாசிக்க ஊக்குவிக்கும் ஐக்கியம்.',
+    timings: ['9:00 AM – 10:00 AM'],
+    timingsTa: ['காலை 9:00 – 10:00 மணி'],
+    schedulePlaceholder: '9:00 AM – 10:00 AM',
+    schedulePlaceholderTa: 'காலை 9:00 – 10:00 மணி',
+    instagramUrl: 'https://www.instagram.com/debor_ah_army/',
+    instagramHandle: '@debor_ah_army',
+  },
+  {
+    id: 'gideon-army',
+    name: 'Gideon Army – Youth Boys Meeting',
+    nameTa: 'கிதியோன் சேனை – வாலிப சகோதரர்கள் கூட்டம்',
+    category: 'Generations & Youth',
+    iconKey: 'shield',
+    image: '/images/gideon-army-group.jpg',
+    imageAlt: 'Young men gathered together in Gideon Army Youth Boys fellowship at Hebron Castle Church',
+    descriptionPlaceholder:
+      'Mentoring young men in godly character, Scripture devotion, bold faith, and active service for Christ.',
+    descriptionPlaceholderTa:
+      'வாலிப சகோதரர்களை தேவ பக்தியிலும் வேத சத்தியத்திலும் கிறிஸ்துவுக்கான சேவையிலும் வழிநடத்தும் ஐக்கியம்.',
+    timings: ['12:00 PM – 1:00 PM'],
+    timingsTa: ['மதியம் 12:00 – 1:00 மணி'],
+    schedulePlaceholder: '12:00 PM – 1:00 PM',
+    schedulePlaceholderTa: 'மதியம் 12:00 – 1:00 மணி',
+    instagramUrl: 'https://www.instagram.com/gideon._.army/',
+    instagramHandle: '@gideon._.army',
   },
   {
     id: 'hebron-hospital-ministry',
@@ -741,40 +842,17 @@ export const MINISTRIES: MinistryItem[] = [
     nameTa: 'எபிரோன் மருத்துவமனை ஊழியம்',
     category: 'Outreach & Literature',
     iconKey: 'heart-pulse',
-    image: '/src/assets/images/sunday_worship_sanctuary_1796273978193.jpg',
-    imageAlt: 'Hebron Hospital Ministry sanctuary care and intercession',
+    image: '/images/hospital-ministry-poster.jpg',
+    imageAlt: 'Hebron Castle Church Hospital Ministry poster showing Every Month 2nd and 3rd Week Evening 4:00 PM schedule',
+    isPosterGraphic: true,
     descriptionPlaceholder:
-      'Compassionate hospital visitation outreach bringing prayer, scriptural comfort, and encouragement to patients and their families in need.',
+      'Compassionate hospital visitation outreach held every month on the 2nd and 3rd week at 4:00 PM, bringing prayer, scriptural comfort, and encouragement to patients and families.',
     descriptionPlaceholderTa:
-      'மருத்துவமனைகளில் சிகிச்சை பெறும் நோயாளிகளையும் குடும்பங்களையும் நேரில் சந்தித்து ஜெப ஆறுதலும் அன்பும் வழங்கும் கருணை ஊழியம்.',
-  },
-  {
-    id: 'breakthru-prayer',
-    name: 'Breakthru Prayer',
-    nameTa: 'தடைகளை உடைக்கும் ஜெபம் (Breakthru)',
-    category: 'Prayer Fellowships',
-    iconKey: 'sparkles',
-    image: '/src/assets/images/hero_sanctuary_cathedral_1796273976750.jpg',
-    imageAlt: 'Bright peaceful church sanctuary bathed in morning light for prayer',
-    descriptionPlaceholder:
-      'Focused faith and intercessory prayer gathering standing in the gap for spiritual breakthrough and deliverance.',
-    descriptionPlaceholderTa:
-      'ஆவிக்குரிய விடுதலைக்காகவும் வாழ்க்கையின் தடைகள் உடையவும் ஏறெடுக்கப்படும் விசுவாச ஜெப ஐக்கியம்.',
-  },
-  {
-    id: 'special-miracle-prayer-richie',
-    name: 'Special Miracle Prayer – Richie',
-    nameTa: 'சிறப்பு அற்புத ஜெபம் – போதகர் ரிச்சி',
-    category: 'Prayer Fellowships',
-    iconKey: 'hand-heart',
-    image: '/assets/aistudio/2b01283f-ee3a-4eec-bd78-a4addc6a3a91_d3e85302.jpg',
-    imageAlt: 'Worship leaders and believers gathered on the sanctuary platform',
-    associationNote: 'Associated with Richie',
-    associationNoteTa: 'போதகர் ரிச்சி அவர்களுடன் இணைந்த ஊழியம்',
-    descriptionPlaceholder:
-      'Special Miracle Prayer service ministered in association with Pastor Richie Edison for healing, restoration, and prayer needs.',
-    descriptionPlaceholderTa:
-      'சுகம், மறுமலர்ச்சி மற்றும் அற்புதங்களுக்காக போதகர் ரிச்சி எடிசன் அவர்களுடன் இணைந்து நடத்தப்படும் சிறப்பு ஜெபக் கூட்டம்.',
+      'ஒவ்வொரு மாதமும் 2வது மற்றும் 3வது வாரம் மாலை 4:00 மணிக்கு மருத்துவமனைகளில் நோயாளிகளையும் குடும்பங்களையும் நேரில் சந்தித்து ஜெப ஆறுதலும் அன்பும் வழங்கும் கருணை ஊழியம்.',
+    timings: ['Every Month: 2nd Week & 3rd Week', 'Evening: 4:00 PM'],
+    timingsTa: ['ஒவ்வொரு மாதமும்: 2வது வாரம் & 3வது வாரம்', 'மாலை: 4:00 மணி'],
+    schedulePlaceholder: 'Every Month · 2nd & 3rd Week · Evening 4:00 PM',
+    schedulePlaceholderTa: 'ஒவ்வொரு மாதமும் · 2 & 3வது வாரம் · மாலை 4:00 மணி',
   },
   {
     id: 'hebron-care-ministry',
@@ -794,7 +872,7 @@ export const MINISTRIES: MinistryItem[] = [
 export const MAGAZINE_CONFIG = {
   title: 'Aayuthathari – Hebron Magazine',
   titleTa: 'ஆயுததாரி – எபிரோன் மாத இதழ்',
-  image: '/src/assets/images/magazine_editorial_print_1796273978985.jpg',
+  image: '/images/aayuthathari-magazine-cover.jpg',
   whatsappNumber: '', // Editable: Add official WhatsApp number in international format without + (e.g., 919962000469) once confirmed by client
   defaultEnquiryMessage:
     'Greetings! I would like to enquire about purchasing Aayuthathari – Hebron Magazine.',
@@ -877,8 +955,17 @@ export const HERO_SLIDES: HeroSlideItem[] = [
     alt: 'Full congregation standing in prayer and unity inside Hebron Castle Church',
     caption: 'Wholehearted Sunday Fellowship',
     captionTa: 'ஞாயிறு சபை ஐக்கியம்',
-    subtitle: 'Three Weekly Worship Services',
-    subtitleTa: 'மூன்று ஞாயிறு ஆராதனைகள்',
+    subtitle: 'Four Weekly Worship Services',
+    subtitleTa: 'நான்கு வாராந்திர ஞாயிறு ஆராதனைகள்',
+  },
+  {
+    id: 'slide-gideon-army',
+    src: '/images/gideon-army-group.jpg',
+    alt: 'Young men gathered together in Gideon Army Youth Fellowship at Hebron Castle Church',
+    caption: 'Gideon Army Youth Fellowship',
+    captionTa: 'கிதியோன் சேனை வாலிபர் ஐக்கியம்',
+    subtitle: 'Next Generation in Faith',
+    subtitleTa: 'விசுவாசத்தில் வளரும் இளம் தலைமுறை',
   },
   {
     id: 'slide-sisters-worship',

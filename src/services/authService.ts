@@ -144,6 +144,61 @@ export async function getVerifiedAdminSession(): Promise<VerifiedAdminSession | 
 }
 
 /**
+ * Verifies the current password and updates the authenticated admin's Supabase Auth password.
+ */
+export async function changeAdminPassword(
+  currentPassword: string,
+  newPassword: string
+): Promise<void> {
+  if (!currentPassword || !newPassword) {
+    throw new SupabaseServiceError(
+      'Current password and new password are required.',
+      { status: 400 }
+    );
+  }
+  if (newPassword.length < 8) {
+    throw new SupabaseServiceError(
+      'New password must be at least 8 characters long.',
+      { status: 400 }
+    );
+  }
+  if (currentPassword === newPassword) {
+    throw new SupabaseServiceError(
+      'New password must be different from the current password.',
+      { status: 400 }
+    );
+  }
+
+  const verified = await requireVerifiedAdminSession();
+  const adminEmail = verified.user.email;
+  if (!adminEmail) {
+    throw new SupabaseServiceError(
+      'Admin account email is unavailable in the active session.',
+      { status: 400 }
+    );
+  }
+
+  const { error: reauthError } = await supabase.auth.signInWithPassword({
+    email: adminEmail,
+    password: currentPassword,
+  });
+
+  if (reauthError) {
+    throw new SupabaseServiceError('Current password is incorrect.', {
+      status: 401,
+    });
+  }
+
+  const { error: updateError } = await supabase.auth.updateUser({
+    password: newPassword,
+  });
+
+  if (updateError) {
+    throw toServiceError(updateError, 'Failed to update admin password.');
+  }
+}
+
+/**
  * Guards admin-only DB and Storage mutations by enforcing a verified admin session.
  */
 export async function requireVerifiedAdminSession(): Promise<VerifiedAdminSession> {

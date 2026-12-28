@@ -70,7 +70,8 @@ type AdminTab =
   | 'events'
   | 'branches'
   | 'testimonies'
-  | 'settings';
+  | 'settings'
+  | 'security';
 type PhotoInputMode = 'upload' | 'url';
 
 type SiteImageSlotKey =
@@ -104,6 +105,7 @@ export function AdminPage() {
     refreshContent,
     loginAdmin,
     logoutAdmin,
+    changeAdminPassword,
     addSong,
     editSong,
     deleteSong,
@@ -132,6 +134,13 @@ export function AdminPage() {
   const [loginEmail, setLoginEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [currentAdminPassword, setCurrentAdminPassword] = useState('');
+  const [newAdminPassword, setNewAdminPassword] = useState('');
+  const [confirmNewPassword, setConfirmNewPassword] = useState('');
+  const [showSecurityPasswords, setShowSecurityPasswords] = useState(false);
+  const [passwordChangeError, setPasswordChangeError] = useState('');
+  const [passwordChangeSuccess, setPasswordChangeSuccess] = useState('');
+  const [passwordChangeSubmitting, setPasswordChangeSubmitting] = useState(false);
   const [authError, setAuthError] = useState('');
   const [authSubmitting, setAuthSubmitting] = useState(false);
 
@@ -342,7 +351,7 @@ export function AdminPage() {
 
   useEffect(() => {
     if (authStatus.loading || currentPage !== 'admin') return;
-    const expectedPath = isAdminAuthenticated ? '/admin' : '/admin-login';
+    const expectedPath = isAdminAuthenticated ? '/admin' : '/admin/login';
     if (window.location.pathname !== expectedPath || window.location.hash) {
       window.history.replaceState(null, '', expectedPath);
     }
@@ -443,6 +452,69 @@ export function AdminPage() {
       );
     } finally {
       setAuthSubmitting(false);
+    }
+  };
+
+  const handlePasswordChangeSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (passwordChangeSubmitting) return;
+    setPasswordChangeError('');
+    setPasswordChangeSuccess('');
+
+    if (!currentAdminPassword) {
+      setPasswordChangeError(
+        t('Please enter your current password.', 'தற்போதைய கடவுச்சொல்லை உள்ளிடவும்.')
+      );
+      return;
+    }
+    if (newAdminPassword.length < 8) {
+      setPasswordChangeError(
+        t(
+          'New password must be at least 8 characters long.',
+          'புதிய கடவுச்சொல் குறைந்தது 8 எழுத்துகள் இருக்க வேண்டும்.'
+        )
+      );
+      return;
+    }
+    if (newAdminPassword !== confirmNewPassword) {
+      setPasswordChangeError(
+        t(
+          'New password and confirmation do not match.',
+          'புதிய கடவுச்சொல்லும் உறுதிப்படுத்தலும் பொருந்தவில்லை.'
+        )
+      );
+      return;
+    }
+    if (newAdminPassword === currentAdminPassword) {
+      setPasswordChangeError(
+        t(
+          'Please choose a new password different from your current one.',
+          'தற்போதைய கடவுச்சொல்லிலிருந்து வேறுபட்ட புதிய கடவுச்சொல்லை உள்ளிடவும்.'
+        )
+      );
+      return;
+    }
+
+    setPasswordChangeSubmitting(true);
+    try {
+      await changeAdminPassword(currentAdminPassword, newAdminPassword);
+      setCurrentAdminPassword('');
+      setNewAdminPassword('');
+      setConfirmNewPassword('');
+      setPasswordChangeSuccess(
+        t(
+          'Admin password updated successfully via Supabase Auth.',
+          'நிர்வாக கடவுச்சொல் வெற்றிகரமாக மாற்றப்பட்டது.'
+        )
+      );
+    } catch (err) {
+      setPasswordChangeError(
+        err instanceof Error
+          ? err.message
+          : t('Could not update password.', 'கடவுச்சொல்லை மாற்ற முடியவில்லை.')
+      );
+    } finally {
+      setPasswordChangeSubmitting(false);
     }
   };
 
@@ -1327,6 +1399,8 @@ export function AdminPage() {
   const showBranchesBlock = activeTab === 'all' || activeTab === 'branches';
   const showTestimoniesBlock = activeTab === 'all' || activeTab === 'testimonies';
   const showSettingsBlock = activeTab === 'all' || activeTab === 'settings';
+  const showSecurityBlock =
+    activeTab === 'all' || activeTab === 'settings' || activeTab === 'security';
 
   return (
     <section
@@ -1376,6 +1450,7 @@ export function AdminPage() {
                   { id: 'branches', label: t('6. Branches', '6. கிளைகள்') },
                   { id: 'testimonies', label: t('7. Testimonies', '7. சாட்சிகள்') },
                   { id: 'settings', label: t('8. Text & Contact', '8. உரை & தொடர்பு') },
+                  { id: 'security', label: t('9. Change Password', '9. கடவுச்சொல் மாற்றம்') },
                 ] as const
               ).map((tab) => (
                 <button
@@ -3584,7 +3659,7 @@ export function AdminPage() {
                         label: t('Aayuthathari Magazine Cover', 'ஆயுததாரி இதழ் அட்டைப்படம்'),
                         value: magazineCoverImage,
                         setter: setMagazineCoverImage,
-                        fallback: '/assets/aistudio/Promise_word_image_34d4aff2.png',
+                        fallback: '/images/aayuthathari-magazine-cover.jpg',
                       },
                     ]
                   ).map((slot) => (
@@ -3674,6 +3749,143 @@ export function AdminPage() {
                   {settingsSuccess}
                 </p>
               )}
+            </form>
+          </div>
+        )}
+
+        {/* 9. ADMIN PASSWORD CHANGE (SUPABASE AUTH) */}
+        {showSecurityBlock && (
+          <div className="rounded-3xl border border-[#8B1E3F]/15 bg-white p-6 shadow-sm sm:p-8 dark:border-[#D4AF65]/25 dark:bg-[#1B102C]">
+            <div className="flex flex-col justify-between gap-4 border-b border-slate-100 pb-4 sm:flex-row sm:items-center dark:border-[#D4AF65]/15">
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FDF4F6] text-[#8B1E3F] dark:bg-[#10091A] dark:text-[#D4AF65]">
+                  <Lock className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="font-tamil text-xs font-semibold tracking-wider text-[#8B1E3F] uppercase dark:text-[#D4AF65]">
+                    {t('Account Security · Supabase Auth', 'கணக்கு பாதுகாப்பு · Supabase Auth')}
+                  </p>
+                  <h2 className="font-tamil font-display text-xl font-bold text-[#10091A] dark:text-white">
+                    {t('Change Admin Password', 'நிர்வாக கடவுச்சொல் மாற்றம்')}
+                  </h2>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setShowSecurityPasswords((prev) => !prev)}
+                className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-[#FCF8F9] px-3.5 py-1.5 font-tamil text-xs font-semibold text-[#10091A] transition-colors hover:border-[#8B1E3F] dark:border-[#D4AF65]/30 dark:bg-[#10091A] dark:text-slate-200"
+              >
+                {showSecurityPasswords ? (
+                  <>
+                    <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{t('Hide Passwords', 'மறை')}</span>
+                  </>
+                ) : (
+                  <>
+                    <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{t('Show Passwords', 'காட்டு')}</span>
+                  </>
+                )}
+              </button>
+            </div>
+
+            <form
+              onSubmit={handlePasswordChangeSubmit}
+              noValidate
+              className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3"
+            >
+              <div>
+                <label
+                  htmlFor="admin-current-password"
+                  className="block font-tamil text-xs font-semibold text-slate-700 dark:text-slate-200"
+                >
+                  {t('Current Password', 'தற்போதைய கடவுச்சொல்')} <span className="text-rose-600">*</span>
+                </label>
+                <input
+                  id="admin-current-password"
+                  type={showSecurityPasswords ? 'text' : 'password'}
+                  autoComplete="current-password"
+                  required
+                  value={currentAdminPassword}
+                  onChange={(e) => setCurrentAdminPassword(e.target.value)}
+                  placeholder="••••••••"
+                  className={inputClass}
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="admin-new-password"
+                  className="block font-tamil text-xs font-semibold text-slate-700 dark:text-slate-200"
+                >
+                  {t('New Password (min 8 chars)', 'புதிய கடவுச்சொல் (குறைந்தது 8 எழுத்துகள்)')}{' '}
+                  <span className="text-rose-600">*</span>
+                </label>
+                <input
+                  id="admin-new-password"
+                  type={showSecurityPasswords ? 'text' : 'password'}
+                  autoComplete="new-password"
+                  required
+                  value={newAdminPassword}
+                  onChange={(e) => setNewAdminPassword(e.target.value)}
+                  placeholder="••••••••"
+                  className={inputClass}
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="admin-confirm-password"
+                  className="block font-tamil text-xs font-semibold text-slate-700 dark:text-slate-200"
+                >
+                  {t('Confirm New Password', 'புதிய கடவுச்சொல்லை உறுதி செய்க')}{' '}
+                  <span className="text-rose-600">*</span>
+                </label>
+                <input
+                  id="admin-confirm-password"
+                  type={showSecurityPasswords ? 'text' : 'password'}
+                  autoComplete="new-password"
+                  required
+                  value={confirmNewPassword}
+                  onChange={(e) => setConfirmNewPassword(e.target.value)}
+                  placeholder="••••••••"
+                  className={inputClass}
+                />
+              </div>
+
+              {passwordChangeError && (
+                <p
+                  role="alert"
+                  className="md:col-span-3 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 font-tamil text-xs font-medium text-rose-700 dark:border-rose-500/30 dark:bg-rose-950/30 dark:text-rose-300"
+                >
+                  {passwordChangeError}
+                </p>
+              )}
+
+              {passwordChangeSuccess && (
+                <p
+                  role="status"
+                  className="md:col-span-3 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 font-tamil text-xs font-medium text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-950/30 dark:text-emerald-200"
+                >
+                  {passwordChangeSuccess}
+                </p>
+              )}
+
+              <div className="md:col-span-3">
+                <button
+                  type="submit"
+                  disabled={passwordChangeSubmitting}
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#8B1E3F] px-7 py-2.5 font-tamil text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#9B1C31] disabled:opacity-60 dark:bg-[#D4AF65] dark:text-[#10091A] dark:hover:bg-[#e3c179]"
+                >
+                  <Lock className="h-4 w-4" aria-hidden="true" />
+                  <span>
+                    {passwordChangeSubmitting
+                      ? t('Updating Password...', 'புதுப்பிக்கிறது...')
+                      : t('Update Password', 'கடவுச்சொல்லைப் புதுப்பி')}
+                  </span>
+                </button>
+              </div>
             </form>
           </div>
         )}

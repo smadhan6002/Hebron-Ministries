@@ -10,6 +10,7 @@ export const CHURCH_LOGO_URL = `${SITE_ORIGIN}/assets/aistudio/1599115761397_hcc
 export const PAGE_PATHS: Record<PageId, string> = {
   home: '/',
   about: '/about',
+  branches: '/branches',
   services: '/services',
   sermons: '/sermons',
   songs: '/songs',
@@ -41,20 +42,38 @@ interface BilingualSeoEntry {
 const SEO_BY_PAGE: Record<PageId, BilingualSeoEntry> = {
   home: {
     en: {
-      title: 'Hebron Ministries, Chennai | Hebron Castle Church – Worship, Prayer & Word',
+      title: 'Hebron Ministries | Hebron Castle Church',
       description:
-        'Hebron Ministries and Hebron Castle Church in Nungambakkam, Chennai. Join Sunday worship services, Daily Manna promise words, Tamil Christian sermons, worship songs, and prayer meetings.',
+        'Hebron Ministries and Hebron Castle Church in Nungambakkam, Chennai. Join Sunday worship services, Daily Manna promise words, Tamil Christian sermons, worship songs, and ministries.',
       keywords:
         'Hebron Ministries, Hebron Castle Church, Hebron Ministries Chennai, Christian Church Nungambakkam, Tamil Christian Ministry, Church Prayer Services, Christian Worship, Christian Sermons',
       breadcrumbName: 'Home',
     },
     ta: {
-      title: 'எபிரோன் ஊழியங்கள், சென்னை | எபிரோன் கோட்டை திருச்சபை – ஆராதனை, ஜெபம் & திருவசனம்',
+      title: 'எபிரோன் ஊழியங்கள் | எபிரோன் கோட்டை திருச்சபை',
       description:
-        'சென்னை நுங்கம்பாக்கத்தில் உள்ள எபிரோன் ஊழியங்கள் மற்றும் எபிரோன் கோட்டை திருச்சபை. ஞாயிறு ஆராதனை, தினசரி மன்னா வாக்குத்தத்தம், தேவ செய்திகள், எபிரோன் பாடல்கள் மற்றும் ஜெப ஐக்கியத்தில் இணையுங்கள்.',
+        'சென்னை நுங்கம்பாக்கத்தில் உள்ள எபிரோன் ஊழியங்கள் மற்றும் எபிரோன் கோட்டை திருச்சபை. ஞாயிறு ஆராதனை, தினசரி மன்னா வாக்குத்தத்தம், தேவ செய்திகள், எபிரோன் பாடல்கள் மற்றும் ஊழியங்களில் இணையுங்கள்.',
       keywords:
         'எபிரோன் ஊழியங்கள், எபிரோன் கோட்டை திருச்சபை, சென்னை கிறிஸ்தவ தேவாலயம், தமிழ் ஆராதனை, தேவ செய்திகள், ஜெப விண்ணப்பம்',
       breadcrumbName: 'முகப்பு',
+    },
+  },
+  branches: {
+    en: {
+      title: 'Branch Churches | Hebron Ministries | Hebron Castle Church',
+      description:
+        'Discover Hebron Ministries branch churches serving congregations across Tamil Nadu and Andhra Pradesh.',
+      keywords:
+        'Hebron Ministries Branch Churches, Hebron Church Kooduvelichavadi, Tamil Nadu Hebron Churches, Andhra Pradesh Hebron Churches',
+      breadcrumbName: 'Branch Churches',
+    },
+    ta: {
+      title: 'கிளைத் திருச்சபைகள் | எபிரோன் ஊழியங்கள் | எபிரோன் கோட்டை திருச்சபை',
+      description:
+        'தமிழ்நாடு மற்றும் ஆந்திரப் பிரதேசம் முழுவதும் செயல்படும் எபிரோன் ஊழியங்களின் கிளைத் திருச்சபைகளைப் பற்றி அறிந்து கொள்ளுங்கள்.',
+      keywords:
+        'எபிரோன் கிளைத் திருச்சபைகள், தமிழ்நாடு கிளை சபைகள், ஆந்திரப் பிரதேசம் எபிரோன் சபைகள்',
+      breadcrumbName: 'கிளைத் திருச்சபைகள்',
     },
   },
   about: {

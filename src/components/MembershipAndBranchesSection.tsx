@@ -265,22 +265,22 @@ export function MembershipAndBranchesSection({
       id={homePreview ? 'branches' : 'membership'}
       className={`py-10 transition-colors duration-200 sm:py-14 ${
         homePreview
-          ? 'border-t border-slate-200/80 bg-[#F8FAFC]/55 dark:border-[#F4B41A]/20 dark:bg-[#09193D]'
-          : 'bg-[#FFFFFF] dark:bg-[#0B1E47]'
+          ? 'border-t border-[#8B1E3F]/15 bg-[#FCF8F9] dark:border-[#D4AF65]/20 dark:bg-[#10091A]'
+          : 'bg-[#FFFFFF] dark:bg-[#10091A]'
       }`}
     >
       <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
         {/* Membership Registration Form (Section 15) — shown on Membership page */}
         {!homePreview && (
           <Reveal>
-            <div className="overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-[0_20px_50px_-20px_rgba(11,30,71,0.12)] dark:border-[#F4B41A]/25 dark:bg-[#10285A]">
-            <div className="border-b border-slate-200/80 bg-[#F8FAFC]/90 px-6 py-7 sm:px-10 dark:border-[#F4B41A]/20 dark:bg-[#081636]">
+            <div className="overflow-hidden rounded-3xl border border-[#8B1E3F]/15 bg-white shadow-[0_20px_50px_-20px_rgba(16,9,26,0.14)] dark:border-[#D4AF65]/25 dark:bg-[#1B102C]">
+            <div className="border-b border-[#8B1E3F]/10 bg-[#FCF8F9] px-6 py-7 sm:px-10 dark:border-[#D4AF65]/20 dark:bg-[#120A1E]">
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
-                  <p className="font-tamil text-xs font-semibold tracking-[0.18em] text-[#1B5CE6] uppercase dark:text-[#F4B41A]">
+                  <p className="font-tamil text-xs font-semibold tracking-[0.18em] text-[#8B1E3F] uppercase dark:text-[#D4AF65]">
                     {t('Church Membership Details', 'திருச்சபை அங்கத்துவ விவரங்கள்')}
                   </p>
-                  <h1 className="mt-1.5 font-tamil font-display text-2xl font-bold tracking-tight text-[#0B1E47] sm:text-3xl dark:text-white">
+                  <h1 className="mt-1.5 font-tamil font-display text-2xl font-bold tracking-tight text-[#10091A] sm:text-3xl dark:text-white">
                     {t('Membership Registration Form', 'திருச்சபை அங்கத்துவப் பதிவு படிவம்')}
                   </h1>
                   <GoldRule className="mt-3.5" />
@@ -291,7 +291,7 @@ export function MembershipAndBranchesSection({
                     )}
                   </p>
                 </div>
-                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 text-[#1B5CE6] dark:border-[#F4B41A]/30 dark:bg-[#0B1E47] dark:text-[#F4B41A]">
+                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#8B1E3F]/15 bg-white text-[#8B1E3F] dark:border-[#D4AF65]/30 dark:bg-[#10091A] dark:text-[#D4AF65]">
                   <UserPlus className="h-6 w-6" aria-hidden="true" />
                 </span>
               </div>
