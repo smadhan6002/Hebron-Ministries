@@ -122,13 +122,13 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="bg-[#FFFFFF] py-10 transition-colors duration-200 sm:py-14 dark:bg-[#10091A]"
+      className="bg-[#FFFFFF] py-10 transition-colors duration-200 sm:py-14 dark:bg-[#10234F]"
     >
       <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
         <Reveal>
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
-              <p className="font-tamil text-xs font-semibold tracking-[0.18em] text-[#8B1E3F] uppercase dark:text-[#D4AF65]">
+              <p className="font-tamil text-xs font-semibold tracking-[0.18em] text-[#1D4E89] uppercase dark:text-[#E5B52E]">
                 {t('Leadership & Calling', 'தலைமைத்துவம் & தேவ அழைப்பு')}
               </p>
               <h1 className="mt-2 font-tamil font-display text-3xl font-bold tracking-tight text-[#0B1E47] [text-wrap:balance] sm:text-4xl dark:text-white">
@@ -140,7 +140,7 @@ export function AboutSection() {
             <button
               type="button"
               onClick={() => navigateTo('branches')}
-              className="inline-flex min-h-[42px] shrink-0 items-center gap-2 self-start rounded-full border border-[#8B1E3F]/30 bg-white px-5 py-2 font-tamil text-xs font-bold text-[#8B1E3F] shadow-xs transition-colors hover:bg-[#8B1E3F] hover:text-white sm:self-auto dark:border-[#D4AF65]/40 dark:bg-[#1B102C] dark:text-[#D4AF65] dark:hover:bg-[#D4AF65] dark:hover:text-[#10091A]"
+              className="inline-flex min-h-[42px] shrink-0 items-center gap-2 self-start rounded-full border border-[#1D4E89]/30 bg-white px-5 py-2 font-tamil text-xs font-bold text-[#1D4E89] shadow-xs transition-colors hover:bg-[#1D4E89] hover:text-white sm:self-auto dark:border-[#E5B52E]/40 dark:bg-[#172B4D] dark:text-[#E5B52E] dark:hover:bg-[#E5B52E] dark:hover:text-[#10234F]"
             >
               <span>{t('Explore Branch Churches', 'கிளைத் திருச்சபைகளைக் காண்க')}</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -150,9 +150,9 @@ export function AboutSection() {
 
         {/* Subsection 1: Bishop Rev. Dr. K. B. Edison Profile & Biography */}
         <Reveal delay={0.06} className="mt-10">
-          <div className="overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-[0_14px_40px_-20px_rgba(16,9,26,0.12)] transition-shadow duration-300 hover:shadow-lg dark:border-[#D4AF65]/25 dark:bg-[#1B102C]">
-            <div className="flex flex-col items-center justify-center border-b border-slate-200/80 bg-[#FAF8F9]/90 p-6 sm:p-10 dark:border-[#D4AF65]/20 dark:bg-[#160D24]">
-              <RevealMedia className="w-full max-w-[520px] overflow-hidden rounded-2xl border-2 border-[#D4AF65]/70 bg-white shadow-md dark:border-[#D4AF65]/45 dark:bg-[#10091A]">
+          <div className="overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-[0_14px_40px_-20px_rgba(16,35,79,0.12)] transition-shadow duration-300 hover:shadow-lg dark:border-[#E5B52E]/25 dark:bg-[#172B4D]">
+            <div className="flex flex-col items-center justify-center border-b border-slate-200/80 bg-[#F5F7FA]/90 p-6 sm:p-10 dark:border-[#E5B52E]/20 dark:bg-[#172B4D]">
+              <RevealMedia className="w-full max-w-[520px] overflow-hidden rounded-2xl border-2 border-[#E5B52E]/70 bg-white shadow-md dark:border-[#E5B52E]/45 dark:bg-[#10234F]">
                 {!portraitFailed ? (
                   <img
                     src={siteSettings.familyPhotoImage || '/assets/aistudio/pastor_family.jpg'}
@@ -167,9 +167,9 @@ export function AboutSection() {
                     className="block h-auto w-full object-contain transition-transform duration-500 ease-editorial hover:scale-[1.02]"
                   />
                 ) : (
-                  <div className="flex h-64 w-full flex-col items-center justify-center bg-[#FAF8F9] p-6 text-center dark:bg-[#10091A]">
+                  <div className="flex h-64 w-full flex-col items-center justify-center bg-[#F5F7FA] p-6 text-center dark:bg-[#10234F]">
                     <UserRound
-                      className="h-10 w-10 text-[#8B1E3F] dark:text-[#D4AF65]"
+                      className="h-10 w-10 text-[#1D4E89] dark:text-[#E5B52E]"
                       aria-hidden="true"
                     />
                     <p className="mt-3 font-tamil font-display text-base font-semibold text-[#0B1E47] dark:text-white">
@@ -181,21 +181,21 @@ export function AboutSection() {
             </div>
 
             <div className="p-6 sm:p-10">
-              <p className="font-tamil text-xs font-semibold tracking-[0.16em] text-[#8B1E3F] uppercase dark:text-[#D4AF65]">
+              <p className="font-tamil text-xs font-semibold tracking-[0.16em] text-[#1D4E89] uppercase dark:text-[#E5B52E]">
                 {t('About the Bishop & Founder', 'பிஷப் மற்றும் நிறுவனர் குறித்து')}
               </p>
               <h2 className="mt-2 font-tamil font-display text-2xl font-bold tracking-tight text-[#0B1E47] sm:text-3xl dark:text-white">
                 {siteSettings.pastorName ||
                   (lang === 'ta' ? PASTOR_INFO.nameTa : PASTOR_INFO.name)}
               </h2>
-              <p className="mt-1.5 font-tamil text-sm font-medium text-slate-600 dark:text-[#D4AF65]/90">
+              <p className="mt-1.5 font-tamil text-sm font-medium text-slate-600 dark:text-[#E5B52E]/90">
                 {siteSettings.pastorDesignation ||
                   (lang === 'ta'
                     ? 'பி.எஸ்சி., பி.ஆர்க்., டி.டி., எம்.மின். · நிறுவனர் & தலைவர், எபிரோன் ஊழியங்கள்'
                     : 'B.Sc., B.Arch., D.D., M.Min. · Founder & President, Hebron Ministries')}
               </p>
 
-              <div className="my-6 h-px w-full bg-slate-200/80 dark:bg-[#D4AF65]/20" aria-hidden="true" />
+              <div className="my-6 h-px w-full bg-slate-200/80 dark:bg-[#E5B52E]/20" aria-hidden="true" />
 
               <p className="max-w-3xl font-tamil text-base leading-relaxed text-slate-700 dark:text-slate-200">
                 {siteSettings.pastorBio ||
@@ -206,17 +206,17 @@ export function AboutSection() {
               </p>
 
               {/* Global & National Leadership Grid */}
-              <div className="mt-8 border-t border-slate-200/80 pt-7 dark:border-[#D4AF65]/20">
-                <h3 className="font-tamil text-xs font-bold tracking-wider text-[#8B1E3F] uppercase dark:text-[#D4AF65]">
+              <div className="mt-8 border-t border-slate-200/80 pt-7 dark:border-[#E5B52E]/20">
+                <h3 className="font-tamil text-xs font-bold tracking-wider text-[#1D4E89] uppercase dark:text-[#E5B52E]">
                   {t('Global & National Leadership', 'உலகளாவிய & தேசிய தலைமைப் பொறுப்புகள்')}
                 </h3>
                 <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
                   {LEADERSHIP_ROLES.map((role) => (
                     <div
                       key={role.titleEn}
-                      className="rounded-2xl border border-slate-200/90 bg-[#FAF8F9] p-4 shadow-xs dark:border-[#D4AF65]/20 dark:bg-[#10091A]"
+                      className="rounded-2xl border border-slate-200/90 bg-[#F5F7FA] p-4 shadow-xs dark:border-[#E5B52E]/20 dark:bg-[#10234F]"
                     >
-                      <p className="font-tamil text-xs font-bold text-[#8B1E3F] dark:text-[#D4AF65]">
+                      <p className="font-tamil text-xs font-bold text-[#1D4E89] dark:text-[#E5B52E]">
                         {lang === 'ta' ? role.titleTa : role.titleEn}
                       </p>
                       <p className="mt-1 font-tamil text-sm font-medium text-[#0B1E47] dark:text-slate-100">
@@ -228,9 +228,9 @@ export function AboutSection() {
               </div>
 
               {/* Personal Life, Architecture & Family Cards */}
-              <div className="mt-8 grid grid-cols-1 gap-5 border-t border-slate-200/80 pt-7 lg:grid-cols-2 dark:border-[#D4AF65]/20">
-                <div className="rounded-2xl border border-slate-200/90 bg-[#FAF8F9] p-5 shadow-xs dark:border-[#D4AF65]/20 dark:bg-[#10091A]">
-                  <h3 className="font-tamil text-xs font-bold tracking-wider text-[#8B1E3F] uppercase dark:text-[#D4AF65]">
+              <div className="mt-8 grid grid-cols-1 gap-5 border-t border-slate-200/80 pt-7 lg:grid-cols-2 dark:border-[#E5B52E]/20">
+                <div className="rounded-2xl border border-slate-200/90 bg-[#F5F7FA] p-5 shadow-xs dark:border-[#E5B52E]/20 dark:bg-[#10234F]">
+                  <h3 className="font-tamil text-xs font-bold tracking-wider text-[#1D4E89] uppercase dark:text-[#E5B52E]">
                     {t('Personal Life & Ministry Beginnings', 'வாழ்க்கை & ஊழிய ஆரம்பம்')}
                   </h3>
                   <p className="mt-2 font-tamil text-sm leading-relaxed text-slate-700 dark:text-slate-200">
@@ -248,8 +248,8 @@ export function AboutSection() {
                 </div>
 
                 <div className="flex flex-col gap-5">
-                  <div className="flex-1 rounded-2xl border border-slate-200/90 bg-[#FAF8F9] p-5 shadow-xs dark:border-[#D4AF65]/20 dark:bg-[#10091A]">
-                    <h3 className="font-tamil text-xs font-bold tracking-wider text-[#8B1E3F] uppercase dark:text-[#D4AF65]">
+                  <div className="flex-1 rounded-2xl border border-slate-200/90 bg-[#F5F7FA] p-5 shadow-xs dark:border-[#E5B52E]/20 dark:bg-[#10234F]">
+                    <h3 className="font-tamil text-xs font-bold tracking-wider text-[#1D4E89] uppercase dark:text-[#E5B52E]">
                       {t('Professional Architectural Career', 'கட்டிடக்கலை தொழில்முறைப் பணி')}
                     </h3>
                     <p className="mt-2 font-tamil text-sm leading-relaxed text-slate-700 dark:text-slate-200">
@@ -260,8 +260,8 @@ export function AboutSection() {
                     </p>
                   </div>
 
-                  <div className="flex-1 rounded-2xl border border-slate-200/90 bg-[#FAF8F9] p-5 shadow-xs dark:border-[#D4AF65]/20 dark:bg-[#10091A]">
-                    <h3 className="font-tamil text-xs font-bold tracking-wider text-[#8B1E3F] uppercase dark:text-[#D4AF65]">
+                  <div className="flex-1 rounded-2xl border border-slate-200/90 bg-[#F5F7FA] p-5 shadow-xs dark:border-[#E5B52E]/20 dark:bg-[#10234F]">
+                    <h3 className="font-tamil text-xs font-bold tracking-wider text-[#1D4E89] uppercase dark:text-[#E5B52E]">
                       {t('Family Establishment', 'குடும்ப வாழ்க்கை')}
                     </h3>
                     <p className="mt-2 font-tamil text-sm leading-relaxed text-slate-700 dark:text-slate-200">
@@ -275,13 +275,13 @@ export function AboutSection() {
               </div>
 
               {/* Three Divine Callings */}
-              <div className="mt-8 rounded-2xl border border-[#D4AF65]/45 bg-[#FFFDF8] p-6 shadow-xs dark:border-[#D4AF65]/30 dark:bg-[#10091A]">
-                <h3 className="font-tamil text-xs font-bold tracking-wider text-[#8B1E3F] uppercase dark:text-[#D4AF65]">
+              <div className="mt-8 rounded-2xl border border-[#E5B52E]/45 bg-[#F5F7FA] p-6 shadow-xs dark:border-[#E5B52E]/30 dark:bg-[#10234F]">
+                <h3 className="font-tamil text-xs font-bold tracking-wider text-[#1D4E89] uppercase dark:text-[#E5B52E]">
                   {t('The Divine Calling to Ministry', 'ஊழியத்திற்கான தெய்வீக அழைப்பு')}
                 </h3>
                 <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
-                  <div className="rounded-xl border border-slate-200/80 bg-white p-4 dark:border-[#D4AF65]/20 dark:bg-[#1B102C]">
-                    <p className="font-tamil text-xs font-bold text-[#8B1E3F] dark:text-[#D4AF65]">
+                  <div className="rounded-xl border border-slate-200/80 bg-white p-4 dark:border-[#E5B52E]/20 dark:bg-[#172B4D]">
+                    <p className="font-tamil text-xs font-bold text-[#1D4E89] dark:text-[#E5B52E]">
                       {t('The First Calling (1992)', 'முதல் அழைப்பு (1992)')}
                     </p>
                     <p className="mt-1.5 font-tamil text-sm leading-relaxed text-slate-700 dark:text-slate-200">
@@ -292,8 +292,8 @@ export function AboutSection() {
                     </p>
                   </div>
 
-                  <div className="rounded-xl border border-slate-200/80 bg-white p-4 dark:border-[#D4AF65]/20 dark:bg-[#1B102C]">
-                    <p className="font-tamil text-xs font-bold text-[#8B1E3F] dark:text-[#D4AF65]">
+                  <div className="rounded-xl border border-slate-200/80 bg-white p-4 dark:border-[#E5B52E]/20 dark:bg-[#172B4D]">
+                    <p className="font-tamil text-xs font-bold text-[#1D4E89] dark:text-[#E5B52E]">
                       {t('The Second Calling (1994)', 'இரண்டாவது அழைப்பு (1994)')}
                     </p>
                     <p className="mt-1.5 font-tamil text-sm leading-relaxed text-slate-700 dark:text-slate-200">
@@ -304,8 +304,8 @@ export function AboutSection() {
                     </p>
                   </div>
 
-                  <div className="rounded-xl border border-slate-200/80 bg-white p-4 dark:border-[#D4AF65]/20 dark:bg-[#1B102C]">
-                    <p className="font-tamil text-xs font-bold text-[#8B1E3F] dark:text-[#D4AF65]">
+                  <div className="rounded-xl border border-slate-200/80 bg-white p-4 dark:border-[#E5B52E]/20 dark:bg-[#172B4D]">
+                    <p className="font-tamil text-xs font-bold text-[#1D4E89] dark:text-[#E5B52E]">
                       {t('The Third Calling (January 1995)', 'மூன்றாவது அழைப்பு (ஜனவரி 1995)')}
                     </p>
                     <p className="mt-1.5 font-tamil text-sm leading-relaxed text-slate-700 dark:text-slate-200">
@@ -323,9 +323,9 @@ export function AboutSection() {
 
         {/* Subsection 2: About Hebron Ministries + Vision + Ministry Office Card */}
         <Reveal delay={0.1} className="mt-8">
-          <div className="grid grid-cols-1 gap-8 rounded-3xl border border-slate-200/90 bg-white p-6 shadow-[0_14px_40px_-20px_rgba(16,9,26,0.1)] transition-shadow duration-300 hover:shadow-lg sm:p-10 lg:grid-cols-12 dark:border-[#D4AF65]/25 dark:bg-[#1B102C]">
+          <div className="grid grid-cols-1 gap-8 rounded-3xl border border-slate-200/90 bg-white p-6 shadow-[0_14px_40px_-20px_rgba(16,35,79,0.1)] transition-shadow duration-300 hover:shadow-lg sm:p-10 lg:grid-cols-12 dark:border-[#E5B52E]/25 dark:bg-[#172B4D]">
             <div className="lg:col-span-7">
-              <p className="font-tamil text-xs font-semibold tracking-[0.16em] text-[#8B1E3F] uppercase dark:text-[#D4AF65]">
+              <p className="font-tamil text-xs font-semibold tracking-[0.16em] text-[#1D4E89] uppercase dark:text-[#E5B52E]">
                 {t('About Hebron Ministries', 'எபிரோன் ஊழியங்கள் குறித்து')}
               </p>
               <h2 className="mt-2 font-tamil font-display text-2xl font-bold tracking-tight text-[#0B1E47] sm:text-3xl dark:text-white">
@@ -345,8 +345,8 @@ export function AboutSection() {
                       )}
                     </p>
 
-                    <div className="rounded-2xl border border-slate-200 bg-[#FAF8F9] p-5 shadow-xs dark:border-[#D4AF65]/20 dark:bg-[#10091A]">
-                      <p className="font-tamil text-xs font-bold tracking-wider text-[#8B1E3F] uppercase dark:text-[#D4AF65]">
+                    <div className="rounded-2xl border border-slate-200 bg-[#F5F7FA] p-5 shadow-xs dark:border-[#E5B52E]/20 dark:bg-[#10234F]">
+                      <p className="font-tamil text-xs font-bold tracking-wider text-[#1D4E89] uppercase dark:text-[#E5B52E]">
                         {t('Specialized Outreach Tracks', 'சிறப்பு ஊழியப் பிரிவுகள்')}
                       </p>
                       <ul className="mt-3 grid grid-cols-1 gap-2 text-sm text-slate-700 sm:grid-cols-2 dark:text-slate-200">
@@ -361,8 +361,8 @@ export function AboutSection() {
                       </ul>
                     </div>
 
-                    <div className="rounded-2xl border border-slate-200 bg-[#FAF8F9] p-5 shadow-xs dark:border-[#D4AF65]/20 dark:bg-[#10091A]">
-                      <p className="font-tamil text-xs font-bold tracking-wider text-[#8B1E3F] uppercase dark:text-[#D4AF65]">
+                    <div className="rounded-2xl border border-slate-200 bg-[#F5F7FA] p-5 shadow-xs dark:border-[#E5B52E]/20 dark:bg-[#10234F]">
+                      <p className="font-tamil text-xs font-bold tracking-wider text-[#1D4E89] uppercase dark:text-[#E5B52E]">
                         {t('Strategic Vision & Future Goals', 'தொலைநோக்குப் பார்வையும் எதிர்கால இலக்குகளும்')}
                       </p>
                       <ul className="mt-3 space-y-2.5 text-sm text-slate-700 dark:text-slate-200">
@@ -380,9 +380,9 @@ export function AboutSection() {
             </div>
 
             {/* Distinct Hebron Ministries Photo + Office Address & Phone */}
-            <div className="flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-[#FAF8F9]/90 shadow-xs lg:col-span-5 dark:border-[#D4AF65]/25 dark:bg-[#10091A]">
+            <div className="flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-[#F5F7FA]/90 shadow-xs lg:col-span-5 dark:border-[#E5B52E]/25 dark:bg-[#10234F]">
               {!ministryImgFailed && (
-                <div className="relative overflow-hidden border-b border-slate-200/80 bg-[#10091A] dark:border-[#D4AF65]/20">
+                <div className="relative overflow-hidden border-b border-slate-200/80 bg-[#10234F] dark:border-[#E5B52E]/20">
                   <RevealMedia className="w-full">
                     <img
                       src="/assets/aistudio/64816db9-1e03-44c9-8244-4fd2365928dc_de3e23b1.jpg"
@@ -402,7 +402,7 @@ export function AboutSection() {
 
               <div className="flex flex-1 flex-col justify-between p-6">
                 <div>
-                  <p className="font-tamil text-xs font-semibold tracking-[0.15em] text-[#8B1E3F] uppercase dark:text-[#D4AF65]">
+                  <p className="font-tamil text-xs font-semibold tracking-[0.15em] text-[#1D4E89] uppercase dark:text-[#E5B52E]">
                     {t(
                       'Hebron Ministries — Separate Office',
                       'எபிரோன் ஊழியங்கள் — தனி அலுவலகம்'
@@ -416,7 +416,7 @@ export function AboutSection() {
 
                   <div className="mt-5 flex items-start gap-3">
                     <MapPin
-                      className="mt-0.5 h-5 w-5 shrink-0 text-[#8B1E3F] dark:text-[#D4AF65]"
+                      className="mt-0.5 h-5 w-5 shrink-0 text-[#1D4E89] dark:text-[#E5B52E]"
                       aria-hidden="true"
                     />
                     <address className="not-italic font-tamil text-sm leading-relaxed text-slate-700 dark:text-slate-200">
@@ -430,7 +430,7 @@ export function AboutSection() {
 
                   <div className="mt-5 flex items-center gap-3">
                     <Phone
-                      className="h-5 w-5 shrink-0 text-[#8B1E3F] dark:text-[#D4AF65]"
+                      className="h-5 w-5 shrink-0 text-[#1D4E89] dark:text-[#E5B52E]"
                       aria-hidden="true"
                     />
                     <a
@@ -439,14 +439,14 @@ export function AboutSection() {
                           ? `tel:${siteSettings.phoneDisplay.replace(/[^+\d]/g, '')}`
                           : HEBRON_MINISTRIES_INFO.address.phoneHref
                       }
-                      className="text-sm font-semibold tabular-nums text-[#0B1E47] transition-colors hover:text-[#8B1E3F] dark:text-white dark:hover:text-[#D4AF65]"
+                      className="text-sm font-semibold tabular-nums text-[#0B1E47] transition-colors hover:text-[#1D4E89] dark:text-white dark:hover:text-[#E5B52E]"
                     >
                       {siteSettings.phoneDisplay || HEBRON_MINISTRIES_INFO.address.phoneDisplay}
                     </a>
                   </div>
                 </div>
 
-                <p className="mt-6 border-t border-slate-200/80 pt-4 font-tamil text-xs text-slate-500 dark:border-[#D4AF65]/20 dark:text-slate-300">
+                <p className="mt-6 border-t border-slate-200/80 pt-4 font-tamil text-xs text-slate-500 dark:border-[#E5B52E]/20 dark:text-slate-300">
                   {t(
                     'Dedicated outreach headquarters, distinct from Hebron Castle Church sanctuary address.',
                     'பிரதான திருச்சபை முகவரியிலிருந்து தனித்த நற்செய்தி ஊழியத் தலைமையகம்.'

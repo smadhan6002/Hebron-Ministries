@@ -2,17 +2,18 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-azure: #D4AF65;
-  --color-azure-hover: #C0984B;
-  --color-navy: #0B1E47;
-  --color-navy-deep: #10091A;
-  --color-maroon: #8B1E3F;
-  --color-burgundy: #9B1C31;
-  --color-cobalt: #8B1E3F;
-  --color-gold: #D4AF65;
-  --color-gold-deep: #8B1E3F;
+  --color-azure: #E5B52E;
+  --color-azure-hover: #D4A017;
+  --color-navy: #10234F;
+  --color-navy-deep: #0B1E47;
+  --color-royal: #1D4E89;
+  --color-blue-dark: #172B4D;
+  --color-cobalt: #1D4E89;
+  --color-gold: #E5B52E;
+  --color-gold-deep: #1D4E89;
   --color-gold-soft: #FEF3C7;
   --color-ivory: #FFFFFF;
+  --color-surface-light: #F5F7FA;
 
   --font-brand: "Cinzel", Georgia, "Times New Roman", serif;
   --font-display: "Outfit", "Plus Jakarta Sans", "Noto Sans Tamil", system-ui, sans-serif;
@@ -24,14 +25,14 @@
   html {
     font-family: var(--font-sans);
     background-color: #ffffff;
-    color: #0b1e47;
+    color: #10234f;
     scroll-behavior: smooth;
     scroll-padding-top: 7.5rem;
   }
 
   html.dark {
-    background-color: #10091a;
-    color: #ffffff;
+    background-color: #10234f;
+    color: #f8fafc;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -39,7 +40,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #d4af65;
+    outline: 2px solid #e5b52e;
     outline-offset: 2px;
   }
 
@@ -155,15 +156,19 @@
   .church-wordmark {
     font-family: "Exotic 350", "Exotc350 Bd BT", "Expletus Sans", "Outfit", sans-serif;
     font-variant: small-caps;
+    color: #d49b00;
+  }
+
+  header .church-wordmark {
     color: #8b1e3f;
   }
 
   .dark .church-wordmark {
-    color: #d4af65;
+    color: #e5b52e;
   }
 
   footer .church-wordmark {
-    color: #d4af65;
+    color: #e5b52e;
   }
 }
 

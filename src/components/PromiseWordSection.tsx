@@ -19,12 +19,12 @@ export function PromiseWordSection() {
   return (
     <section
       id="promise-word"
-      className="border-t border-slate-200/80 bg-[#FFFFFF] py-10 transition-colors duration-200 sm:py-12 dark:border-[#D4AF65]/20 dark:bg-[#10091A]"
+      className="border-t border-slate-200/80 bg-[#FFFFFF] py-10 transition-colors duration-200 sm:py-12 dark:border-[#E5B52E]/20 dark:bg-[#10234F]"
     >
       <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
         <Reveal>
           <div className="max-w-2xl">
-            <p className="font-tamil text-xs font-semibold tracking-[0.18em] text-[#8B1E3F] uppercase dark:text-[#D4AF65]">
+            <p className="font-tamil text-xs font-semibold tracking-[0.18em] text-[#1D4E89] uppercase dark:text-[#E5B52E]">
               {t('Monthly Scripture & Promise Word', 'மாதாந்திர வேத வாக்குத்தத்தம்')}
             </p>
             <h2 className="mt-2 font-tamil font-display text-3xl font-bold tracking-tight text-[#0B1E47] [text-wrap:balance] sm:text-4xl dark:text-white">
@@ -37,7 +37,7 @@ export function PromiseWordSection() {
         <Reveal delay={0.05} className="mt-6">
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
             {/* Full Uncropped Promise Image */}
-            <div className="flex items-center justify-center overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-3 shadow-sm lg:col-span-5 dark:border-[#D4AF65]/25 dark:bg-[#1B102C]">
+            <div className="flex items-center justify-center overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-3 shadow-sm lg:col-span-5 dark:border-[#E5B52E]/25 dark:bg-[#172B4D]">
               <RevealMedia className="w-full">
                 <img
                   src={activePromiseImage}
@@ -51,9 +51,9 @@ export function PromiseWordSection() {
             </div>
 
             {/* Companion Scripture Meditation Card */}
-            <div className="flex h-full flex-col justify-between rounded-3xl border border-slate-200/90 bg-[#FAF8F9]/90 p-6 shadow-sm sm:p-8 lg:col-span-7 dark:border-[#D4AF65]/25 dark:bg-[#1B102C]">
+            <div className="flex h-full flex-col justify-between rounded-3xl border border-slate-200/90 bg-[#F5F7FA]/90 p-6 shadow-sm sm:p-8 lg:col-span-7 dark:border-[#E5B52E]/25 dark:bg-[#172B4D]">
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full bg-[#8B1E3F]/10 px-3.5 py-1 font-tamil text-xs font-bold text-[#8B1E3F] dark:bg-[#D4AF65]/15 dark:text-[#D4AF65]">
+                <div className="inline-flex items-center gap-2 rounded-full bg-[#1D4E89]/10 px-3.5 py-1 font-tamil text-xs font-bold text-[#1D4E89] dark:bg-[#E5B52E]/15 dark:text-[#E5B52E]">
                   <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>
                     {featuredPromise
@@ -72,7 +72,7 @@ export function PromiseWordSection() {
                     : t('Promise of Peace & Joy', 'சமாதானமும் மகிழ்ச்சியும் தரும் வாக்குத்தத்தம்')}
                 </h3>
 
-                <blockquote className="mt-4 rounded-2xl border border-[#D4AF65]/40 bg-white p-5 font-tamil text-base leading-relaxed font-medium text-[#0B1E47] shadow-xs dark:border-[#D4AF65]/25 dark:bg-[#10091A] dark:text-slate-100">
+                <blockquote className="mt-4 rounded-2xl border border-[#E5B52E]/40 bg-white p-5 font-tamil text-base leading-relaxed font-medium text-[#0B1E47] shadow-xs dark:border-[#E5B52E]/25 dark:bg-[#10234F] dark:text-slate-100">
                   “
                   {featuredPromise
                     ? lang === 'ta'
@@ -97,8 +97,8 @@ export function PromiseWordSection() {
                 </p>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/80 pt-4 dark:border-[#D4AF65]/20">
-                <p className="font-tamil text-xs font-semibold text-[#8B1E3F] dark:text-[#D4AF65]">
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/80 pt-4 dark:border-[#E5B52E]/20">
+                <p className="font-tamil text-xs font-semibold text-[#1D4E89] dark:text-[#E5B52E]">
                   {t(
                     '1st of every month · Morning 6:00–7:30 AM · Evening 6:00–8:00 PM',
                     'மாதம் 1-ம் தேதி · காலை 6:00–7:30 · மாலை 6:00–8:00'
@@ -107,7 +107,7 @@ export function PromiseWordSection() {
                 <button
                   type="button"
                   onClick={() => navigateTo('ministries')}
-                  className="inline-flex min-h-[40px] items-center justify-center rounded-full border border-[#8B1E3F]/30 bg-white px-4 py-2 font-tamil text-xs font-bold text-[#8B1E3F] transition-colors hover:bg-[#8B1E3F] hover:text-white dark:border-[#D4AF65]/40 dark:bg-[#10091A] dark:text-[#D4AF65] dark:hover:bg-[#D4AF65] dark:hover:text-[#10091A]"
+                  className="inline-flex min-h-[40px] items-center justify-center rounded-full border border-[#1D4E89]/30 bg-white px-4 py-2 font-tamil text-xs font-bold text-[#1D4E89] transition-colors hover:bg-[#1D4E89] hover:text-white dark:border-[#E5B52E]/40 dark:bg-[#10234F] dark:text-[#E5B52E] dark:hover:bg-[#E5B52E] dark:hover:text-[#10234F]"
                 >
                   {t('Explore Ministries', 'ஊழியங்களைக் காண்க')}
                 </button>

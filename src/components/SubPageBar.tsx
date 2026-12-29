@@ -27,7 +27,7 @@ export function SubPageBar() {
   const label = PAGE_LABELS[currentPage];
 
   return (
-    <div className="border-b border-slate-200/80 bg-[#FAF8F9]/95 transition-colors duration-200 dark:border-[#D4AF65]/20 dark:bg-[#160D24]/95">
+    <div className="border-b border-slate-200/80 bg-[#F5F7FA]/95 transition-colors duration-200 dark:border-[#E5B52E]/20 dark:bg-[#172B4D]/95">
       <div className="flex w-full items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-10 xl:px-14">
         <nav aria-label="Breadcrumb" className="min-w-0">
           <ol className="flex min-w-0 items-center gap-2.5 text-xs">
@@ -38,18 +38,18 @@ export function SubPageBar() {
                   e.preventDefault();
                   navigateTo('home');
                 }}
-                className="inline-flex shrink-0 items-center gap-1.5 font-tamil font-semibold text-slate-700 transition-colors hover:text-[#8B1E3F] dark:text-slate-300 dark:hover:text-[#D4AF65]"
+                className="inline-flex shrink-0 items-center gap-1.5 font-tamil font-semibold text-slate-700 transition-colors hover:text-[#1D4E89] dark:text-slate-300 dark:hover:text-[#E5B52E]"
               >
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{t('Home', 'முகப்பு')}</span>
               </a>
             </li>
-            <li aria-hidden="true" className="text-[#8B1E3F]/40 dark:text-[#D4AF65]/40">
+            <li aria-hidden="true" className="text-[#1D4E89]/40 dark:text-[#E5B52E]/40">
               /
             </li>
             <li
               aria-current="page"
-              className="truncate font-tamil font-semibold text-[#8B1E3F] dark:text-[#D4AF65]"
+              className="truncate font-tamil font-semibold text-[#1D4E89] dark:text-[#E5B52E]"
             >
               {lang === 'ta' ? label.ta : label.en}
             </li>

@@ -89,8 +89,8 @@ function HeroControls({
 }: HeroControlsProps) {
   const slideCount = items.length;
   const btnClass = compact
-    ? 'inline-flex h-7 w-7 min-[360px]:h-8 min-[360px]:w-8 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition-colors hover:bg-[#D4AF65] hover:text-[#10091A]'
-    : 'inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/30 bg-[#10091A]/70 text-white backdrop-blur-sm transition-colors hover:bg-[#D4AF65] hover:text-[#10091A]';
+    ? 'inline-flex h-7 w-7 min-[360px]:h-8 min-[360px]:w-8 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition-colors hover:bg-[#E5B52E] hover:text-[#10234F]'
+    : 'inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/30 bg-[#10234F]/75 text-white backdrop-blur-sm transition-colors hover:bg-[#E5B52E] hover:text-[#10234F]';
 
   return (
     <>
@@ -100,7 +100,7 @@ function HeroControls({
         className={
           compact
             ? 'flex flex-wrap items-center gap-1 min-[360px]:gap-1.5'
-            : 'flex items-center gap-1.5 rounded-full border border-white/20 bg-[#10091A]/60 px-2.5 py-1.5 backdrop-blur-sm'
+            : 'flex items-center gap-1.5 rounded-full border border-white/20 bg-[#10234F]/65 px-2.5 py-1.5 backdrop-blur-sm'
         }
       >
         {items.map((slide, idx) => {
@@ -116,8 +116,8 @@ function HeroControls({
               className={`${compact ? 'h-1.5' : 'h-2'} rounded-full transition-all duration-300 ${
                 active
                   ? compact
-                    ? 'w-4 bg-[#D4AF65] min-[360px]:w-5'
-                    : 'w-6 bg-[#D4AF65]'
+                    ? 'w-4 bg-[#E5B52E] min-[360px]:w-5'
+                    : 'w-6 bg-[#E5B52E]'
                   : compact
                     ? 'w-1.5 bg-white/40 hover:bg-white/75'
                     : 'w-2 bg-white/45 hover:bg-white/80'
@@ -134,7 +134,7 @@ function HeroControls({
       >
         <span
           aria-live="polite"
-          className={`font-mono font-semibold text-[#D4AF65] tabular-nums ${
+          className={`font-mono font-semibold text-[#E5B52E] tabular-nums ${
             compact ? 'text-[11px]' : 'text-xs'
           }`}
         >
@@ -271,7 +271,7 @@ function MobileBannerCarousel({
         focusOnClick
         parallax={0.22}
         depthFade={0.42}
-        fadeColor={theme === 'dark' ? '#10091A' : '#FFFFFF'}
+        fadeColor={theme === 'dark' ? '#10234F' : '#FFFFFF'}
         innerShade={theme === 'dark' ? 0.55 : 0.72}
         cornerRadius={14}
         captions
@@ -427,7 +427,7 @@ function DesktopKenBurnsBanner({
       className="relative w-full select-none"
     >
       {/* Full-Bleed Cinematic Ken Burns + Crossfade Stage */}
-      <div className="relative h-[450px] w-full overflow-hidden bg-[#10091A] lg:h-[510px] xl:h-[560px]">
+      <div className="relative h-[450px] w-full overflow-hidden bg-[#10234F] lg:h-[510px] xl:h-[560px]">
         {/* Outgoing Slide Layer: keeps continuous Ken Burns scale while crossfading out */}
         {outgoingItem && outgoingIndex !== null && (
           <div
@@ -457,7 +457,7 @@ function DesktopKenBurnsBanner({
         {/* Existing Bottom Scrim Overlay */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-32 bg-gradient-to-t from-[#10091A]/92 via-[#10091A]/50 to-transparent sm:h-40"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-32 bg-gradient-to-t from-[#0B1E47]/92 via-[#0B1E47]/48 to-transparent sm:h-40"
         />
 
         {/* Caption + Desktop Controls Overlay */}
@@ -551,7 +551,7 @@ export function Hero({ onOpenVisitModal }: HeroProps) {
     <section
       id="home"
       aria-label={t('Homepage worship showcase', 'முகப்பு ஆராதனை காட்சிகள்')}
-      className="overflow-hidden bg-[#FFFFFF] pt-0 pb-8 transition-colors duration-200 sm:pb-10 dark:bg-[#10091A]"
+      className="overflow-hidden bg-[#FFFFFF] pt-0 pb-8 transition-colors duration-200 sm:pb-10 dark:bg-[#10234F]"
     >
       <h1 className="sr-only">{CHURCH_INFO.name}</h1>
 
@@ -585,7 +585,7 @@ export function Hero({ onOpenVisitModal }: HeroProps) {
             data-hero-cta
             type="button"
             onClick={() => navigateTo('services')}
-            className="inline-flex min-h-[42px] items-center justify-center rounded-full bg-[#8B1E3F] px-6 py-2.5 font-tamil text-sm font-bold text-white shadow-sm shadow-[#8B1E3F]/25 transition-all duration-200 ease-editorial hover:bg-[#9B1C31] active:scale-[0.98] whitespace-nowrap dark:bg-[#D4AF65] dark:text-[#10091A] dark:hover:bg-[#c39d52]"
+            className="inline-flex min-h-[42px] items-center justify-center rounded-full bg-[#E5B52E] px-6 py-2.5 font-tamil text-sm font-bold text-[#10234F] shadow-sm shadow-[#E5B52E]/25 transition-all duration-200 ease-editorial hover:bg-[#D4A017] active:scale-[0.98] whitespace-nowrap dark:bg-[#E5B52E] dark:text-[#10234F] dark:hover:bg-[#F4C438]"
           >
             {t('Join Our Worship', 'ஆராதனையில் இணையுங்கள்')}
           </button>
@@ -599,7 +599,7 @@ export function Hero({ onOpenVisitModal }: HeroProps) {
                 navigateTo('contact');
               }
             }}
-            className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full border border-[#8B1E3F]/30 bg-white px-5 py-2.5 font-tamil text-sm font-semibold text-[#8B1E3F] shadow-xs transition-all duration-200 ease-editorial hover:border-[#8B1E3F] hover:bg-[#8B1E3F]/5 active:scale-[0.98] whitespace-nowrap dark:border-[#D4AF65]/40 dark:bg-[#1B102C] dark:text-[#D4AF65] dark:hover:border-[#D4AF65]"
+            className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full border border-[#1D4E89]/35 bg-white px-5 py-2.5 font-tamil text-sm font-semibold text-[#10234F] shadow-xs transition-all duration-200 ease-editorial hover:border-[#1D4E89] hover:bg-[#F5F7FA] active:scale-[0.98] whitespace-nowrap dark:border-[#E5B52E]/40 dark:bg-[#172B4D] dark:text-[#E5B52E] dark:hover:border-[#E5B52E]"
           >
             <Calendar className="h-4 w-4" aria-hidden="true" />
             <span>{t('Plan a Visit', 'வருகையைத் திட்டமிடுங்கள்')}</span>
@@ -619,7 +619,7 @@ export function Hero({ onOpenVisitModal }: HeroProps) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={() => setLightboxIndex(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#10091A]/90 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1E47]/90 p-4 backdrop-blur-md"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}
@@ -627,7 +627,7 @@ export function Hero({ onOpenVisitModal }: HeroProps) {
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.2 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-5xl overflow-hidden rounded-2xl border border-[#D4AF65]/35 bg-[#10091A] shadow-2xl"
+              className="relative w-full max-w-5xl overflow-hidden rounded-2xl border border-[#E5B52E]/35 bg-[#10234F] shadow-2xl"
             >
               <div className="relative aspect-[16/9] w-full bg-black">
                 <img
@@ -639,7 +639,7 @@ export function Hero({ onOpenVisitModal }: HeroProps) {
                   type="button"
                   onClick={() => setLightboxIndex(null)}
                   aria-label="Close photo preview"
-                  className="absolute top-3 right-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#10091A]/85 text-white transition-colors hover:bg-[#D4AF65] hover:text-[#10091A]"
+                  className="absolute top-3 right-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#10234F]/85 text-white transition-colors hover:bg-[#E5B52E] hover:text-[#10234F]"
                 >
                   <X className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -651,7 +651,7 @@ export function Hero({ onOpenVisitModal }: HeroProps) {
                     )
                   }
                   aria-label="Previous sanctuary photo"
-                  className="absolute top-1/2 left-3 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#10091A]/85 text-white transition-colors hover:bg-[#D4AF65] hover:text-[#10091A]"
+                  className="absolute top-1/2 left-3 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#10234F]/85 text-white transition-colors hover:bg-[#E5B52E] hover:text-[#10234F]"
                 >
                   <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -661,7 +661,7 @@ export function Hero({ onOpenVisitModal }: HeroProps) {
                     setLightboxIndex((lightboxIndex + 1) % slides.length)
                   }
                   aria-label="Next sanctuary photo"
-                  className="absolute top-1/2 right-3 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#10091A]/85 text-white transition-colors hover:bg-[#D4AF65] hover:text-[#10091A]"
+                  className="absolute top-1/2 right-3 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#10234F]/85 text-white transition-colors hover:bg-[#E5B52E] hover:text-[#10234F]"
                 >
                   <ChevronRight className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -679,7 +679,7 @@ export function Hero({ onOpenVisitModal }: HeroProps) {
                       : slides[lightboxIndex].subtitle}
                   </p>
                 </div>
-                <span className="text-xs font-medium text-[#D4AF65] tabular-nums">
+                <span className="text-xs font-medium text-[#E5B52E] tabular-nums">
                   {String(lightboxIndex + 1).padStart(2, '0')} /{' '}
                   {String(slides.length).padStart(2, '0')}
                 </span>

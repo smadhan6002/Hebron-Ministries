@@ -30,12 +30,12 @@ export function EventsSection() {
   return (
     <section
       id="events"
-      className="border-t border-slate-200/80 bg-[#FAF8F9]/70 py-10 transition-colors duration-200 sm:py-12 dark:border-[#D4AF65]/20 dark:bg-[#160D24]"
+      className="border-t border-slate-200/80 bg-[#F5F7FA]/70 py-10 transition-colors duration-200 sm:py-12 dark:border-[#E5B52E]/20 dark:bg-[#172B4D]"
     >
       <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
         <Reveal>
           <div className="max-w-2xl">
-            <p className="font-tamil text-xs font-semibold tracking-[0.18em] text-[#8B1E3F] uppercase dark:text-[#D4AF65]">
+            <p className="font-tamil text-xs font-semibold tracking-[0.18em] text-[#1D4E89] uppercase dark:text-[#E5B52E]">
               {t('Upcoming Gatherings & Announcements', 'வரவிருக்கும் சிறப்புக் கூட்டங்கள்')}
             </p>
             <h2 className="mt-2 font-tamil font-display text-3xl font-bold tracking-tight text-[#0B1E47] sm:text-4xl dark:text-white">
@@ -49,16 +49,16 @@ export function EventsSection() {
           {upcomingEvents.map((ev) => (
             <article
               key={ev.id}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#8B1E3F] hover:shadow-md dark:border-[#D4AF65]/25 dark:bg-[#1B102C]"
+              className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#1D4E89] hover:shadow-md dark:border-[#E5B52E]/25 dark:bg-[#172B4D]"
             >
               <div>
-                <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#8B1E3F] dark:text-[#D4AF65]">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#FAF8F9] px-3 py-1 dark:bg-[#10091A]">
+                <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#1D4E89] dark:text-[#E5B52E]">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#F5F7FA] px-3 py-1 dark:bg-[#10234F]">
                     <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{ev.date}</span>
                   </span>
                   {ev.time && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#FAF8F9] px-3 py-1 dark:bg-[#10091A]">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#F5F7FA] px-3 py-1 dark:bg-[#10234F]">
                       <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>{ev.time}</span>
                     </span>
@@ -77,8 +77,8 @@ export function EventsSection() {
               </div>
 
               {ev.location && (
-                <p className="mt-4 flex items-center gap-1.5 border-t border-slate-100 pt-3 font-tamil text-xs font-medium text-slate-500 dark:border-[#D4AF65]/15 dark:text-slate-300">
-                  <MapPin className="h-3.5 w-3.5 shrink-0 text-[#8B1E3F] dark:text-[#D4AF65]" aria-hidden="true" />
+                <p className="mt-4 flex items-center gap-1.5 border-t border-slate-100 pt-3 font-tamil text-xs font-medium text-slate-500 dark:border-[#E5B52E]/15 dark:text-slate-300">
+                  <MapPin className="h-3.5 w-3.5 shrink-0 text-[#1D4E89] dark:text-[#E5B52E]" aria-hidden="true" />
                   <span>{ev.location}</span>
                 </p>
               )}

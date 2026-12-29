@@ -71,13 +71,13 @@ export function ServicesSection() {
   return (
     <section
       id="services"
-      className="bg-[#FFFFFF] py-10 transition-colors duration-200 sm:py-14 dark:bg-[#10091A]"
+      className="bg-[#FFFFFF] py-10 transition-colors duration-200 sm:py-14 dark:bg-[#10234F]"
     >
       <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
         <Reveal>
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
-              <p className="font-tamil text-xs font-semibold tracking-[0.18em] text-[#8B1E3F] uppercase dark:text-[#D4AF65]">
+              <p className="font-tamil text-xs font-semibold tracking-[0.18em] text-[#1D4E89] uppercase dark:text-[#E5B52E]">
                 {t('Gather With Us', 'ஒன்றாகக் கூடுவோம்')}
               </p>
               <h1 className="mt-2 font-tamil font-display text-3xl font-bold tracking-tight text-[#0B1E47] [text-wrap:balance] sm:text-4xl dark:text-white">
@@ -98,9 +98,9 @@ export function ServicesSection() {
               <button
                 type="button"
                 onClick={() => setShowVisitPlanner((prev) => !prev)}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-[#8B1E3F]/30 bg-white px-5 py-2.5 font-tamil text-sm font-semibold text-[#8B1E3F] transition-all duration-200 ease-editorial hover:bg-[#FAF8F9] active:scale-[0.98] whitespace-nowrap dark:border-[#D4AF65]/50 dark:bg-[#1B102C] dark:text-[#D4AF65] dark:hover:bg-[#D4AF65] dark:hover:text-[#10091A]"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-[#1D4E89]/30 bg-white px-5 py-2.5 font-tamil text-sm font-semibold text-[#1D4E89] transition-all duration-200 ease-editorial hover:bg-[#F5F7FA] active:scale-[0.98] whitespace-nowrap dark:border-[#E5B52E]/50 dark:bg-[#172B4D] dark:text-[#E5B52E] dark:hover:bg-[#E5B52E] dark:hover:text-[#10234F]"
               >
-                <MapPin className="h-4 w-4 text-[#8B1E3F] dark:text-[#D4AF65]" aria-hidden="true" />
+                <MapPin className="h-4 w-4 text-[#1D4E89] dark:text-[#E5B52E]" aria-hidden="true" />
                 <span>
                   {showVisitPlanner
                     ? t('Hide Visit Info', 'முகவரியை மறைக்க')
@@ -110,7 +110,7 @@ export function ServicesSection() {
               <button
                 type="button"
                 onClick={() => navigateTo('sermons')}
-                className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#8B1E3F] px-5 py-2.5 font-tamil text-sm font-bold text-white shadow-sm transition-all duration-200 ease-editorial hover:bg-[#9B1C31] active:scale-[0.98] whitespace-nowrap dark:bg-[#D4AF65] dark:text-[#10091A] dark:hover:bg-[#c39d52]"
+                className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#1D4E89] px-5 py-2.5 font-tamil text-sm font-bold text-white shadow-sm transition-all duration-200 ease-editorial hover:bg-[#10234F] active:scale-[0.98] whitespace-nowrap dark:bg-[#E5B52E] dark:text-[#10234F] dark:hover:bg-[#D4A017]"
               >
                 <Video className="h-4 w-4" aria-hidden="true" />
                 <span>{t('Watch Sermons', 'தேவ செய்திகளைக் காண்க')}</span>
@@ -121,9 +121,9 @@ export function ServicesSection() {
 
         {/* Sanctuary Choir Visual Showcase + Filter */}
         <Reveal delay={0.06} className="mt-10">
-          <div className="overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-[0_14px_40px_-20px_rgba(16,9,26,0.12)] dark:border-[#D4AF65]/25 dark:bg-[#1B102C]">
+          <div className="overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-[0_14px_40px_-20px_rgba(16,35,79,0.12)] dark:border-[#E5B52E]/25 dark:bg-[#172B4D]">
             <div className="grid grid-cols-1 items-stretch lg:grid-cols-12">
-              <div className="relative aspect-[16/9] overflow-hidden bg-[#10091A] lg:col-span-7 lg:aspect-auto lg:min-h-[300px]">
+              <div className="relative aspect-[16/9] overflow-hidden bg-[#10234F] lg:col-span-7 lg:aspect-auto lg:min-h-[300px]">
                 <RevealMedia parallax className="h-full w-full">
                   {!choirImgFailed ? (
                     <img
@@ -136,7 +136,7 @@ export function ServicesSection() {
                       className="h-full w-full object-cover object-center transition-transform duration-700 ease-editorial hover:scale-[1.03]"
                     />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center bg-[#160D24] p-8 text-[#D4AF65]">
+                    <div className="flex h-full w-full items-center justify-center bg-[#172B4D] p-8 text-[#E5B52E]">
                       <span className="font-display text-xl font-semibold">
                         Hebron Castle Church Sanctuary
                       </span>
@@ -147,7 +147,7 @@ export function ServicesSection() {
 
               <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
                 <div>
-                  <p className="font-tamil text-xs font-semibold tracking-[0.16em] text-[#8B1E3F] uppercase dark:text-[#D4AF65]">
+                  <p className="font-tamil text-xs font-semibold tracking-[0.16em] text-[#1D4E89] uppercase dark:text-[#E5B52E]">
                     {t('Filter Services', 'ஆராதனை பிரிவுகள்')}
                   </p>
                   <h2 className="mt-1.5 font-tamil font-display text-2xl font-bold tracking-tight text-[#0B1E47] dark:text-white">
@@ -182,8 +182,8 @@ export function ServicesSection() {
                           onClick={() => setSelectedLang(filterLang)}
                           className={`rounded-full px-4 py-2 font-tamil text-xs font-semibold transition-all duration-200 ease-editorial whitespace-nowrap ${
                             active
-                              ? 'bg-[#8B1E3F] text-white shadow-sm dark:bg-[#D4AF65] dark:text-[#10091A]'
-                              : 'border border-slate-200 bg-[#FAF8F9] text-[#0B1E47] hover:border-[#8B1E3F] hover:text-[#8B1E3F] dark:border-[#D4AF65]/30 dark:bg-[#10091A] dark:text-slate-200 dark:hover:border-[#D4AF65]'
+                              ? 'bg-[#1D4E89] text-white shadow-sm dark:bg-[#E5B52E] dark:text-[#10234F]'
+                              : 'border border-slate-200 bg-[#F5F7FA] text-[#0B1E47] hover:border-[#1D4E89] hover:text-[#1D4E89] dark:border-[#E5B52E]/30 dark:bg-[#10234F] dark:text-slate-200 dark:hover:border-[#E5B52E]'
                           }`}
                         >
                           {lang === 'ta' ? FILTER_LABELS_TA[filterLang] : filterLang}
@@ -194,8 +194,8 @@ export function ServicesSection() {
                 </div>
 
                 {showVisitPlanner && (
-                  <div className="mt-6 rounded-2xl border border-slate-300 bg-[#FAF8F9] p-4 dark:border-[#D4AF65]/30 dark:bg-[#10091A]">
-                    <p className="font-tamil text-xs font-semibold tracking-wider text-[#8B1E3F] uppercase dark:text-[#D4AF65]">
+                  <div className="mt-6 rounded-2xl border border-slate-300 bg-[#F5F7FA] p-4 dark:border-[#E5B52E]/30 dark:bg-[#10234F]">
+                    <p className="font-tamil text-xs font-semibold tracking-wider text-[#1D4E89] uppercase dark:text-[#E5B52E]">
                       {t('Sanctuary Visit Details', 'ஆலய வருகை விவரங்கள்')}
                     </p>
                     <p className="mt-1.5 font-tamil text-xs leading-relaxed text-slate-700 dark:text-slate-200">
@@ -207,11 +207,11 @@ export function ServicesSection() {
                       <button
                         type="button"
                         onClick={handleCopyAddress}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 font-tamil text-xs font-semibold text-[#0B1E47] transition-colors hover:border-[#8B1E3F] dark:border-[#D4AF65]/30 dark:bg-[#1B102C] dark:text-slate-200"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 font-tamil text-xs font-semibold text-[#0B1E47] transition-colors hover:border-[#1D4E89] dark:border-[#E5B52E]/30 dark:bg-[#172B4D] dark:text-slate-200"
                       >
                         {copiedAddress ? (
                           <>
-                            <Check className="h-3.5 w-3.5 text-[#8B1E3F] dark:text-[#D4AF65]" aria-hidden="true" />
+                            <Check className="h-3.5 w-3.5 text-[#1D4E89] dark:text-[#E5B52E]" aria-hidden="true" />
                             <span>{t('Address Copied', 'நகலெடுக்கப்பட்டது')}</span>
                           </>
                         ) : (
@@ -223,16 +223,16 @@ export function ServicesSection() {
                       </button>
                       <a
                         href={CHURCH_INFO.address.phoneHref}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold tabular-nums text-[#0B1E47] transition-colors hover:border-[#8B1E3F] dark:border-[#D4AF65]/30 dark:bg-[#1B102C] dark:text-slate-200"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold tabular-nums text-[#0B1E47] transition-colors hover:border-[#1D4E89] dark:border-[#E5B52E]/30 dark:bg-[#172B4D] dark:text-slate-200"
                       >
-                        <Phone className="h-3.5 w-3.5 text-[#8B1E3F] dark:text-[#D4AF65]" aria-hidden="true" />
+                        <Phone className="h-3.5 w-3.5 text-[#1D4E89] dark:text-[#E5B52E]" aria-hidden="true" />
                         <span>{CHURCH_INFO.address.phoneDisplay}</span>
                       </a>
                       <a
                         href={CHURCH_INFO.address.mapsQueryUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 rounded-full bg-[#8B1E3F] px-3.5 py-1.5 font-tamil text-xs font-bold text-white transition-colors hover:bg-[#9B1C31] dark:bg-[#D4AF65] dark:text-[#10091A]"
+                        className="inline-flex items-center gap-1 rounded-full bg-[#1D4E89] px-3.5 py-1.5 font-tamil text-xs font-bold text-white transition-colors hover:bg-[#10234F] dark:bg-[#E5B52E] dark:text-[#10234F]"
                       >
                         <span>{t('Directions', 'வழிகாட்டி')}</span>
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -284,14 +284,14 @@ export function ServicesSection() {
               return (
                 <article
                   key={service.id}
-                  className={`group flex flex-col justify-between gap-5 rounded-3xl border bg-white p-6 shadow-sm transition-[border-color,box-shadow] duration-200 hover:shadow-md sm:p-7 dark:bg-[#1B102C] ${
+                  className={`group flex flex-col justify-between gap-5 rounded-3xl border bg-white p-6 shadow-sm transition-[border-color,box-shadow] duration-200 hover:shadow-md sm:p-7 dark:bg-[#172B4D] ${
                     isService4
-                      ? 'border-[#8B1E3F]/35 ring-1 ring-[#8B1E3F]/10 dark:border-[#D4AF65]/40'
-                      : 'border-slate-200/90 hover:border-[#D4AF65] dark:border-[#D4AF65]/25'
+                      ? 'border-[#1D4E89]/35 ring-1 ring-[#1D4E89]/10 dark:border-[#E5B52E]/40'
+                      : 'border-slate-200/90 hover:border-[#E5B52E] dark:border-[#E5B52E]/25'
                   }`}
                 >
                   <div className="flex items-start gap-4">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FAF8F9] text-[#8B1E3F] transition-colors duration-200 group-hover:bg-[#8B1E3F] group-hover:text-white dark:bg-[#10091A] dark:text-[#D4AF65] dark:group-hover:bg-[#D4AF65] dark:group-hover:text-[#10091A]">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F5F7FA] text-[#1D4E89] transition-colors duration-200 group-hover:bg-[#1D4E89] group-hover:text-white dark:bg-[#10234F] dark:text-[#E5B52E] dark:group-hover:bg-[#E5B52E] dark:group-hover:text-[#10234F]">
                       {isService4 ? (
                         <Sparkles className="h-5 w-5" aria-hidden="true" />
                       ) : (
@@ -303,7 +303,7 @@ export function ServicesSection() {
                         <span className="font-tamil font-display text-lg font-bold text-[#0B1E47] dark:text-white">
                           {customLabel}
                         </span>
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#8B1E3F]/10 px-2.5 py-0.5 font-tamil text-xs font-semibold text-[#8B1E3F] dark:bg-[#D4AF65]/15 dark:text-[#D4AF65]">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#1D4E89]/10 px-2.5 py-0.5 font-tamil text-xs font-semibold text-[#1D4E89] dark:bg-[#E5B52E]/15 dark:text-[#E5B52E]">
                           <Languages className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>{lang === 'ta' ? service.languagesTa : service.languages}</span>
                         </span>
@@ -314,12 +314,12 @@ export function ServicesSection() {
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-[#FAF8F9] px-4 py-3 dark:border-[#D4AF65]/25 dark:bg-[#10091A]">
-                    <p className="font-tamil text-[11px] font-semibold tracking-wider text-[#8B1E3F] uppercase dark:text-[#D4AF65]">
+                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-[#F5F7FA] px-4 py-3 dark:border-[#E5B52E]/25 dark:bg-[#10234F]">
+                    <p className="font-tamil text-[11px] font-semibold tracking-wider text-[#1D4E89] uppercase dark:text-[#E5B52E]">
                       {t('Sunday', 'ஞாயிறு')}
                     </p>
                     <div className="flex items-center gap-2 font-tamil text-sm font-bold tabular-nums text-[#0B1E47] sm:text-base dark:text-white">
-                      <Clock className="h-4 w-4 shrink-0 text-[#8B1E3F] dark:text-[#D4AF65]" aria-hidden="true" />
+                      <Clock className="h-4 w-4 shrink-0 text-[#1D4E89] dark:text-[#E5B52E]" aria-hidden="true" />
                       <span>{customTiming}</span>
                     </div>
                   </div>

@@ -131,7 +131,7 @@ function ChurchAppContent() {
   return (
     <MotionConfig reducedMotion="user">
       <SeoHead />
-      <div className="relative flex min-h-screen flex-col overflow-x-clip bg-[#FFFFFF] text-[#0B1E47] transition-colors duration-200 dark:bg-[#10091A] dark:text-white">
+      <div className="relative flex min-h-screen flex-col overflow-x-clip bg-[#FFFFFF] text-[#10234F] transition-colors duration-200 dark:bg-[#10234F] dark:text-white">
         <div
           ref={backToTopSentinelRef}
           aria-hidden="true"
@@ -173,7 +173,7 @@ function ChurchAppContent() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 12 }}
               transition={{ duration: 0.2 }}
-              className="fixed right-5 bottom-5 z-30 inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-[#8B1E3F] shadow-lg transition-colors hover:border-[#D4AF65] hover:bg-[#8B1E3F] hover:text-white dark:border-[#D4AF65]/40 dark:bg-[#1B102C] dark:text-[#D4AF65] dark:hover:border-[#D4AF65] dark:hover:bg-[#D4AF65] dark:hover:text-[#10091A]"
+              className="fixed right-5 bottom-5 z-30 inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-[#1D4E89] shadow-lg transition-colors hover:border-[#E5B52E] hover:bg-[#1D4E89] hover:text-white dark:border-[#E5B52E]/40 dark:bg-[#172B4D] dark:text-[#E5B52E] dark:hover:border-[#E5B52E] dark:hover:bg-[#E5B52E] dark:hover:text-[#10234F]"
             >
               <ArrowUp className="h-4 w-4" aria-hidden="true" />
             </motion.button>

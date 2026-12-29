@@ -10,16 +10,16 @@ export function SocialMediaSection() {
   return (
     <section
       id="connect"
-      className="border-t border-[#8B1E3F]/15 bg-[#FCF8F9] py-10 transition-colors duration-200 sm:py-14 dark:border-[#D4AF65]/20 dark:bg-[#10091A]"
+      className="border-t border-[#1D4E89]/15 bg-[#F5F7FA] py-10 transition-colors duration-200 sm:py-14 dark:border-[#E5B52E]/20 dark:bg-[#10234F]"
     >
       <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
         <Reveal>
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <p className="font-tamil text-xs font-semibold tracking-[0.18em] text-[#8B1E3F] uppercase dark:text-[#D4AF65]">
+              <p className="font-tamil text-xs font-semibold tracking-[0.18em] text-[#1D4E89] uppercase dark:text-[#E5B52E]">
                 {t('Official Digital Channels', 'அதிகாரப்பூர்வ சமூக வலைதளங்கள்')}
               </p>
-              <h2 className="mt-2 font-tamil font-display text-3xl font-bold tracking-tight text-[#10091A] [text-wrap:balance] sm:text-4xl dark:text-white">
+              <h2 className="mt-2 font-tamil font-display text-3xl font-bold tracking-tight text-[#10234F] [text-wrap:balance] sm:text-4xl dark:text-white">
                 {t(
                   'Connect Across Official Platforms',
                   'அதிகாரப்பூர்வ தளங்களில் இணைந்திடுங்கள்'
@@ -46,10 +46,10 @@ export function SocialMediaSection() {
               href={channel.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex h-full items-center justify-between gap-4 rounded-2xl border border-[#8B1E3F]/15 bg-white p-5 transition-[transform,border-color,box-shadow] duration-200 ease-editorial hover:-translate-y-1 hover:border-[#8B1E3F] hover:shadow-lg dark:border-[#D4AF65]/20 dark:bg-[#1B102C] dark:hover:border-[#D4AF65]"
+              className="group flex h-full items-center justify-between gap-4 rounded-2xl border border-[#1D4E89]/15 bg-white p-5 transition-[transform,border-color,box-shadow] duration-200 ease-editorial hover:-translate-y-1 hover:border-[#1D4E89] hover:shadow-lg dark:border-[#E5B52E]/20 dark:bg-[#172B4D] dark:hover:border-[#E5B52E]"
             >
               <div className="flex min-w-0 items-center gap-3.5">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-slate-50 shadow-xs transition-transform duration-200 group-hover:scale-105 dark:bg-[#10091A]">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-slate-50 shadow-xs transition-transform duration-200 group-hover:scale-105 dark:bg-[#10234F]">
                   <SocialChannelIcon platform={channel.platform} />
                 </span>
                 <div className="min-w-0">

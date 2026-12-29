@@ -340,23 +340,23 @@ export function SermonsSection({
       id="sermons"
       className={`py-10 transition-colors duration-200 sm:py-14 ${
         homePreview
-          ? 'border-t border-[#8B1E3F]/15 bg-[#FCF8F9] dark:border-[#D4AF65]/20 dark:bg-[#10091A]'
-          : 'bg-[#FFFFFF] dark:bg-[#10091A]'
+          ? 'border-t border-[#1D4E89]/15 bg-[#F5F7FA] dark:border-[#E5B52E]/20 dark:bg-[#10234F]'
+          : 'bg-[#FFFFFF] dark:bg-[#10234F]'
       }`}
     >
       <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
         <Reveal>
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <p className="font-tamil text-xs font-semibold tracking-[0.18em] text-[#8B1E3F] uppercase dark:text-[#D4AF65]">
+              <p className="font-tamil text-xs font-semibold tracking-[0.18em] text-[#1D4E89] uppercase dark:text-[#E5B52E]">
                 {t('Sanctuary Broadcasts', 'ஆலய ஒளிபரப்புகள்')}
               </p>
               {homePreview ? (
-                <h2 className="mt-2 font-tamil font-display text-3xl font-bold tracking-tight text-[#10091A] [text-wrap:balance] sm:text-4xl dark:text-white">
+                <h2 className="mt-2 font-tamil font-display text-3xl font-bold tracking-tight text-[#10234F] [text-wrap:balance] sm:text-4xl dark:text-white">
                   {t('Sermons & Word Ministry', 'தேவ செய்திகள் & திருவசன ஊழியம்')}
                 </h2>
               ) : (
-                <h1 className="mt-2 font-tamil font-display text-3xl font-bold tracking-tight text-[#10091A] [text-wrap:balance] sm:text-4xl dark:text-white">
+                <h1 className="mt-2 font-tamil font-display text-3xl font-bold tracking-tight text-[#10234F] [text-wrap:balance] sm:text-4xl dark:text-white">
                   {t('Sermons & Word Ministry', 'தேவ செய்திகள் & திருவசன ஊழியம்')}
                 </h1>
               )}
@@ -378,7 +378,7 @@ export function SermonsSection({
               <button
                 type="button"
                 onClick={() => navigateTo('sermons')}
-                className="group inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border border-[#8B1E3F] bg-white px-5 py-2.5 font-tamil text-sm font-semibold text-[#8B1E3F] transition-all duration-200 ease-editorial hover:bg-[#8B1E3F] hover:text-white active:scale-[0.98] whitespace-nowrap dark:border-[#D4AF65]/50 dark:bg-[#1B102C] dark:text-[#D4AF65] dark:hover:bg-[#D4AF65] dark:hover:text-[#10091A]"
+                className="group inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border border-[#1D4E89] bg-white px-5 py-2.5 font-tamil text-sm font-semibold text-[#1D4E89] transition-all duration-200 ease-editorial hover:bg-[#1D4E89] hover:text-white active:scale-[0.98] whitespace-nowrap dark:border-[#E5B52E]/50 dark:bg-[#172B4D] dark:text-[#E5B52E] dark:hover:bg-[#E5B52E] dark:hover:text-[#10234F]"
               >
                 <span>{t('View All Sermons', 'அனைத்து செய்திகளையும் காண்க')}</span>
                 <ArrowRight
@@ -391,7 +391,7 @@ export function SermonsSection({
                 href="http://www.youtube.com/@HebronCastleChurch/videos"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border border-[#8B1E3F] bg-white px-5 py-2.5 font-tamil text-sm font-semibold text-[#8B1E3F] transition-all duration-200 ease-editorial hover:bg-[#8B1E3F] hover:text-white active:scale-[0.98] whitespace-nowrap dark:border-[#D4AF65]/50 dark:bg-[#1B102C] dark:text-[#D4AF65] dark:hover:bg-[#D4AF65] dark:hover:text-[#10091A]"
+                className="group inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border border-[#1D4E89] bg-white px-5 py-2.5 font-tamil text-sm font-semibold text-[#1D4E89] transition-all duration-200 ease-editorial hover:bg-[#1D4E89] hover:text-white active:scale-[0.98] whitespace-nowrap dark:border-[#E5B52E]/50 dark:bg-[#172B4D] dark:text-[#E5B52E] dark:hover:bg-[#E5B52E] dark:hover:text-[#10234F]"
               >
                 <span>{t('Official YouTube Channel', 'அதிகாரப்பூர்வ YouTube அலைவரிசை')}</span>
                 <ArrowUpRight
@@ -509,8 +509,8 @@ export function SermonsSection({
                   onClick={() => setArchiveFilter(tab.id)}
                   className={`rounded-full px-4 py-2 font-tamil text-xs font-semibold transition-all duration-200 sm:text-sm ${
                     active
-                      ? 'bg-[#8B1E3F] text-white shadow-sm dark:bg-[#D4AF65] dark:text-[#10091A]'
-                      : 'border border-slate-200/90 bg-white text-[#10091A] hover:border-[#8B1E3F] dark:border-[#D4AF65]/25 dark:bg-[#1B102C] dark:text-slate-200'
+                      ? 'bg-[#1D4E89] text-white shadow-sm dark:bg-[#E5B52E] dark:text-[#10234F]'
+                      : 'border border-slate-200/90 bg-white text-[#10234F] hover:border-[#1D4E89] dark:border-[#E5B52E]/25 dark:bg-[#172B4D] dark:text-slate-200'
                   }`}
                 >
                   {lang === 'ta' ? tab.labelTa : tab.label}
@@ -555,7 +555,7 @@ export function SermonsSection({
               <button
                 type="button"
                 onClick={() => navigateTo('sermons')}
-                className="group inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#8B1E3F] px-7 py-3 font-tamil text-sm font-bold text-white shadow-sm transition-all duration-200 ease-editorial hover:bg-[#9B1C31] active:scale-[0.98] whitespace-nowrap dark:bg-[#D4AF65] dark:text-[#10091A] dark:hover:bg-[#e3c179]"
+                className="group inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#1D4E89] px-7 py-3 font-tamil text-sm font-bold text-white shadow-sm transition-all duration-200 ease-editorial hover:bg-[#10234F] active:scale-[0.98] whitespace-nowrap dark:bg-[#E5B52E] dark:text-[#10234F] dark:hover:bg-[#F4C438]"
               >
                 <span>{t('See More Videos', 'மேலும் காணொளிகளைக் காண்க')}</span>
                 <ArrowRight

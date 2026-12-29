@@ -350,7 +350,7 @@ export function PrayerRequestsAdminPanel({
                     <button
                       type="button"
                       onClick={() => openDetails(item)}
-                      className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 font-tamil text-xs font-semibold text-[#10091A] transition-colors hover:border-[#D4AF65] hover:text-[#8B1E3F] dark:border-[#D4AF65]/30 dark:bg-[#10091A] dark:text-slate-200"
+                      className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 font-tamil text-xs font-semibold text-[#10234F] transition-colors hover:border-[#E5B52E] hover:text-[#1D4E89] dark:border-[#E5B52E]/30 dark:bg-[#10234F] dark:text-slate-200"
                     >
                       <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>{t('View', 'காண்க')}</span>
@@ -834,7 +834,7 @@ export function MembershipApplicationsAdminPanel({
                     <button
                       type="button"
                       onClick={() => openDetails(item)}
-                      className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 font-tamil text-xs font-semibold text-[#10091A] transition-colors hover:border-[#D4AF65] hover:text-[#8B1E3F] dark:border-[#D4AF65]/30 dark:bg-[#10091A] dark:text-slate-200"
+                      className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 font-tamil text-xs font-semibold text-[#10234F] transition-colors hover:border-[#E5B52E] hover:text-[#1D4E89] dark:border-[#E5B52E]/30 dark:bg-[#10234F] dark:text-slate-200"
                     >
                       <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>{t('Details', 'விவரம்')}</span>

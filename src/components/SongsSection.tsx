@@ -319,23 +319,23 @@ export function SongsSection({
   return (
     <section
       id="songs"
-      className={`bg-[#FFFFFF] py-10 transition-colors duration-200 sm:py-14 dark:bg-[#10091A] ${
-        homePreview ? 'border-t border-[#8B1E3F]/15 dark:border-[#D4AF65]/20' : ''
+      className={`bg-[#FFFFFF] py-10 transition-colors duration-200 sm:py-14 dark:bg-[#10234F] ${
+        homePreview ? 'border-t border-[#1D4E89]/15 dark:border-[#E5B52E]/20' : ''
       }`}
     >
       <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
         <Reveal>
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <p className="font-tamil text-xs font-semibold tracking-[0.18em] text-[#8B1E3F] uppercase dark:text-[#D4AF65]">
+              <p className="font-tamil text-xs font-semibold tracking-[0.18em] text-[#1D4E89] uppercase dark:text-[#E5B52E]">
                 {t('Sacred Praise & Worship', 'பரிசுத்த துதி & ஆராதனை')}
               </p>
               {homePreview ? (
-                <h2 className="mt-2 font-tamil font-display text-3xl font-bold tracking-tight text-[#10091A] [text-wrap:balance] sm:text-4xl dark:text-white">
+                <h2 className="mt-2 font-tamil font-display text-3xl font-bold tracking-tight text-[#10234F] [text-wrap:balance] sm:text-4xl dark:text-white">
                   {t('Hebron Songs & Worship Music', 'எபிரோன் பாடல்கள் & ஆராதனை கீதங்கள்')}
                 </h2>
               ) : (
-                <h1 className="mt-2 font-tamil font-display text-3xl font-bold tracking-tight text-[#10091A] [text-wrap:balance] sm:text-4xl dark:text-white">
+                <h1 className="mt-2 font-tamil font-display text-3xl font-bold tracking-tight text-[#10234F] [text-wrap:balance] sm:text-4xl dark:text-white">
                   {t('Hebron Songs & Worship Music', 'எபிரோன் பாடல்கள் & ஆராதனை கீதங்கள்')}
                 </h1>
               )}
@@ -357,7 +357,7 @@ export function SongsSection({
               <button
                 type="button"
                 onClick={() => navigateTo('songs')}
-                className="group inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-[#8B1E3F] px-5 py-2.5 font-tamil text-sm font-bold text-white shadow-sm transition-all duration-200 ease-editorial hover:bg-[#9B1C31] active:scale-[0.98] whitespace-nowrap dark:bg-[#D4AF65] dark:text-[#10091A] dark:hover:bg-[#e3c179]"
+                className="group inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-[#1D4E89] px-5 py-2.5 font-tamil text-sm font-bold text-white shadow-sm transition-all duration-200 ease-editorial hover:bg-[#10234F] active:scale-[0.98] whitespace-nowrap dark:bg-[#E5B52E] dark:text-[#10234F] dark:hover:bg-[#F4C438]"
               >
                 <span>{t('Explore All Hebron Songs', 'அனைத்து எபிரோன் பாடல்களும்')}</span>
                 <ArrowRight
@@ -370,7 +370,7 @@ export function SongsSection({
                 href="https://www.youtube.com/@songsofhebron"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-[#8B1E3F] px-5 py-2.5 font-tamil text-sm font-bold text-white shadow-sm transition-all duration-200 ease-editorial hover:bg-[#9B1C31] active:scale-[0.98] whitespace-nowrap dark:bg-[#D4AF65] dark:text-[#10091A] dark:hover:bg-[#e3c179]"
+                className="group inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-[#1D4E89] px-5 py-2.5 font-tamil text-sm font-bold text-white shadow-sm transition-all duration-200 ease-editorial hover:bg-[#10234F] active:scale-[0.98] whitespace-nowrap dark:bg-[#E5B52E] dark:text-[#10234F] dark:hover:bg-[#F4C438]"
               >
                 <span>{t('Official @songsofhebron', 'அதிகாரப்பூர்வ @songsofhebron')}</span>
                 <ArrowUpRight
@@ -473,16 +473,16 @@ export function SongsSection({
         {/* Interactive Worship Quick-Bar on Home */}
         {homePreview && (
           <Reveal delay={0.05} className="mt-8">
-            <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#8B1E3F]/15 bg-[#FCF8F9] px-5 py-4 sm:flex-row sm:items-center dark:border-[#D4AF65]/25 dark:bg-[#1B102C]">
+            <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#1D4E89]/15 bg-[#F5F7FA] px-5 py-4 sm:flex-row sm:items-center dark:border-[#E5B52E]/25 dark:bg-[#172B4D]">
               <div className="flex items-center gap-3.5">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#D4AF65] text-[#10091A] shadow-sm">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E5B52E] text-[#10234F] shadow-sm">
                   <Disc3 className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="font-tamil text-xs font-semibold tracking-wider text-[#8B1E3F] uppercase dark:text-[#D4AF65]">
+                  <p className="font-tamil text-xs font-semibold tracking-wider text-[#1D4E89] uppercase dark:text-[#E5B52E]">
                     {t('Selected Worship Track', 'தேர்ந்தெடுக்கப்பட்ட பாடல்')}
                   </p>
-                  <p className="font-tamil font-display text-lg font-bold text-[#10091A] dark:text-white">
+                  <p className="font-tamil font-display text-lg font-bold text-[#10234F] dark:text-white">
                     {lang === 'ta' ? selectedSong.titleTa : selectedSong.title}
                   </p>
                 </div>
@@ -494,8 +494,8 @@ export function SongsSection({
                   onClick={() => setHomeFilterId('all')}
                   className={`rounded-full px-3.5 py-1.5 font-tamil text-xs font-semibold whitespace-nowrap transition-colors ${
                     homeFilterId === 'all'
-                      ? 'bg-[#8B1E3F] text-white dark:bg-[#D4AF65] dark:text-[#10091A]'
-                      : 'border border-slate-200 bg-white text-[#10091A] hover:border-[#8B1E3F] dark:border-[#D4AF65]/30 dark:bg-[#10091A] dark:text-slate-200'
+                      ? 'bg-[#1D4E89] text-white dark:bg-[#E5B52E] dark:text-[#10234F]'
+                      : 'border border-slate-200 bg-white text-[#10234F] hover:border-[#1D4E89] dark:border-[#E5B52E]/30 dark:bg-[#10234F] dark:text-slate-200'
                   }`}
                 >
                   {t('All', 'அனைத்தும்')}
@@ -510,8 +510,8 @@ export function SongsSection({
                     }}
                     className={`rounded-full px-3.5 py-1.5 font-tamil text-xs font-semibold whitespace-nowrap transition-colors ${
                       homeFilterId === song.id
-                        ? 'bg-[#8B1E3F] text-white dark:bg-[#D4AF65] dark:text-[#10091A]'
-                        : 'border border-slate-200 bg-white text-[#10091A] hover:border-[#8B1E3F] dark:border-[#D4AF65]/30 dark:bg-[#10091A] dark:text-slate-200'
+                        ? 'bg-[#1D4E89] text-white dark:bg-[#E5B52E] dark:text-[#10234F]'
+                        : 'border border-slate-200 bg-white text-[#10234F] hover:border-[#1D4E89] dark:border-[#E5B52E]/30 dark:bg-[#10234F] dark:text-slate-200'
                     }`}
                   >
                     {lang === 'ta' ? song.titleTa : song.title}
@@ -520,7 +520,7 @@ export function SongsSection({
                 <button
                   type="button"
                   onClick={() => handlePlay(selectedSong)}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#D4AF65] px-4 py-1.5 font-tamil text-xs font-bold text-[#10091A] transition-colors hover:bg-[#c19948] whitespace-nowrap"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#E5B52E] px-4 py-1.5 font-tamil text-xs font-bold text-[#10234F] transition-colors hover:bg-[#D4A017] whitespace-nowrap"
                 >
                   <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
                   <span>{t('Play Now', 'இப்போது கேட்க')}</span>
@@ -573,7 +573,7 @@ export function SongsSection({
               <button
                 type="button"
                 onClick={() => navigateTo('songs')}
-                className="group inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#8B1E3F] px-7 py-3 font-tamil text-sm font-bold text-white shadow-sm transition-all duration-200 ease-editorial hover:bg-[#9B1C31] active:scale-[0.98] whitespace-nowrap dark:bg-[#D4AF65] dark:text-[#10091A] dark:hover:bg-[#e3c179]"
+                className="group inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#1D4E89] px-7 py-3 font-tamil text-sm font-bold text-white shadow-sm transition-all duration-200 ease-editorial hover:bg-[#10234F] active:scale-[0.98] whitespace-nowrap dark:bg-[#E5B52E] dark:text-[#10234F] dark:hover:bg-[#F4C438]"
               >
                 <span>{t('View More Songs', 'மேலும் பாடல்களைக் காண்க')}</span>
                 <ArrowRight

@@ -209,16 +209,16 @@ export function OfferingSection() {
   return (
     <section
       id="offering"
-      className="bg-[#FFFFFF] py-10 transition-colors duration-200 sm:py-14 dark:bg-[#10091A]"
+      className="bg-[#FFFFFF] py-10 transition-colors duration-200 sm:py-14 dark:bg-[#10234F]"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-10">
         {/* Section Heading */}
         <Reveal>
           <div className="text-center">
-            <p className="font-tamil text-xs font-semibold tracking-[0.18em] text-[#8B1E3F] uppercase dark:text-[#D4AF65]">
+            <p className="font-tamil text-xs font-semibold tracking-[0.18em] text-[#1D4E89] uppercase dark:text-[#E5B52E]">
               {t('Tithes, Offerings & Kingdom Support', 'தசமபாகம் & காணிக்கைகள்')}
             </p>
-            <h1 className="mt-2 font-tamil font-display text-3xl font-bold tracking-tight text-[#10091A] sm:text-4xl dark:text-white">
+            <h1 className="mt-2 font-tamil font-display text-3xl font-bold tracking-tight text-[#10234F] sm:text-4xl dark:text-white">
               {siteSettings.offeringHeading ||
                 t('Tithe & Offering', 'தசமபாகம் & காணிக்கை')}
             </h1>
@@ -236,7 +236,7 @@ export function OfferingSection() {
         {/* Tithe & Offering Banner */}
         <Reveal delay={0.03} className="mt-8">
           {!bannerLoadFailed ? (
-            <div className="overflow-hidden rounded-3xl border border-[#8B1E3F]/15 bg-[#10091A] shadow-md dark:border-[#D4AF65]/25">
+            <div className="overflow-hidden rounded-3xl border border-[#1D4E89]/15 bg-[#10234F] shadow-md dark:border-[#E5B52E]/25">
               <img
                 src={OFFERING_BANNER_SRC}
                 alt={t(
@@ -250,8 +250,8 @@ export function OfferingSection() {
               />
             </div>
           ) : (
-            <div className="rounded-3xl border border-[#D4AF65]/30 bg-gradient-to-r from-[#10091A] via-[#3C0D1D] to-[#10091A] px-6 py-6 text-center text-white shadow-sm sm:px-8">
-              <p className="font-tamil text-xs font-semibold tracking-[0.18em] text-[#D4AF65] uppercase">
+            <div className="rounded-3xl border border-[#E5B52E]/30 bg-gradient-to-r from-[#10234F] via-[#1D4E89] to-[#10234F] px-6 py-6 text-center text-white shadow-sm sm:px-8">
+              <p className="font-tamil text-xs font-semibold tracking-[0.18em] text-[#E5B52E] uppercase">
                 {t('Hebron Castle Church · Chennai', 'எபிரோன் கோட்டை திருச்சபை · சென்னை')}
               </p>
               <p className="mt-1.5 font-tamil font-display text-lg font-semibold text-white sm:text-xl">
@@ -272,7 +272,7 @@ export function OfferingSection() {
             className="mt-5 flex justify-center"
           >
             {copyFeedback ? (
-              <p className="inline-flex items-center gap-2 rounded-full border border-emerald-300 bg-emerald-50 px-4 py-1.5 font-tamil text-xs font-semibold text-emerald-900 shadow-xs dark:border-[#D4AF65]/40 dark:bg-[#1B102C] dark:text-[#D4AF65]">
+              <p className="inline-flex items-center gap-2 rounded-full border border-emerald-300 bg-emerald-50 px-4 py-1.5 font-tamil text-xs font-semibold text-emerald-900 shadow-xs dark:border-[#E5B52E]/40 dark:bg-[#172B4D] dark:text-[#E5B52E]">
                 <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>{copyFeedback}</span>
               </p>
@@ -288,19 +288,19 @@ export function OfferingSection() {
         <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Method A – UPI QR Code Payment */}
           <Reveal delay={0.05} className="lg:col-span-7">
-            <div className="flex h-full flex-col justify-between rounded-3xl border border-[#8B1E3F]/15 bg-[#FCF8F9] p-6 shadow-sm sm:p-8 dark:border-[#D4AF65]/25 dark:bg-[#1B102C]">
+            <div className="flex h-full flex-col justify-between rounded-3xl border border-[#1D4E89]/15 bg-[#F5F7FA] p-6 shadow-sm sm:p-8 dark:border-[#E5B52E]/25 dark:bg-[#172B4D]">
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#8B1E3F] px-3 py-1 font-tamil text-[11px] font-semibold tracking-wide text-white uppercase dark:bg-[#D4AF65] dark:text-[#10091A]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1D4E89] px-3 py-1 font-tamil text-[11px] font-semibold tracking-wide text-white uppercase dark:bg-[#E5B52E] dark:text-[#10234F]">
                     {t('Method A · UPI QR Code', 'முறை A · UPI QR குறியீடு')}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 font-tamil text-xs font-medium text-emerald-700 dark:text-[#D4AF65]">
+                  <span className="inline-flex items-center gap-1.5 font-tamil text-xs font-medium text-emerald-700 dark:text-[#E5B52E]">
                     <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                     <span>{t('Original Church QR', 'அசல் QR குறியீடு')}</span>
                   </span>
                 </div>
 
-                <h2 className="mt-4 font-tamil font-display text-2xl font-bold text-[#10091A] dark:text-white">
+                <h2 className="mt-4 font-tamil font-display text-2xl font-bold text-[#10234F] dark:text-white">
                   {t('UPI QR Code Payment', 'UPI QR குறியீடு மூலம் செலுத்த')}
                 </h2>
 
@@ -314,7 +314,7 @@ export function OfferingSection() {
                 {/* Original Uncropped QR Image */}
                 <div className="mt-6 flex flex-col items-center">
                   {!qrLoadFailed ? (
-                    <div className="w-full max-w-[320px] rounded-2xl border border-[#D4AF65]/40 bg-white p-3 shadow-sm sm:max-w-[350px] sm:p-4">
+                    <div className="w-full max-w-[320px] rounded-2xl border border-[#E5B52E]/40 bg-white p-3 shadow-sm sm:max-w-[350px] sm:p-4">
                       <img
                         src={OFFICIAL_UPI_QR_SRC}
                         alt={t(
@@ -328,8 +328,8 @@ export function OfferingSection() {
                       />
                     </div>
                   ) : (
-                    <div className="w-full max-w-[340px] rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center dark:border-[#D4AF65]/30 dark:bg-[#10091A]">
-                      <p className="font-tamil text-sm font-semibold text-[#10091A] dark:text-white">
+                    <div className="w-full max-w-[340px] rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center dark:border-[#E5B52E]/30 dark:bg-[#10234F]">
+                      <p className="font-tamil text-sm font-semibold text-[#10234F] dark:text-white">
                         {t(
                           'UPI QR Image Unavailable',
                           'UPI QR படம் தற்போது கிடைக்கவில்லை'
@@ -347,20 +347,20 @@ export function OfferingSection() {
 
                 {/* Recipient Name + UPI ID Metadata */}
                 <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <div className="rounded-2xl border border-[#8B1E3F]/10 bg-white px-4 py-3 dark:border-[#D4AF65]/20 dark:bg-[#10091A]">
+                  <div className="rounded-2xl border border-[#1D4E89]/10 bg-white px-4 py-3 dark:border-[#E5B52E]/20 dark:bg-[#10234F]">
                     <p className="font-tamil text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-300">
                       {t('UPI Recipient Name', 'UPI பெறுநர் பெயர்')}
                     </p>
-                    <p className="mt-1 font-tamil text-base font-bold text-[#10091A] dark:text-white">
+                    <p className="mt-1 font-tamil text-base font-bold text-[#10234F] dark:text-white">
                       {UPI_PAYMENT_DETAILS.recipientName}
                     </p>
                   </div>
 
-                  <div className="rounded-2xl border border-[#8B1E3F]/10 bg-white px-4 py-3 dark:border-[#D4AF65]/20 dark:bg-[#10091A]">
+                  <div className="rounded-2xl border border-[#1D4E89]/10 bg-white px-4 py-3 dark:border-[#E5B52E]/20 dark:bg-[#10234F]">
                     <p className="font-tamil text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-300">
                       {t('UPI ID', 'UPI முகவரி')}
                     </p>
-                    <p className="mt-1 font-mono text-sm font-bold break-all text-[#8B1E3F] sm:text-base dark:text-[#D4AF65]">
+                    <p className="mt-1 font-mono text-sm font-bold break-all text-[#1D4E89] sm:text-base dark:text-[#E5B52E]">
                       {UPI_PAYMENT_DETAILS.upiId}
                     </p>
                   </div>
@@ -368,7 +368,7 @@ export function OfferingSection() {
               </div>
 
               {/* Method A Actions: Copy UPI ID + Download QR */}
-              <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[#8B1E3F]/10 pt-5 dark:border-[#D4AF65]/20">
+              <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[#1D4E89]/10 pt-5 dark:border-[#E5B52E]/20">
                 <button
                   type="button"
                   onClick={() =>
@@ -382,7 +382,7 @@ export function OfferingSection() {
                     )
                   }
                   aria-label={t('Copy UPI ID', 'UPI ID-ஐ நகலெடு')}
-                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-[#8B1E3F] px-5 py-2.5 font-tamil text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#9B1C31] dark:bg-[#D4AF65] dark:text-[#10091A] dark:hover:bg-[#e3c179]"
+                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-[#1D4E89] px-5 py-2.5 font-tamil text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#10234F] dark:bg-[#E5B52E] dark:text-[#10234F] dark:hover:bg-[#F4C438]"
                 >
                   {copiedKey === 'upi-id' ? (
                     <>
@@ -400,7 +400,7 @@ export function OfferingSection() {
                 <a
                   href={OFFICIAL_UPI_QR_SRC}
                   download="hebron-upi-qr.jpg"
-                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full border border-[#8B1E3F]/20 bg-white px-5 py-2.5 font-tamil text-xs font-bold text-[#10091A] shadow-xs transition-colors hover:bg-slate-100 dark:border-[#D4AF65]/35 dark:bg-[#10091A] dark:text-white dark:hover:bg-[#120A1E]"
+                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full border border-[#1D4E89]/20 bg-white px-5 py-2.5 font-tamil text-xs font-bold text-[#10234F] shadow-xs transition-colors hover:bg-slate-100 dark:border-[#E5B52E]/35 dark:bg-[#10234F] dark:text-white dark:hover:bg-[#0C1B3D]"
                 >
                   <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{t('Download QR', 'QR பதிவிறக்கு')}</span>
@@ -411,14 +411,14 @@ export function OfferingSection() {
 
           {/* Method B – UPI Mobile Number Payment */}
           <Reveal delay={0.08} className="lg:col-span-5">
-            <div className="flex h-full flex-col justify-between rounded-3xl border border-[#8B1E3F]/15 bg-[#FCF8F9] p-6 shadow-sm sm:p-8 dark:border-[#D4AF65]/25 dark:bg-[#1B102C]">
+            <div className="flex h-full flex-col justify-between rounded-3xl border border-[#1D4E89]/15 bg-[#F5F7FA] p-6 shadow-sm sm:p-8 dark:border-[#E5B52E]/25 dark:bg-[#172B4D]">
               <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#8B1E3F]/10 px-3 py-1 font-tamil text-[11px] font-semibold tracking-wide text-[#8B1E3F] uppercase dark:bg-[#D4AF65]/15 dark:text-[#D4AF65]">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1D4E89]/10 px-3 py-1 font-tamil text-[11px] font-semibold tracking-wide text-[#1D4E89] uppercase dark:bg-[#E5B52E]/15 dark:text-[#E5B52E]">
                   <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{t('Method B · UPI Mobile Number', 'முறை B · UPI கைபேசி எண்')}</span>
                 </span>
 
-                <h2 className="mt-4 font-tamil font-display text-2xl font-bold text-[#10091A] dark:text-white">
+                <h2 className="mt-4 font-tamil font-display text-2xl font-bold text-[#10234F] dark:text-white">
                   {t('UPI Mobile Number Payment', 'UPI கைபேசி எண் மூலம் செலுத்த')}
                 </h2>
 
@@ -430,25 +430,25 @@ export function OfferingSection() {
                 </p>
 
                 {/* Mobile Number Display Card */}
-                <div className="mt-6 rounded-2xl border border-[#8B1E3F]/15 bg-white p-5 shadow-xs dark:border-[#D4AF65]/25 dark:bg-[#10091A]">
+                <div className="mt-6 rounded-2xl border border-[#1D4E89]/15 bg-white p-5 shadow-xs dark:border-[#E5B52E]/25 dark:bg-[#10234F]">
                   <p className="font-tamil text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-300">
                     {t('UPI Registered Mobile Number', 'UPI பதிவு செய்யப்பட்ட கைபேசி எண்')}
                   </p>
-                  <p className="mt-1.5 font-mono text-2xl font-bold tracking-wider text-[#10091A] sm:text-3xl dark:text-white">
+                  <p className="mt-1.5 font-mono text-2xl font-bold tracking-wider text-[#10234F] sm:text-3xl dark:text-white">
                     {UPI_PAYMENT_DETAILS.mobileNumber}
                   </p>
                   <p className="mt-2 font-tamil text-xs text-slate-600 dark:text-slate-300">
                     {t('Beneficiary:', 'பெறுநர்:')}{' '}
-                    <span className="font-semibold text-[#10091A] dark:text-white">
+                    <span className="font-semibold text-[#10234F] dark:text-white">
                       {UPI_PAYMENT_DETAILS.recipientName}
                     </span>
                   </p>
                 </div>
 
                 {/* Clarification about mobile number vs verified UPI ID */}
-                <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-[#8B1E3F]/10 bg-white/80 px-4 py-3 dark:border-[#D4AF65]/20 dark:bg-[#10091A]/70">
+                <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-[#1D4E89]/10 bg-white/80 px-4 py-3 dark:border-[#E5B52E]/20 dark:bg-[#10234F]/70">
                   <Info
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#8B1E3F] dark:text-[#D4AF65]"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#1D4E89] dark:text-[#E5B52E]"
                     aria-hidden="true"
                   />
                   <p className="font-tamil text-xs leading-relaxed text-slate-600 dark:text-slate-300">
@@ -460,7 +460,7 @@ export function OfferingSection() {
                 </div>
               </div>
 
-              <div className="mt-6 space-y-3 border-t border-[#8B1E3F]/10 pt-5 dark:border-[#D4AF65]/20">
+              <div className="mt-6 space-y-3 border-t border-[#1D4E89]/10 pt-5 dark:border-[#E5B52E]/20">
                 <div className="flex flex-wrap gap-3">
                   <button
                     type="button"
@@ -475,7 +475,7 @@ export function OfferingSection() {
                       )
                     }
                     aria-label={t('Copy Number', 'கைபேசி எண்ணை நகலெடு')}
-                    className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full border border-[#8B1E3F]/20 bg-white px-4 py-2.5 font-tamil text-xs font-bold text-[#10091A] shadow-xs transition-colors hover:bg-slate-100 dark:border-[#D4AF65]/35 dark:bg-[#10091A] dark:text-white dark:hover:bg-[#120A1E]"
+                    className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full border border-[#1D4E89]/20 bg-white px-4 py-2.5 font-tamil text-xs font-bold text-[#10234F] shadow-xs transition-colors hover:bg-slate-100 dark:border-[#E5B52E]/35 dark:bg-[#10234F] dark:text-white dark:hover:bg-[#0C1B3D]"
                   >
                     {copiedKey === 'upi-mobile' ? (
                       <>
@@ -496,7 +496,7 @@ export function OfferingSection() {
                       setShowUpiConfirm((prev) => !prev);
                       setUpiConfirmedByUser(false);
                     }}
-                    className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-[#8B1E3F] px-4 py-2.5 font-tamil text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#9B1C31] dark:bg-[#D4AF65] dark:text-[#10091A] dark:hover:bg-[#e3c179]"
+                    className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-[#1D4E89] px-4 py-2.5 font-tamil text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#10234F] dark:bg-[#E5B52E] dark:text-[#10234F] dark:hover:bg-[#F4C438]"
                   >
                     <Smartphone className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>{t('Pay using UPI', 'UPI மூலம் செலுத்த')}</span>
@@ -505,8 +505,8 @@ export function OfferingSection() {
 
                 {/* Explicit User Confirmation before opening UPI Intent */}
                 {showUpiConfirm && (
-                  <div className="rounded-2xl border border-[#8B1E3F]/30 bg-white p-4 shadow-xs dark:border-[#D4AF65]/35 dark:bg-[#10091A]">
-                    <p className="font-tamil text-xs font-semibold text-[#10091A] dark:text-white">
+                  <div className="rounded-2xl border border-[#1D4E89]/30 bg-white p-4 shadow-xs dark:border-[#E5B52E]/35 dark:bg-[#10234F]">
+                    <p className="font-tamil text-xs font-semibold text-[#10234F] dark:text-white">
                       {t(
                         'Confirm Recipient Before Launching UPI App',
                         'UPI செயலியைத் திறப்பதற்கு முன் பெறுநரை உறுதிப்படுத்தவும்'
@@ -517,7 +517,7 @@ export function OfferingSection() {
                         type="checkbox"
                         checked={upiConfirmedByUser}
                         onChange={(e) => setUpiConfirmedByUser(e.target.checked)}
-                        className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#8B1E3F]"
+                        className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#1D4E89]"
                       />
                       <span>
                         {t(
@@ -531,7 +531,7 @@ export function OfferingSection() {
                       {upiConfirmedByUser ? (
                         <a
                           href={UPI_PAYMENT_INTENT_URI}
-                          className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full bg-[#8B1E3F] px-4 py-2 font-tamil text-xs font-bold text-white transition-colors hover:bg-[#9B1C31] dark:bg-[#D4AF65] dark:text-[#10091A]"
+                          className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full bg-[#1D4E89] px-4 py-2 font-tamil text-xs font-bold text-white transition-colors hover:bg-[#10234F] dark:bg-[#E5B52E] dark:text-[#10234F]"
                         >
                           <span>{t('Open UPI App', 'UPI செயலியைத் திறக்கவும்')}</span>
                           <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -569,14 +569,14 @@ export function OfferingSection() {
 
         {/* Method C – Direct Bank Transfer */}
         <Reveal delay={0.12} className="mt-6">
-          <div className="rounded-3xl border border-[#D4AF65]/30 bg-gradient-to-br from-[#10091A] via-[#3A0E1E] to-[#10091A] p-6 text-white shadow-lg sm:p-8">
+          <div className="rounded-3xl border border-[#E5B52E]/30 bg-gradient-to-br from-[#10234F] via-[#1D4E89] to-[#10234F] p-6 text-white shadow-lg sm:p-8">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="flex min-w-0 items-center gap-3.5">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#D4AF65]/40 bg-white/10">
-                  <Landmark className="h-6 w-6 text-[#D4AF65]" aria-hidden="true" />
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#E5B52E]/40 bg-white/10">
+                  <Landmark className="h-6 w-6 text-[#E5B52E]" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <p className="font-tamil text-[11px] font-semibold tracking-wider text-[#D4AF65] uppercase">
+                  <p className="font-tamil text-[11px] font-semibold tracking-wider text-[#E5B52E] uppercase">
                     {t('Method C · Direct Bank Transfer', 'முறை C · நேரடி வங்கி பரிமாற்றம்')}
                   </p>
                   <h2 className="mt-0.5 font-tamil font-display text-2xl font-bold text-white">
@@ -588,7 +588,7 @@ export function OfferingSection() {
               <button
                 type="button"
                 onClick={handleCopyAllBankDetails}
-                className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#D4AF65] px-5 py-2.5 font-tamil text-xs font-bold text-[#10091A] shadow-sm transition-colors hover:bg-[#c19948]"
+                className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#E5B52E] px-5 py-2.5 font-tamil text-xs font-bold text-[#10234F] shadow-sm transition-colors hover:bg-[#D4A017]"
               >
                 {copiedKey === 'bank-all' ? (
                   <>
@@ -729,15 +729,15 @@ export function OfferingSection() {
 
         {/* Section 3 – Payment Confirmation Notice & Optional "I Have Made My Offering" Record Helper */}
         <Reveal delay={0.14} className="mt-8">
-          <div className="rounded-3xl border border-[#D4AF65]/40 bg-[#FFFDF9] p-6 shadow-sm sm:p-8 dark:border-[#D4AF65]/30 dark:bg-[#1B102C]">
+          <div className="rounded-3xl border border-[#E5B52E]/40 bg-[#F5F7FA] p-6 shadow-sm sm:p-8 dark:border-[#E5B52E]/30 dark:bg-[#172B4D]">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-start gap-3">
                 <AlertTriangle
-                  className="mt-0.5 h-5 w-5 shrink-0 text-[#8B1E3F] dark:text-[#D4AF65]"
+                  className="mt-0.5 h-5 w-5 shrink-0 text-[#1D4E89] dark:text-[#E5B52E]"
                   aria-hidden="true"
                 />
                 <div>
-                  <h2 className="font-tamil font-display text-lg font-bold text-[#10091A] dark:text-white">
+                  <h2 className="font-tamil font-display text-lg font-bold text-[#10234F] dark:text-white">
                     {t('Payment Record Notice', 'பரிவர்த்தனைக் குறிப்பு அறிவிப்பு')}
                   </h2>
                   <p className="mt-1 font-tamil text-sm leading-relaxed text-slate-700 dark:text-slate-200">
@@ -752,16 +752,16 @@ export function OfferingSection() {
               <button
                 type="button"
                 onClick={() => setShowRecordHelper((prev) => !prev)}
-                className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-full border border-[#8B1E3F]/25 bg-white px-5 py-2.5 font-tamil text-xs font-bold text-[#8B1E3F] shadow-xs transition-colors hover:bg-slate-50 dark:border-[#D4AF65]/35 dark:bg-[#10091A] dark:text-[#D4AF65] dark:hover:bg-[#120A1E]"
+                className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-full border border-[#1D4E89]/25 bg-white px-5 py-2.5 font-tamil text-xs font-bold text-[#1D4E89] shadow-xs transition-colors hover:bg-slate-50 dark:border-[#E5B52E]/35 dark:bg-[#10234F] dark:text-[#E5B52E] dark:hover:bg-[#0C1B3D]"
               >
                 {t('I Have Made My Offering', 'நான் காணிக்கை செலுத்திவிட்டேன்')}
               </button>
             </div>
 
             {showRecordHelper && (
-              <div className="mt-6 border-t border-slate-200/80 pt-6 dark:border-[#D4AF65]/20">
-                <div className="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-xs leading-relaxed text-slate-600 dark:border-[#D4AF65]/20 dark:bg-[#10091A] dark:text-slate-300">
-                  <strong className="font-semibold text-[#10091A] dark:text-white">
+              <div className="mt-6 border-t border-slate-200/80 pt-6 dark:border-[#E5B52E]/20">
+                <div className="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-xs leading-relaxed text-slate-600 dark:border-[#E5B52E]/20 dark:bg-[#10234F] dark:text-slate-300">
+                  <strong className="font-semibold text-[#10234F] dark:text-white">
                     {t('No Automatic Verification:', 'தானியங்கி சரிபார்ப்பு இல்லை:')}
                   </strong>{' '}
                   {t(
@@ -784,7 +784,7 @@ export function OfferingSection() {
                       value={recordName}
                       onChange={(e) => setRecordName(e.target.value)}
                       placeholder={t('Your name', 'உங்கள் பெயர்')}
-                      className="mt-1.5 w-full min-h-[42px] rounded-xl border border-slate-300 bg-white px-3.5 py-2 font-tamil text-sm text-[#10091A] focus:border-[#8B1E3F] focus:outline-none dark:border-[#D4AF65]/25 dark:bg-[#10091A] dark:text-white"
+                      className="mt-1.5 w-full min-h-[42px] rounded-xl border border-slate-300 bg-white px-3.5 py-2 font-tamil text-sm text-[#10234F] focus:border-[#1D4E89] focus:outline-none dark:border-[#E5B52E]/25 dark:bg-[#10234F] dark:text-white"
                     />
                   </div>
 
@@ -801,7 +801,7 @@ export function OfferingSection() {
                       value={recordMobile}
                       onChange={(e) => setRecordMobile(e.target.value)}
                       placeholder={t('Your mobile number', 'உங்கள் கைபேசி எண்')}
-                      className="mt-1.5 w-full min-h-[42px] rounded-xl border border-slate-300 bg-white px-3.5 py-2 font-tamil text-sm text-[#10091A] focus:border-[#8B1E3F] focus:outline-none dark:border-[#D4AF65]/25 dark:bg-[#10091A] dark:text-white"
+                      className="mt-1.5 w-full min-h-[42px] rounded-xl border border-slate-300 bg-white px-3.5 py-2 font-tamil text-sm text-[#10234F] focus:border-[#1D4E89] focus:outline-none dark:border-[#E5B52E]/25 dark:bg-[#10234F] dark:text-white"
                     />
                   </div>
 
@@ -818,7 +818,7 @@ export function OfferingSection() {
                       value={recordAmount}
                       onChange={(e) => setRecordAmount(e.target.value)}
                       placeholder={t('e.g. Rs. 1000', 'உ.ம். ரூ. 1000')}
-                      className="mt-1.5 w-full min-h-[42px] rounded-xl border border-slate-300 bg-white px-3.5 py-2 font-tamil text-sm text-[#10091A] focus:border-[#8B1E3F] focus:outline-none dark:border-[#D4AF65]/25 dark:bg-[#10091A] dark:text-white"
+                      className="mt-1.5 w-full min-h-[42px] rounded-xl border border-slate-300 bg-white px-3.5 py-2 font-tamil text-sm text-[#10234F] focus:border-[#1D4E89] focus:outline-none dark:border-[#E5B52E]/25 dark:bg-[#10234F] dark:text-white"
                     />
                   </div>
 
@@ -833,7 +833,7 @@ export function OfferingSection() {
                       id="offering-rec-method"
                       value={recordMethod}
                       onChange={(e) => setRecordMethod(e.target.value as OfferingMethodChoice)}
-                      className="mt-1.5 w-full min-h-[42px] rounded-xl border border-slate-300 bg-white px-3.5 py-2 font-tamil text-sm text-[#10091A] focus:border-[#8B1E3F] focus:outline-none dark:border-[#D4AF65]/25 dark:bg-[#10091A] dark:text-white"
+                      className="mt-1.5 w-full min-h-[42px] rounded-xl border border-slate-300 bg-white px-3.5 py-2 font-tamil text-sm text-[#10234F] focus:border-[#1D4E89] focus:outline-none dark:border-[#E5B52E]/25 dark:bg-[#10234F] dark:text-white"
                     >
                       <option value="UPI QR">{t('UPI QR', 'UPI QR')}</option>
                       <option value="UPI Mobile">{t('UPI Mobile', 'UPI கைபேசி எண்')}</option>
@@ -854,12 +854,12 @@ export function OfferingSection() {
                       value={recordReference}
                       onChange={(e) => setRecordReference(e.target.value)}
                       placeholder={t('UTR / UPI Reference ID', 'UTR / UPI குறிப்பு எண்')}
-                      className="mt-1.5 w-full min-h-[42px] rounded-xl border border-slate-300 bg-white px-3.5 py-2 font-tamil text-sm text-[#10091A] focus:border-[#8B1E3F] focus:outline-none dark:border-[#D4AF65]/25 dark:bg-[#10091A] dark:text-white"
+                      className="mt-1.5 w-full min-h-[42px] rounded-xl border border-slate-300 bg-white px-3.5 py-2 font-tamil text-sm text-[#10234F] focus:border-[#1D4E89] focus:outline-none dark:border-[#E5B52E]/25 dark:bg-[#10234F] dark:text-white"
                     />
                   </div>
                 </div>
 
-                <div className="mt-4 rounded-2xl border border-dashed border-slate-300 bg-white/80 px-4 py-3 text-xs text-slate-600 dark:border-[#D4AF65]/25 dark:bg-[#10091A]/70 dark:text-slate-300">
+                <div className="mt-4 rounded-2xl border border-dashed border-slate-300 bg-white/80 px-4 py-3 text-xs text-slate-600 dark:border-[#E5B52E]/25 dark:bg-[#10234F]/70 dark:text-slate-300">
                   {t(
                     'Optional Payment Screenshot: Attach your payment screenshot directly when contacting the church office — online screenshot storage is disabled to protect your personal transaction details.',
                     'விருப்ப கட்டண ஸ்கிரீன்ஷாட்: உங்கள் தனிப்பட்ட பரிவர்த்தனை விவரங்களைப் பாதுகாக்க இணையத்தில் ஸ்கிரீன்ஷாட் பதிவேற்றம் முடக்கப்பட்டுள்ளது; திருச்சபை அலுவலகத்தைத் தொடர்பு கொள்ளும்போது நேரடியாகப் பகிரவும்.'
@@ -870,7 +870,7 @@ export function OfferingSection() {
                   <button
                     type="button"
                     onClick={handleCopyRecordSummary}
-                    className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-[#8B1E3F] px-5 py-2 font-tamil text-xs font-bold text-white transition-colors hover:bg-[#9B1C31] dark:bg-[#D4AF65] dark:text-[#10091A]"
+                    className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-[#1D4E89] px-5 py-2 font-tamil text-xs font-bold text-white transition-colors hover:bg-[#10234F] dark:bg-[#E5B52E] dark:text-[#10234F]"
                   >
                     {copiedKey === 'record-summary' ? (
                       <>
@@ -887,7 +887,7 @@ export function OfferingSection() {
 
                   <a
                     href={phoneHref}
-                    className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-2 font-tamil text-xs font-bold text-[#10091A] transition-colors hover:bg-slate-50 dark:border-[#D4AF65]/35 dark:bg-[#10091A] dark:text-white"
+                    className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-2 font-tamil text-xs font-bold text-[#10234F] transition-colors hover:bg-slate-50 dark:border-[#E5B52E]/35 dark:bg-[#10234F] dark:text-white"
                   >
                     <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{t('Call Church Office', 'திருச்சபை அலுவலகத்தை அழைக்க')}</span>
@@ -899,7 +899,7 @@ export function OfferingSection() {
                       e.preventDefault();
                       navigateTo('contact');
                     }}
-                    className="inline-flex min-h-[42px] items-center justify-center rounded-full px-4 py-2 font-tamil text-xs font-semibold text-[#8B1E3F] underline-offset-2 hover:underline dark:text-[#D4AF65]"
+                    className="inline-flex min-h-[42px] items-center justify-center rounded-full px-4 py-2 font-tamil text-xs font-semibold text-[#1D4E89] underline-offset-2 hover:underline dark:text-[#E5B52E]"
                   >
                     {t('View Church Contact Details', 'திருச்சபை தொடர்பு விவரங்கள்')}
                   </a>
@@ -912,7 +912,7 @@ export function OfferingSection() {
         {/* Bottom Support Helpline */}
         <Reveal delay={0.16}>
           <p className="mt-8 flex flex-wrap items-center justify-center gap-1.5 text-center font-tamil text-sm text-slate-600 dark:text-slate-300">
-            <HandHeart className="h-4 w-4 text-[#8B1E3F] dark:text-[#D4AF65]" aria-hidden="true" />
+            <HandHeart className="h-4 w-4 text-[#1D4E89] dark:text-[#E5B52E]" aria-hidden="true" />
             <span>
               {t(
                 'Need assistance with your offering? Call us at',
@@ -921,7 +921,7 @@ export function OfferingSection() {
             </span>
             <a
               href={phoneHref}
-              className="font-semibold text-[#8B1E3F] underline-offset-2 hover:underline dark:text-[#D4AF65]"
+              className="font-semibold text-[#1D4E89] underline-offset-2 hover:underline dark:text-[#E5B52E]"
             >
               <Phone className="mr-1 inline h-3.5 w-3.5" aria-hidden="true" />
               {phoneDisplay}
