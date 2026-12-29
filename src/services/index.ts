@@ -22,6 +22,15 @@ export {
 } from './authService';
 
 export {
+  deleteSavedCustomTheme,
+  fetchActiveWebsiteTheme,
+  fetchSavedCustomThemes,
+  publishWebsiteTheme,
+  resetWebsiteThemeToOriginal,
+  saveNamedCustomTheme,
+} from './themeService';
+
+export {
   deleteMembershipApplication,
   deletePrayerRequest,
   listMembershipApplications,

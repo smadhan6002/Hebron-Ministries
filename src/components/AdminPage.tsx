@@ -21,6 +21,7 @@ import {
   Lock,
   LogOut,
   Music,
+  Palette,
   Pencil,
   Plus,
   RefreshCw,
@@ -57,6 +58,7 @@ import {
   MembershipApplicationsAdminPanel,
   PrayerRequestsAdminPanel,
 } from './admin/AdminSubmissionsPanels';
+import { AdminThemeCustomizerPanel } from './admin/AdminThemeCustomizerPanel';
 import { GoldRule } from './Reveal';
 
 type AdminTab =
@@ -71,6 +73,7 @@ type AdminTab =
   | 'branches'
   | 'testimonies'
   | 'settings'
+  | 'theme'
   | 'security';
 type PhotoInputMode = 'upload' | 'url';
 
@@ -1399,6 +1402,7 @@ export function AdminPage() {
   const showBranchesBlock = activeTab === 'all' || activeTab === 'branches';
   const showTestimoniesBlock = activeTab === 'all' || activeTab === 'testimonies';
   const showSettingsBlock = activeTab === 'all' || activeTab === 'settings';
+  const showThemeBlock = activeTab === 'theme';
   const showSecurityBlock =
     activeTab === 'all' || activeTab === 'settings' || activeTab === 'security';
 
@@ -1450,6 +1454,7 @@ export function AdminPage() {
                   { id: 'branches', label: t('6. Branches', '6. கிளைகள்') },
                   { id: 'testimonies', label: t('7. Testimonies', '7. சாட்சிகள்') },
                   { id: 'settings', label: t('8. Text & Contact', '8. உரை & தொடர்பு') },
+                  { id: 'theme', label: t('Theme Customization', 'தீம் தனிப்பயனாக்கம்'), icon: 'palette' as const },
                   { id: 'security', label: t('9. Change Password', '9. கடவுச்சொல் மாற்றம்') },
                 ] as const
               ).map((tab) => (
@@ -1457,13 +1462,16 @@ export function AdminPage() {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`rounded-lg px-3 py-1.5 font-tamil text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-tamil text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                     activeTab === tab.id
                       ? 'bg-[#0B1E47] text-[#F4B41A] dark:bg-[#F4B41A] dark:text-[#0B1E47]'
                       : 'text-slate-700 hover:text-[#0B1E47] dark:text-slate-300 dark:hover:text-[#F4B41A]'
                   }`}
                 >
-                  {tab.label}
+                  {'icon' in tab && tab.icon === 'palette' && (
+                    <Palette className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  )}
+                  <span>{tab.label}</span>
                 </button>
               ))}
             </div>
@@ -3889,6 +3897,8 @@ export function AdminPage() {
             </form>
           </div>
         )}
+
+        {showThemeBlock && <AdminThemeCustomizerPanel />}
       </div>
     </section>
   );

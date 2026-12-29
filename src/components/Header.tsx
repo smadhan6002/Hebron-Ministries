@@ -1,9 +1,6 @@
-import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
 import {
-  Check,
-  ChevronDown,
   Menu,
-  Palette,
   Phone,
   UserPlus,
   X,
@@ -12,7 +9,6 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useChurchContent } from '../context/ChurchContentContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useNavigation, type PageId } from '../context/NavigationContext';
-import { useTheme, type AppearancePreset } from '../context/ThemeContext';
 import { CHURCH_INFO, CHURCH_LOGO } from '../data/churchData';
 
 const NAV_ITEMS: Array<{
@@ -29,147 +25,6 @@ const NAV_ITEMS: Array<{
   { id: 'publications', href: '/publications', en: 'Books & Magazine', ta: 'நூல்கள் & இதழ்' },
   { id: 'contact', href: '/contact', en: 'Contact Us', ta: 'தொடர்பு' },
 ];
-
-const APPEARANCE_OPTIONS: Array<{
-  id: AppearancePreset;
-  nameEn: string;
-  nameTa: string;
-  descEn: string;
-  descTa: string;
-  swatchBg: string;
-  swatchAccent: string;
-}> = [
-  {
-    id: 'theme4',
-    nameEn: 'Theme 4 · Classic White & Blue',
-    nameTa: 'தீம் 4 · வெள்ளை & நீலம்',
-    descEn: 'Daylight blue & gold sanctuary theme',
-    descTa: 'பகல் நீலம் & தங்கத் தோற்றம்',
-    swatchBg: '#FFFFFF',
-    swatchAccent: '#1D4E89',
-  },
-  {
-    id: 'theme5',
-    nameEn: 'Theme 5 · Deep Navy & Gold',
-    nameTa: 'தீம் 5 · ஆழ்நீலம் & தங்கம்',
-    descEn: 'Rich navy & golden sanctuary theme',
-    descTa: 'ஆழ்நீல ஆலயத் தோற்றம்',
-    swatchBg: '#10234F',
-    swatchAccent: '#E5B52E',
-  },
-];
-
-function AppearanceDropdown({ align = 'right' }: { align?: 'left' | 'right' }) {
-  const { lang, t } = useLanguage();
-  const { appearancePreset, setAppearancePreset } = useTheme();
-  const [open, setOpen] = useState(false);
-  const containerRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
-    };
-    const handleClickOutside = (e: globalThis.MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    };
-    document.addEventListener('keydown', handleEscape);
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => {
-      document.removeEventListener('keydown', handleEscape);
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
-  }, []);
-
-  return (
-    <div ref={containerRef} className="relative z-50">
-      <button
-        type="button"
-        onClick={() => setOpen((prev) => !prev)}
-        aria-expanded={open}
-        aria-haspopup="menu"
-        aria-label={t('Appearance theme settings', 'தோற்றம் (Appearance) தேர்வு')}
-        className="inline-flex h-7 items-center gap-1 rounded-full border border-slate-200 bg-white px-2.5 font-tamil text-[11px] font-semibold text-[#10234F] shadow-xs transition-colors hover:border-[#1D4E89] hover:text-[#1D4E89] sm:h-8 sm:gap-1.5 sm:px-3 dark:border-[#E5B52E]/35 dark:bg-[#172B4D] dark:text-[#E5B52E] dark:hover:border-[#E5B52E]"
-      >
-        <Palette
-          className="h-3.5 w-3.5 shrink-0 text-[#1D4E89] dark:text-[#E5B52E]"
-          aria-hidden="true"
-        />
-        <span>{t('Appearance', 'தோற்றம்')}</span>
-        <span className="rounded bg-[#1D4E89]/10 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#1D4E89] dark:bg-[#E5B52E]/15 dark:text-[#E5B52E]">
-          {appearancePreset === 'theme4' ? 'T4' : 'T5'}
-        </span>
-        <ChevronDown
-          className={`h-3 w-3 transition-transform ${open ? 'rotate-180' : ''}`}
-          aria-hidden="true"
-        />
-      </button>
-
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            role="menu"
-            aria-label={t('Choose Appearance Theme', 'தோற்றத் தீம் தேர்வு')}
-            initial={{ opacity: 0, y: 6, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 4, scale: 0.98 }}
-            transition={{ duration: 0.16 }}
-            className={`absolute ${
-              align === 'left' ? 'left-0' : 'right-0'
-            } z-50 mt-2 w-[272px] max-w-[calc(100vw-1.25rem)] overflow-hidden rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl sm:w-80 dark:border-[#E5B52E]/35 dark:bg-[#172B4D]`}
-          >
-            <p className="px-3 py-1.5 font-tamil text-[10px] font-bold tracking-wider text-[#1D4E89] uppercase dark:text-[#E5B52E]">
-              {t('Select Appearance', 'தோற்றத்தைத் தேர்ந்தடுக்கவும்')}
-            </p>
-            {APPEARANCE_OPTIONS.map((opt) => {
-              const active = appearancePreset === opt.id;
-              return (
-                <button
-                  key={opt.id}
-                  type="button"
-                  role="menuitemradio"
-                  aria-checked={active}
-                  onClick={() => {
-                    setAppearancePreset(opt.id);
-                    setOpen(false);
-                  }}
-                  className={`flex w-full items-center justify-between gap-2.5 rounded-xl px-3 py-2.5 text-left transition-colors ${
-                    active
-                      ? 'bg-[#1D4E89]/10 text-[#1D4E89] dark:bg-[#E5B52E]/15 dark:text-[#E5B52E]'
-                      : 'text-[#10234F] hover:bg-slate-50 dark:text-slate-100 dark:hover:bg-white/5'
-                  }`}
-                >
-                  <div className="flex min-w-0 items-center gap-2.5">
-                    <span
-                      aria-hidden="true"
-                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-slate-300 shadow-xs"
-                      style={{ backgroundColor: opt.swatchBg }}
-                    >
-                      <span
-                        className="h-2.5 w-2.5 rounded-full"
-                        style={{ backgroundColor: opt.swatchAccent }}
-                      />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="truncate font-tamil text-xs font-bold">
-                        {lang === 'ta' ? opt.nameTa : opt.nameEn}
-                      </p>
-                      <p className="truncate font-tamil text-[10px] opacity-75">
-                        {lang === 'ta' ? opt.descTa : opt.descEn}
-                      </p>
-                    </div>
-                  </div>
-                  {active && <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
-                </button>
-              );
-            })}
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-}
 
 function LanguageSwitcherControl({ compact = false }: { compact?: boolean }) {
   const { lang, setLang, t } = useLanguage();
@@ -221,7 +76,6 @@ function LanguageSwitcherControl({ compact = false }: { compact?: boolean }) {
 export function Header() {
   const { lang, t } = useLanguage();
   const { currentPage, navigateTo } = useNavigation();
-  const { appearancePreset, setAppearancePreset } = useTheme();
   const { siteSettings } = useChurchContent();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -294,9 +148,8 @@ export function Header() {
             <Phone className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
 
-          {/* Desktop Appearance & Language Controls (moved cleanly to mobile sub-row below < lg so HEBRON MINISTRIES never truncates) */}
+          {/* Desktop Language Control */}
           <div className="hidden items-center gap-2 lg:flex">
-            <AppearanceDropdown align="right" />
             <LanguageSwitcherControl />
           </div>
 
@@ -337,9 +190,8 @@ export function Header() {
         </div>
       </div>
 
-      {/* Mobile & Tablet Row 2: Reorganized Secondary Controls (Appearance + Language Switcher) */}
-      <div className="relative z-20 flex items-center justify-between gap-2 border-t border-slate-200/70 bg-[#F5F7FA]/95 px-2.5 py-1.5 min-[360px]:px-3 sm:px-6 lg:hidden dark:border-[#E5B52E]/20 dark:bg-[#172B4D]/95">
-        <AppearanceDropdown align="left" />
+      {/* Mobile & Tablet Row 2: Language Switcher */}
+      <div className="relative z-20 flex items-center justify-end gap-2 border-t border-slate-200/70 bg-[#F5F7FA]/95 px-2.5 py-1.5 min-[360px]:px-3 sm:px-6 lg:hidden dark:border-[#E5B52E]/20 dark:bg-[#172B4D]/95">
         <LanguageSwitcherControl compact />
       </div>
 
@@ -410,36 +262,6 @@ export function Header() {
                   </a>
                 );
               })}
-
-              {/* Theme 4 / Theme 5 Switcher inside Mobile Menu */}
-              <div className="mt-2 rounded-2xl border border-slate-200 bg-[#F5F7FA] p-3 dark:border-[#E5B52E]/25 dark:bg-[#172B4D]">
-                <p className="font-tamil text-[11px] font-bold tracking-wider text-[#1D4E89] uppercase dark:text-[#E5B52E]">
-                  {t('Appearance Theme', 'தோற்றத் தீம்')}
-                </p>
-                <div className="mt-2 grid grid-cols-2 gap-2">
-                  {APPEARANCE_OPTIONS.map((opt) => {
-                    const active = appearancePreset === opt.id;
-                    return (
-                      <button
-                        key={opt.id}
-                        type="button"
-                        onClick={() => setAppearancePreset(opt.id)}
-                        className={`flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 font-tamil text-xs font-semibold transition-colors ${
-                          active
-                            ? 'border-[#1D4E89] bg-[#1D4E89] text-white dark:border-[#E5B52E] dark:bg-[#E5B52E] dark:text-[#10234F]'
-                            : 'border-slate-200 bg-white text-[#10234F] dark:border-[#E5B52E]/30 dark:bg-[#10234F] dark:text-slate-200'
-                        }`}
-                      >
-                        <span>
-                          {opt.id === 'theme4'
-                            ? t('Theme 4', 'தீம் 4')
-                            : t('Theme 5', 'தீம் 5')}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
 
               <div className="grid grid-cols-2 gap-2 pt-2.5">
                 <a
