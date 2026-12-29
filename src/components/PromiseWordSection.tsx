@@ -2,7 +2,7 @@ import { BookOpen } from 'lucide-react';
 import { useChurchContent } from '../context/ChurchContentContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useNavigation } from '../context/NavigationContext';
-import { GoldRule, Reveal } from './Reveal';
+import { GoldRule, Reveal, RevealMedia } from './Reveal';
 
 const DEFAULT_PROMISE_IMAGE = '/assets/promise-word-default.jpg';
 
@@ -38,14 +38,16 @@ export function PromiseWordSection() {
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
             {/* Full Uncropped Promise Image */}
             <div className="flex items-center justify-center overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-3 shadow-sm lg:col-span-5 dark:border-[#D4AF65]/25 dark:bg-[#1B102C]">
-              <img
-                src={activePromiseImage}
-                alt={t('Daily Manna Promise Word', 'தினசரி மன்னா வாக்குத்தத்தம்')}
-                loading="lazy"
-                decoding="async"
-                referrerPolicy="no-referrer"
-                className="block h-auto max-h-[380px] w-full rounded-2xl object-contain"
-              />
+              <RevealMedia className="w-full">
+                <img
+                  src={activePromiseImage}
+                  alt={t('Daily Manna Promise Word', 'தினசரி மன்னா வாக்குத்தத்தம்')}
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  className="block h-auto max-h-[380px] w-full rounded-2xl object-contain"
+                />
+              </RevealMedia>
             </div>
 
             {/* Companion Scripture Meditation Card */}

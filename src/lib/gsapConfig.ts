@@ -1,40 +1,35 @@
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-let registered = false;
-
-export function ensureGsapRegistered() {
-  if (typeof window === 'undefined') return;
-  if (!registered) {
-    gsap.registerPlugin(ScrollTrigger);
-    ScrollTrigger.config({
-      ignoreMobileResize: true,
-    });
-    registered = true;
-  }
-}
+let refreshTimer: number | undefined;
 
 export function prefersReducedMotion(): boolean {
   if (typeof window === 'undefined') return false;
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-let refreshTimer: number | undefined;
-
+/**
+ * Lightweight no-thrash notification prompting active IntersectionObserver reveal
+ * wrappers to re-check visible viewport entries after route switches or filter changes.
+ */
 export function refreshScrollTriggers() {
   if (typeof window === 'undefined') return;
-  ensureGsapRegistered();
   window.clearTimeout(refreshTimer);
   refreshTimer = window.setTimeout(() => {
-    ScrollTrigger.refresh();
-  }, 80);
+    window.requestAnimationFrame(() => {
+      window.dispatchEvent(new CustomEvent('hebron:reveal-recheck'));
+    });
+  }, 60);
+}
+
+export function ensureGsapRegistered() {
+  // Retained for backward compatibility with Hero banner entrance animations.
 }
 
 export const MOTION_DEFAULTS = {
-  ease: 'power3.out',
-  duration: 0.65,
-  stagger: 0.075,
-  start: 'top 88%',
+  ease: 'cubic-bezier(0.22, 1, 0.36, 1)',
+  duration: 0.56,
+  stagger: 0.055,
+  start: 'top 90%',
 } as const;
 
-export { gsap, ScrollTrigger };
+export { gsap };

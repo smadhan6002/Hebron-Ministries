@@ -25,7 +25,8 @@
     font-family: var(--font-sans);
     background-color: #ffffff;
     color: #0b1e47;
-    scroll-padding-top: 5.5rem;
+    scroll-behavior: smooth;
+    scroll-padding-top: 7.5rem;
   }
 
   html.dark {
@@ -51,6 +52,98 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
+  }
+}
+
+/* Lightweight GPU-Composited Viewport Scroll Reveals */
+.scroll-reveal,
+.scroll-reveal-media,
+.scroll-gold-rule,
+.scroll-stagger-grid > * {
+  transition-property: opacity, transform;
+  transition-duration: 540ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-reveal[data-reveal='pending'] {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+}
+
+.scroll-reveal[data-reveal='visible'],
+.scroll-reveal[data-reveal='initial'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.scroll-reveal-media {
+  transition-duration: 620ms;
+}
+
+.scroll-reveal-media[data-reveal='pending'] {
+  opacity: 0.01;
+  transform: translate3d(0, 14px, 0) scale(1.015);
+}
+
+.scroll-reveal-media[data-reveal='visible'],
+.scroll-reveal-media[data-reveal='initial'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.scroll-gold-rule {
+  transform-origin: left center;
+  transition-property: transform, opacity;
+  transition-duration: 520ms;
+}
+
+.scroll-gold-rule[data-reveal='pending'] {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.scroll-gold-rule[data-reveal='visible'],
+.scroll-gold-rule[data-reveal='initial'] {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.scroll-stagger-grid[data-reveal='pending'] > * {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+}
+
+.scroll-stagger-grid[data-reveal='visible'] > *,
+.scroll-stagger-grid[data-reveal='initial'] > * {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.scroll-stagger-grid[data-reveal='visible'] > *:nth-child(1) { transition-delay: 0ms; }
+.scroll-stagger-grid[data-reveal='visible'] > *:nth-child(2) { transition-delay: 50ms; }
+.scroll-stagger-grid[data-reveal='visible'] > *:nth-child(3) { transition-delay: 100ms; }
+.scroll-stagger-grid[data-reveal='visible'] > *:nth-child(4) { transition-delay: 150ms; }
+.scroll-stagger-grid[data-reveal='visible'] > *:nth-child(5) { transition-delay: 200ms; }
+.scroll-stagger-grid[data-reveal='visible'] > *:nth-child(n+6) { transition-delay: 240ms; }
+
+@media (max-width: 767px) {
+  .scroll-reveal[data-reveal='pending'],
+  .scroll-stagger-grid[data-reveal='pending'] > * {
+    transform: translate3d(0, 10px, 0);
+  }
+  .scroll-reveal-media[data-reveal='pending'] {
+    transform: translate3d(0, 8px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal,
+  .scroll-reveal-media,
+  .scroll-gold-rule,
+  .scroll-stagger-grid > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
 
@@ -347,9 +440,79 @@
     transition: none;
   }
 
-  .circular-carousel__caption,
-  .circular-carousel__title,
-  .songs-marquee-track {
-    animation: none;
+  .hero-kenburns-zoom,
+  .hero-slide-entering,
+  .hero-slide-leaving,
+  .hero-caption-enter {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
+}
+
+/* Cinematic Hero Slideshow (Option 1 · Full-Bleed Ken Burns 1.0->1.075 + Crossfade) */
+@keyframes hero-kenburns-zoom {
+  0% {
+    transform: scale3d(1, 1, 1);
+  }
+  100% {
+    transform: scale3d(1.075, 1.075, 1);
+  }
+}
+
+@keyframes hero-crossfade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-crossfade-out {
+  0% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0.96;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-caption-fade-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-kenburns-zoom {
+  animation: hero-kenburns-zoom 7.4s linear forwards;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.hero-slide-layer[data-paused='true'] .hero-kenburns-zoom {
+  animation-play-state: paused;
+}
+
+.hero-slide-entering {
+  animation: hero-crossfade-in 1250ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: opacity;
+}
+
+.hero-slide-leaving {
+  animation: hero-crossfade-out 1300ms ease-out forwards;
+  will-change: opacity;
+}
+
+.hero-caption-enter {
+  animation: hero-caption-fade-up 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }

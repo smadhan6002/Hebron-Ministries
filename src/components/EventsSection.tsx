@@ -1,7 +1,7 @@
 import { Calendar, Clock, MapPin } from 'lucide-react';
 import { useChurchContent } from '../context/ChurchContentContext';
 import { useLanguage } from '../context/LanguageContext';
-import { GoldRule, Reveal } from './Reveal';
+import { GoldRule, Reveal, StaggerGrid } from './Reveal';
 
 function getTodayIsoDate(): string {
   const now = new Date();
@@ -45,11 +45,11 @@ export function EventsSection() {
           </div>
         </Reveal>
 
-        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <StaggerGrid className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {upcomingEvents.map((ev) => (
             <article
               key={ev.id}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm dark:border-[#D4AF65]/25 dark:bg-[#1B102C]"
+              className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#8B1E3F] hover:shadow-md dark:border-[#D4AF65]/25 dark:bg-[#1B102C]"
             >
               <div>
                 <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#8B1E3F] dark:text-[#D4AF65]">
@@ -84,7 +84,7 @@ export function EventsSection() {
               )}
             </article>
           ))}
-        </div>
+        </StaggerGrid>
       </div>
     </section>
   );

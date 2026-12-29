@@ -4,7 +4,7 @@ import { useChurchContent } from '../context/ChurchContentContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useNavigation } from '../context/NavigationContext';
 import { PASTOR_INFO } from '../data/churchData';
-import { GoldRule, Reveal } from './Reveal';
+import { GoldRule, Reveal, RevealMedia } from './Reveal';
 
 export function BishopSection() {
   const { lang, t } = useLanguage();
@@ -36,7 +36,7 @@ export function BishopSection() {
           <div className="overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-6 shadow-[0_14px_40px_-20px_rgba(16,9,26,0.12)] sm:p-10 dark:border-[#D4AF65]/25 dark:bg-[#1B102C]">
             <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
               <div className="flex justify-center lg:col-span-4">
-                <div className="w-full max-w-[260px] overflow-hidden rounded-2xl border-2 border-[#D4AF65]/65 bg-white shadow-md sm:max-w-[290px] dark:border-[#D4AF65]/45 dark:bg-[#10091A]">
+                <RevealMedia className="w-full max-w-[260px] overflow-hidden rounded-2xl border-2 border-[#D4AF65]/65 bg-white shadow-md sm:max-w-[290px] dark:border-[#D4AF65]/45 dark:bg-[#10091A]">
                   {!portraitFailed ? (
                     <img
                       src={siteSettings.pastorPortraitImage || PASTOR_INFO.portraitSrc}
@@ -58,7 +58,7 @@ export function BishopSection() {
                       </p>
                     </div>
                   )}
-                </div>
+                </RevealMedia>
               </div>
 
               <div className="lg:col-span-8">

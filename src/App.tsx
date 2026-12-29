@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import { AboutSection } from './components/AboutSection';
@@ -40,6 +40,7 @@ function ChurchAppContent() {
   const [activeVideo, setActiveVideo] = useState<ActiveVideo | null>(null);
   const [visitModalOpen, setVisitModalOpen] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const backToTopSentinelRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (document.fonts && document.fonts.ready) {
@@ -50,11 +51,16 @@ function ChurchAppContent() {
   }, []);
 
   useEffect(() => {
-    const onScroll = () => {
-      setShowBackToTop(window.scrollY > 560);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const sentinel = backToTopSentinelRef.current;
+    if (!sentinel || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setShowBackToTop(!entry.isIntersecting && entry.boundingClientRect.top < 0);
+      },
+      { threshold: 0 }
+    );
+    observer.observe(sentinel);
+    return () => observer.disconnect();
   }, []);
 
   const scrollToTop = () => {
@@ -125,7 +131,12 @@ function ChurchAppContent() {
   return (
     <MotionConfig reducedMotion="user">
       <SeoHead />
-      <div className="flex min-h-screen flex-col overflow-x-hidden bg-[#FFFFFF] text-[#0B1E47] transition-colors duration-200 dark:bg-[#10091A] dark:text-white">
+      <div className="relative flex min-h-screen flex-col overflow-x-clip bg-[#FFFFFF] text-[#0B1E47] transition-colors duration-200 dark:bg-[#10091A] dark:text-white">
+        <div
+          ref={backToTopSentinelRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-0 h-[560px] w-px"
+        />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-[#F4B41A] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#0B1E47] focus:shadow-lg"
@@ -140,10 +151,10 @@ function ChurchAppContent() {
           <AnimatePresence mode="wait">
             <motion.div
               key={currentPage}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
             >
               {renderPageContent()}
             </motion.div>

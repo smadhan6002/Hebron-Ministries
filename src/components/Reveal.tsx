@@ -1,10 +1,107 @@
-import { useEffect, useRef, type ReactNode } from 'react';
-import {
-  ensureGsapRegistered,
-  gsap,
-  MOTION_DEFAULTS,
-  prefersReducedMotion,
-} from '../lib/gsapConfig';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { prefersReducedMotion } from '../lib/gsapConfig';
+
+type RevealCallback = () => void;
+
+let sharedObserver: IntersectionObserver | null = null;
+const observedCallbacks = new WeakMap<Element, RevealCallback>();
+
+function getSharedObserver(): IntersectionObserver | null {
+  if (typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') {
+    return null;
+  }
+  if (!sharedObserver) {
+    sharedObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight * 0.94) {
+            const cb = observedCallbacks.get(entry.target);
+            if (cb) {
+              cb();
+              observedCallbacks.delete(entry.target);
+              sharedObserver?.unobserve(entry.target);
+            }
+          }
+        }
+      },
+      {
+        threshold: 0.06,
+        rootMargin: '0px 0px -28px 0px',
+      }
+    );
+  }
+  return sharedObserver;
+}
+
+function isInOrAboveViewport(el: HTMLElement): boolean {
+  if (typeof window === 'undefined') return true;
+  const rect = el.getBoundingClientRect();
+  return rect.top <= window.innerHeight * 0.95;
+}
+
+function useIntersectionReveal(depsKey?: string) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [revealState, setRevealState] = useState<'initial' | 'pending' | 'visible'>('initial');
+
+  const useIsomorphicLayoutEffect =
+    typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
+  useIsomorphicLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || prefersReducedMotion() || typeof IntersectionObserver === 'undefined') {
+      setRevealState('visible');
+      return;
+    }
+
+    if (isInOrAboveViewport(el)) {
+      setRevealState('visible');
+      return;
+    }
+
+    setRevealState('pending');
+
+    const observer = getSharedObserver();
+    if (!observer) {
+      setRevealState('visible');
+      return;
+    }
+
+    const revealNow = () => {
+      setRevealState('visible');
+    };
+
+    observedCallbacks.set(el, revealNow);
+    observer.observe(el);
+
+    const handleRecheck = () => {
+      if (isInOrAboveViewport(el)) {
+        observedCallbacks.delete(el);
+        observer.unobserve(el);
+        revealNow();
+      }
+    };
+
+    window.addEventListener('hebron:reveal-recheck', handleRecheck);
+
+    // Safety fallback so content never remains hidden if navigation/layout changes skip observer
+    const fallbackTimer = window.setTimeout(() => {
+      if (isInOrAboveViewport(el)) {
+        observedCallbacks.delete(el);
+        observer.unobserve(el);
+        revealNow();
+      }
+    }, 1200);
+
+    return () => {
+      window.clearTimeout(fallbackTimer);
+      window.removeEventListener('hebron:reveal-recheck', handleRecheck);
+      observedCallbacks.delete(el);
+      observer.unobserve(el);
+    };
+  }, [depsKey]);
+
+  return { ref, revealState };
+}
 
 interface RevealProps {
   children: ReactNode;
@@ -18,58 +115,21 @@ export function Reveal({
   children,
   className = '',
   delay = 0,
-  yOffset = 22,
-  scaleFrom = 0.985,
 }: RevealProps) {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el || prefersReducedMotion()) return;
-
-    ensureGsapRegistered();
-
-    const mm = gsap.matchMedia();
-    const ctx = gsap.context(() => {
-      mm.add(
-        {
-          isDesktop: '(min-width: 768px)',
-          isMobile: '(max-width: 767px)',
-        },
-        (context) => {
-          const isMobile = context.conditions?.isMobile;
-          const travel = isMobile ? Math.min(yOffset, 12) : yOffset;
-
-          gsap.fromTo(
-            el,
-            { opacity: 0, y: travel, scale: isMobile ? 1 : scaleFrom },
-            {
-              opacity: 1,
-              y: 0,
-              scale: 1,
-              duration: MOTION_DEFAULTS.duration,
-              delay,
-              ease: MOTION_DEFAULTS.ease,
-              clearProps: 'transform,opacity',
-              scrollTrigger: {
-                trigger: el,
-                start: MOTION_DEFAULTS.start,
-                once: true,
-              },
-            }
-          );
-        }
-      );
-    }, containerRef);
-
-    return () => {
-      mm.revert();
-      ctx.revert();
-    };
-  }, [delay, yOffset, scaleFrom]);
+  const { ref, revealState } = useIntersectionReveal();
+  const cappedDelayMs = Math.min(Math.round(delay * 1000), 180);
 
   return (
-    <div ref={containerRef} className={className}>
+    <div
+      ref={ref}
+      data-reveal={revealState}
+      style={
+        cappedDelayMs > 0 && revealState === 'visible'
+          ? { transitionDelay: `${cappedDelayMs}ms` }
+          : undefined
+      }
+      className={`scroll-reveal ${className}`}
+    >
       {children}
     </div>
   );
@@ -86,70 +146,16 @@ interface StaggerGridProps {
 export function StaggerGrid({
   children,
   className = '',
-  stagger = MOTION_DEFAULTS.stagger,
-  yOffset = 24,
   depsKey,
 }: StaggerGridProps) {
-  const gridRef = useRef<HTMLDivElement | null>(null);
-  const hasMountedRef = useRef(false);
-
-  useEffect(() => {
-    const grid = gridRef.current;
-    if (!grid || prefersReducedMotion()) return;
-
-    const items = Array.from(grid.children) as HTMLElement[];
-    if (items.length === 0) return;
-
-    ensureGsapRegistered();
-
-    const isFilterUpdate = hasMountedRef.current && depsKey !== undefined;
-    hasMountedRef.current = true;
-
-    const ctx = gsap.context(() => {
-      if (isFilterUpdate) {
-        gsap.fromTo(
-          items,
-          { opacity: 0, y: 12, scale: 0.98 },
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.34,
-            stagger: 0.04,
-            ease: 'power2.out',
-            clearProps: 'transform,opacity',
-          }
-        );
-        return;
-      }
-
-      gsap.fromTo(
-        items,
-        { opacity: 0, y: yOffset, scale: 0.975 },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: MOTION_DEFAULTS.duration,
-          stagger,
-          ease: MOTION_DEFAULTS.ease,
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: grid,
-            start: MOTION_DEFAULTS.start,
-            once: true,
-          },
-        }
-      );
-    }, gridRef);
-
-    return () => {
-      ctx.revert();
-    };
-  }, [stagger, yOffset, depsKey]);
+  const { ref, revealState } = useIntersectionReveal(depsKey);
 
   return (
-    <div ref={gridRef} className={className}>
+    <div
+      ref={ref}
+      data-reveal={revealState}
+      className={`scroll-stagger-grid ${className}`}
+    >
       {children}
     </div>
   );
@@ -164,109 +170,29 @@ interface RevealMediaProps {
 export function RevealMedia({
   children,
   className = '',
-  parallax = false,
 }: RevealMediaProps) {
-  const wrapperRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const el = wrapperRef.current;
-    if (!el || prefersReducedMotion()) return;
-
-    ensureGsapRegistered();
-
-    const mm = gsap.matchMedia();
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        el,
-        {
-          opacity: 0.75,
-          scale: 1.05,
-          clipPath: 'inset(5% 0% 0% 0%)',
-        },
-        {
-          opacity: 1,
-          scale: 1,
-          clipPath: 'inset(0% 0% 0% 0%)',
-          duration: 0.9,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity,clipPath',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 88%',
-            once: true,
-          },
-        }
-      );
-
-      if (parallax) {
-        mm.add('(min-width: 1024px)', () => {
-          gsap.fromTo(
-            el,
-            { yPercent: -3 },
-            {
-              yPercent: 3,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: el,
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: 0.4,
-              },
-            }
-          );
-        });
-      }
-    }, wrapperRef);
-
-    return () => {
-      mm.revert();
-      ctx.revert();
-    };
-  }, [parallax]);
+  const { ref, revealState } = useIntersectionReveal();
 
   return (
-    <div ref={wrapperRef} className={`will-change-transform ${className}`}>
+    <div
+      ref={ref}
+      data-reveal={revealState}
+      className={`scroll-reveal-media ${className}`}
+    >
       {children}
     </div>
   );
 }
 
 export function GoldRule({ className = '' }: { className?: string }) {
-  const ruleRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const el = ruleRef.current;
-    if (!el || prefersReducedMotion()) return;
-
-    ensureGsapRegistered();
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        el,
-        { scaleX: 0 },
-        {
-          scaleX: 1,
-          duration: 0.7,
-          ease: 'power3.out',
-          transformOrigin: 'left center',
-          clearProps: 'transform',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 92%',
-            once: true,
-          },
-        }
-      );
-    }, ruleRef);
-
-    return () => ctx.revert();
-  }, []);
+  const { ref, revealState } = useIntersectionReveal();
 
   return (
     <div
-      ref={ruleRef}
+      ref={ref}
+      data-reveal={revealState}
       aria-hidden="true"
-      className={`h-[3px] w-14 rounded-full bg-gradient-to-r from-[#B47D00] via-[#F4B41A] to-[#FCD34D] ${className}`}
+      className={`scroll-gold-rule h-[3px] w-14 rounded-full bg-gradient-to-r from-[#B47D00] via-[#F4B41A] to-[#FCD34D] ${className}`}
     />
   );
 }

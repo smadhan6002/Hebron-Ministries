@@ -1,7 +1,7 @@
 import { Quote } from 'lucide-react';
 import { useChurchContent } from '../context/ChurchContentContext';
 import { useLanguage } from '../context/LanguageContext';
-import { GoldRule, Reveal } from './Reveal';
+import { GoldRule, Reveal, StaggerGrid } from './Reveal';
 
 const DEFAULT_TESTIMONY_SLOTS = [
   {
@@ -63,7 +63,7 @@ export function TestimoniesSection({ isMainPage = false }: TestimoniesSectionPro
           </div>
         </Reveal>
 
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <StaggerGrid className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
           {cards.map((item) => (
             <article
               key={item.id}
@@ -89,7 +89,7 @@ export function TestimoniesSection({ isMainPage = false }: TestimoniesSectionPro
               </div>
             </article>
           ))}
-        </div>
+        </StaggerGrid>
       </div>
     </section>
   );
