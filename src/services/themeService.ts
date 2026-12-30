@@ -30,7 +30,9 @@ function validateThemeColorsOrThrow(colors: ThemeColors): ThemeColors {
     'footerBg',
   ];
   for (const key of keys) {
-    if (!isValidHexColor(colors[key])) {
+    const rawVal = colors[key];
+    if (key === 'sliderBg' && rawVal === undefined) continue;
+    if (!rawVal || !isValidHexColor(rawVal)) {
       throw new SupabaseServiceError(
         `Invalid HEX colour code for "${key}". Use format #RRGGBB.`,
         { status: 400 }

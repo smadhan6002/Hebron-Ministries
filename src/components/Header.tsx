@@ -159,6 +159,15 @@ export function Header() {
             <LanguageSwitcherControl />
           </div>
 
+          {/* Prayer Request CTA Button (Desktop >= 1024px; visible in Row 2 on Mobile & Tablet) */}
+          <a
+            href="/prayer-request"
+            onClick={(e) => handleNavClick(e, 'prayer-request', mobileMenuOpen)}
+            className="hidden h-8 items-center gap-1.5 rounded-full border border-[#1D4E89]/35 bg-white px-3 font-tamil text-[11px] font-bold text-[#1D4E89] shadow-xs transition-all duration-200 ease-editorial hover:border-[#1D4E89] hover:bg-[#1D4E89] hover:text-white active:scale-[0.98] whitespace-nowrap shrink-0 lg:inline-flex xl:px-4 xl:text-xs dark:border-[#E5B52E]/45 dark:bg-[#172B4D] dark:text-[#E5B52E] dark:hover:bg-[#E5B52E] dark:hover:text-[#10234F]"
+          >
+            <span>{t('Prayer Request', 'ஜெப விண்ணப்பம்')}</span>
+          </a>
+
           {/* Dynamic Theme-Synchronized Offering CTA Button (Visible & unobstructed across 320px Mobile -> Desktop) */}
           <a
             href="/offering"
@@ -196,9 +205,16 @@ export function Header() {
         </div>
       </div>
 
-      {/* Mobile & Tablet Row 2: Language Switcher */}
-      <div className="relative z-20 flex items-center justify-end gap-2 border-t border-slate-200/70 bg-[#F5F7FA]/95 px-2.5 py-1.5 min-[360px]:px-3 sm:px-6 lg:hidden dark:border-[#E5B52E]/20 dark:bg-[#172B4D]/95">
+      {/* Mobile & Tablet Row 2: Language Switcher + Prayer Request Button (Zero Overlap at 320px+) */}
+      <div className="relative z-20 flex items-center justify-between gap-2 border-t border-slate-200/70 bg-[#F5F7FA]/95 px-2.5 py-1.5 min-[360px]:px-3 sm:px-6 lg:hidden dark:border-[#E5B52E]/20 dark:bg-[#172B4D]/95">
         <LanguageSwitcherControl compact />
+        <a
+          href="/prayer-request"
+          onClick={(e) => handleNavClick(e, 'prayer-request', mobileMenuOpen)}
+          className="inline-flex h-7 items-center gap-1 rounded-full border border-[#1D4E89]/35 bg-white px-2.5 font-tamil text-[10.5px] font-bold text-[#1D4E89] shadow-xs transition-all duration-200 ease-editorial hover:bg-[#1D4E89] hover:text-white active:scale-[0.98] whitespace-nowrap shrink-0 min-[360px]:px-3 min-[360px]:text-[11px] dark:border-[#E5B52E]/45 dark:bg-[#10234F] dark:text-[#E5B52E]"
+        >
+          <span>{t('Prayer Request', 'ஜெப விண்ணப்பம்')}</span>
+        </a>
       </div>
 
       {/* Desktop Single-Line Primary Navigation Bar (No Prayer Altar, No Admin) */}

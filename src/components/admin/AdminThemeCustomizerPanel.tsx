@@ -15,13 +15,16 @@ import {
 import { useLanguage } from '../../context/LanguageContext';
 import { useTheme } from '../../context/ThemeContext';
 import {
+  DEFAULT_SLIDER_BG,
   ORIGINAL_THEME_CONFIG,
   ORIGINAL_THEME_ID,
+  SLIDER_BG_PRESETS,
   THEME_COLOR_FIELDS,
   THEME_PRESETS,
   areThemeColorsEqual,
   getContrastingTextColor,
   isValidHexColor,
+  normalizeHex,
   type SavedCustomTheme,
   type ThemeColors,
   type ThemePreset,
@@ -661,7 +664,7 @@ export function AdminThemeCustomizerPanel() {
 
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {THEME_COLOR_FIELDS.map((field) => {
-                const value = draft.colors[field.key];
+                const value = draft.colors[field.key] ?? DEFAULT_SLIDER_BG;
                 const hexInput = hexInputs[field.key] ?? value;
                 const invalid = !isValidHexColor(hexInput);
                 return (
@@ -700,6 +703,99 @@ export function AdminThemeCustomizerPanel() {
                   </div>
                 );
               })}
+            </div>
+          </div>
+
+          {/* Homepage Image Slider Background Customization */}
+          <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 dark:border-[#E5B52E]/25 dark:bg-[#172B4D]">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 className="font-tamil text-sm font-bold text-[#10234F] dark:text-white">
+                  {t(
+                    'Homepage Image Slider Background Customization',
+                    'முகப்பு பட ஸ்லைடர் பின்னணி நிறம்'
+                  )}
+                </h3>
+                <p className="mt-0.5 font-tamil text-xs text-slate-500 dark:text-slate-300">
+                  {t(
+                    'Control only the background behind the homepage scrolling banner carousel. Click Apply Theme to publish.',
+                    'முகப்பு பட ஸ்லைடரின் பின்னணி நிறத்தை மட்டும் மாற்றவும்.'
+                  )}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => updateDraftColor('sliderBg', DEFAULT_SLIDER_BG)}
+                className="inline-flex min-h-[34px] items-center rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1 font-tamil text-[11px] font-semibold text-[#10234F] hover:border-[#E5B52E] dark:border-[#E5B52E]/30 dark:bg-[#10234F] dark:text-slate-200"
+              >
+                {t('Reset to Default', 'இயல்புநிலைக்கு மீட்டமை')}
+              </button>
+            </div>
+
+            {/* Preset Swatches */}
+            <div className="mt-4 flex flex-wrap gap-2">
+              {SLIDER_BG_PRESETS.map((preset) => {
+                const active =
+                  (draft.colors.sliderBg || DEFAULT_SLIDER_BG).toUpperCase() ===
+                  preset.hex.toUpperCase();
+                return (
+                  <button
+                    key={preset.hex}
+                    type="button"
+                    onClick={() => updateDraftColor('sliderBg', preset.hex)}
+                    className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 font-tamil text-xs font-semibold transition-colors ${
+                      active
+                        ? 'border-[#1D4E89] bg-[#1D4E89]/10 text-[#10234F] ring-2 ring-[#E5B52E]/60 dark:border-[#E5B52E] dark:text-white'
+                        : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-[#1D4E89]/40 dark:border-[#E5B52E]/25 dark:bg-[#10234F] dark:text-slate-200'
+                    }`}
+                  >
+                    <span
+                      className="h-4 w-4 rounded-full border border-slate-300 shadow-xs"
+                      style={{ backgroundColor: preset.hex }}
+                      aria-hidden="true"
+                    />
+                    <span>{preset.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Custom Color Picker + HEX Input */}
+            <div className="mt-4 flex max-w-xs items-center gap-2.5">
+              <input
+                type="color"
+                value={normalizeHex(draft.colors.sliderBg || DEFAULT_SLIDER_BG, DEFAULT_SLIDER_BG)}
+                onChange={(e) => updateDraftColor('sliderBg', e.target.value)}
+                aria-label="Homepage Image Slider Background colour picker"
+                className="h-10 w-12 shrink-0 cursor-pointer rounded-lg border border-slate-300 bg-white p-0.5"
+              />
+              <input
+                type="text"
+                value={hexInputs.sliderBg ?? (draft.colors.sliderBg || DEFAULT_SLIDER_BG)}
+                onChange={(e) => updateDraftColor('sliderBg', e.target.value)}
+                maxLength={7}
+                aria-label="Homepage Image Slider Background HEX input"
+                className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 font-mono text-xs font-semibold uppercase text-[#10234F] focus:border-[#1D4E89] focus:outline-none dark:border-[#E5B52E]/30 dark:bg-[#10234F] dark:text-white"
+              />
+            </div>
+
+            {/* Live Slider Background Preview Bar */}
+            <div
+              className="mt-4 flex h-24 items-center justify-center rounded-2xl border border-slate-200 p-4 transition-colors duration-200"
+              style={{
+                backgroundColor: normalizeHex(
+                  draft.colors.sliderBg || DEFAULT_SLIDER_BG,
+                  DEFAULT_SLIDER_BG
+                ),
+              }}
+            >
+              <div className="flex h-full w-full items-center justify-center gap-2">
+                <div className="h-3/4 w-1/5 rounded-lg border border-white/25 bg-white/15" />
+                <div className="flex h-full w-2/5 items-center justify-center rounded-xl border border-[#E5B52E]/70 bg-white/20 px-2 text-center font-mono text-[10px] font-bold text-white shadow-md backdrop-blur-xs">
+                  {normalizeHex(draft.colors.sliderBg || DEFAULT_SLIDER_BG, DEFAULT_SLIDER_BG)}
+                </div>
+                <div className="h-3/4 w-1/5 rounded-lg border border-white/25 bg-white/15" />
+              </div>
             </div>
           </div>
 

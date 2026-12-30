@@ -8,7 +8,20 @@ export interface ThemeColors {
   buttonText: string;
   navBg: string;
   footerBg: string;
+  sliderBg?: string;
 }
+
+export const DEFAULT_SLIDER_BG = '#10234F';
+
+export const SLIDER_BG_PRESETS: Array<{ label: string; hex: string }> = [
+  { label: 'Navy Blue', hex: '#10234F' },
+  { label: 'Royal Blue', hex: '#1E40AF' },
+  { label: 'Black', hex: '#000000' },
+  { label: 'White', hex: '#FFFFFF' },
+  { label: 'Light Blue', hex: '#38BDF8' },
+  { label: 'Dark Red', hex: '#8B0000' },
+  { label: 'Dark Green', hex: '#064E3B' },
+];
 
 export interface ThemePreset {
   id: string;
@@ -286,6 +299,10 @@ export function sanitizeThemeColors(
       typeof raw.footerBg === 'string' && isValidHexColor(raw.footerBg)
         ? raw.footerBg.toUpperCase()
         : base.footerBg,
+    sliderBg:
+      typeof raw.sliderBg === 'string' && isValidHexColor(raw.sliderBg)
+        ? raw.sliderBg.toUpperCase()
+        : DEFAULT_SLIDER_BG,
   };
 }
 
@@ -299,7 +316,9 @@ export function areThemeColorsEqual(a: ThemeColors, b: ThemeColors): boolean {
     a.textMain.toUpperCase() === b.textMain.toUpperCase() &&
     a.buttonText.toUpperCase() === b.buttonText.toUpperCase() &&
     a.navBg.toUpperCase() === b.navBg.toUpperCase() &&
-    a.footerBg.toUpperCase() === b.footerBg.toUpperCase()
+    a.footerBg.toUpperCase() === b.footerBg.toUpperCase() &&
+    (a.sliderBg || DEFAULT_SLIDER_BG).toUpperCase() ===
+      (b.sliderBg || DEFAULT_SLIDER_BG).toUpperCase()
   );
 }
 
@@ -327,6 +346,9 @@ export function applyThemeCssVariables(
   element.style.setProperty('--hebron-nav-text', getContrastingTextColor(colors.navBg));
   element.style.setProperty('--hebron-footer-bg', colors.footerBg);
   element.style.setProperty('--hebron-footer-text', getContrastingTextColor(colors.footerBg));
+  const resolvedSliderBg = normalizeHex(colors.sliderBg || DEFAULT_SLIDER_BG, DEFAULT_SLIDER_BG);
+  element.style.setProperty('--hebron-slider-bg', resolvedSliderBg);
+  element.style.setProperty('--hebron-slider-text', getContrastingTextColor(resolvedSliderBg));
   // Single source of truth: EVERY published theme (including Original Blue & Gold)
   // drives the site through CSS variables so no hardcoded colour can ever leak through.
   element.dataset.customTheme = 'active';

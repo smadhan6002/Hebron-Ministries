@@ -83,12 +83,13 @@ export function DesktopCoverflowBanner({
     <div
       onMouseEnter={() => setHoverPaused(true)}
       onMouseLeave={() => setHoverPaused(false)}
-      className="relative w-full overflow-hidden bg-[#10234F] py-6 select-none xl:py-8"
+      style={{ backgroundColor: 'var(--hebron-slider-bg, #10234F)' }}
+      className="relative w-full overflow-hidden py-6 transition-colors duration-300 select-none xl:py-8"
     >
-      {/* Subtle ambient background glow matching the active slide */}
+      {/* Subtle ambient vignette preserving custom slider background colour */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-radial from-[#1D4E89]/35 via-[#10234F]/80 to-[#081636]"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/5 via-transparent to-black/15"
       />
 
       {/* 3D Perspective Stage */}
@@ -227,7 +228,7 @@ export function DesktopCoverflowBanner({
                   className={`h-2 rounded-full transition-all duration-300 ${
                     selected
                       ? 'w-7 bg-[#E5B52E]'
-                      : 'w-2 bg-white/40 hover:bg-white/75'
+                      : 'w-2 bg-slate-400/60 hover:bg-slate-400'
                   }`}
                 />
               );
@@ -237,7 +238,8 @@ export function DesktopCoverflowBanner({
             type="button"
             onClick={() => setManualPaused((prev) => !prev)}
             aria-label={manualPaused ? playLabel : pauseLabel}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition-colors hover:border-[#E5B52E] hover:text-[#E5B52E]"
+            style={{ color: 'var(--hebron-slider-text, #FFFFFF)' }}
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-current/25 bg-black/15 transition-colors hover:border-[#E5B52E] hover:text-[#E5B52E]"
           >
             {manualPaused ? (
               <Play className="h-3.5 w-3.5" aria-hidden="true" />
@@ -245,7 +247,10 @@ export function DesktopCoverflowBanner({
               <Pause className="h-3.5 w-3.5" aria-hidden="true" />
             )}
           </button>
-          <span className="font-mono text-xs font-semibold text-white/75 tabular-nums">
+          <span
+            style={{ color: 'var(--hebron-slider-text, #FFFFFF)' }}
+            className="font-mono text-xs font-semibold tabular-nums opacity-85"
+          >
             {String(activeIndex + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
           </span>
         </div>
