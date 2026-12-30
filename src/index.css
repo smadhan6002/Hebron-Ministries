@@ -159,8 +159,36 @@
     color: #d49b00;
   }
 
-  header .church-wordmark {
-    color: #8b1e3f;
+  header .church-wordmark,
+  html[data-custom-theme='active']:not(.dark) header .church-wordmark {
+    font-family: "Cinzel", Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #d4a017;
+    background-image: linear-gradient(
+      180deg,
+      #ffe58f 0%,
+      #ffd966 24%,
+      #d4a017 58%,
+      #a87908 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 1px 0 rgba(120, 82, 4, 0.38))
+      drop-shadow(0 2px 3px rgba(120, 82, 4, 0.18));
+    padding-block: 0.06em;
+  }
+
+  .dark header .church-wordmark {
+    background-image: linear-gradient(
+      180deg,
+      #fff0b3 0%,
+      #ffd966 32%,
+      #d4a017 72%,
+      #b4830a 100%
+    );
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
   }
 
   .dark .church-wordmark {
@@ -523,20 +551,112 @@
 }
 
 /* ============================================================================
+   DESKTOP-ONLY (1024px+) CINEMATIC PARALLAX CAROUSEL
+   Strictly scoped so mobile (< 768px) and tablet (768px–1023px) remain
+   100% unchanged.
+   ============================================================================ */
+@keyframes hero-parallax-in-next {
+  0% {
+    transform: translate3d(100%, 0, 0) scale(1.06);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes hero-parallax-out-next {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-22%, 0, 0) scale(1.06);
+    opacity: 0.35;
+  }
+}
+
+@keyframes hero-parallax-in-prev {
+  0% {
+    transform: translate3d(-100%, 0, 0) scale(1.06);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes hero-parallax-out-prev {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(22%, 0, 0) scale(1.06);
+    opacity: 0.35;
+  }
+}
+
+@keyframes hero-desktop-breathe {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-slide-layer .hero-kenburns-zoom {
+    animation: hero-desktop-breathe 10s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .hero-slide-entering[data-direction='next'] {
+    animation: hero-parallax-in-next 980ms cubic-bezier(0.45, 0, 0.25, 1) forwards;
+    will-change: transform, opacity;
+  }
+
+  .hero-slide-leaving[data-direction='next'] {
+    animation: hero-parallax-out-next 1040ms cubic-bezier(0.45, 0, 0.25, 1) forwards;
+    will-change: transform, opacity;
+  }
+
+  .hero-slide-entering[data-direction='prev'] {
+    animation: hero-parallax-in-prev 980ms cubic-bezier(0.45, 0, 0.25, 1) forwards;
+    will-change: transform, opacity;
+  }
+
+  .hero-slide-leaving[data-direction='prev'] {
+    animation: hero-parallax-out-prev 1040ms cubic-bezier(0.45, 0, 0.25, 1) forwards;
+    will-change: transform, opacity;
+  }
+}
+
+/* ============================================================================
    Centralized Dynamic Website Theme Variables (Managed via Admin Dashboard)
-   Applied ONLY when an administrator publishes a custom/preset theme.
+   Every published preset (including Original Blue & Gold) flows through these
+   variables as the single source of truth.
    Admin dashboard (#admin-dashboard) and Live Preview remain isolated.
    ============================================================================ */
 :root {
   --hebron-primary: #10234f;
   --hebron-secondary: #1d4e89;
   --hebron-accent: #e5b52e;
+  --hebron-accent-text: #10234f;
   --hebron-page-bg: #ffffff;
   --hebron-section-bg: #f5f7fa;
   --hebron-text-main: #10234f;
   --hebron-button-text: #ffffff;
   --hebron-nav-bg: #f5f7fa;
+  --hebron-nav-text: #10234f;
   --hebron-footer-bg: #10234f;
+  --hebron-footer-text: #ffffff;
 }
 
 html[data-custom-theme='active']:not(.dark) {
@@ -544,9 +664,13 @@ html[data-custom-theme='active']:not(.dark) {
   color: var(--hebron-text-main);
 }
 
-/* Header & Navigation */
-html[data-custom-theme='active']:not(.dark) header .church-wordmark {
-  color: var(--hebron-primary);
+/* Header, Mobile Strip, Language Selector & Navigation */
+html[data-custom-theme='active']:not(.dark) header {
+  background-color: color-mix(in srgb, var(--hebron-page-bg) 96%, transparent);
+}
+
+html[data-custom-theme='active']:not(.dark) header > div:nth-child(2) {
+  background-color: color-mix(in srgb, var(--hebron-nav-bg) 95%, transparent);
 }
 
 html[data-custom-theme='active']:not(.dark) header nav {
@@ -554,7 +678,7 @@ html[data-custom-theme='active']:not(.dark) header nav {
 }
 
 html[data-custom-theme='active']:not(.dark) header nav a {
-  color: var(--hebron-text-main);
+  color: var(--hebron-nav-text);
 }
 
 html[data-custom-theme='active']:not(.dark) header nav a:hover {
@@ -563,6 +687,15 @@ html[data-custom-theme='active']:not(.dark) header nav a:hover {
 
 html[data-custom-theme='active']:not(.dark) header nav a > span[aria-hidden='true'] {
   background-color: var(--hebron-accent);
+}
+
+html[data-custom-theme='active']:not(.dark) header [role='group'][aria-label] button[aria-pressed='true'] {
+  background-color: var(--hebron-secondary);
+  color: var(--hebron-button-text);
+}
+
+html[data-custom-theme='active']:not(.dark) header [role='group'][aria-label] button[aria-pressed='false']:hover {
+  color: var(--hebron-secondary);
 }
 
 html[data-custom-theme='active']:not(.dark) header a[href='/offering'] {
@@ -574,18 +707,68 @@ html[data-custom-theme='active']:not(.dark) header a[href='/offering'] {
 html[data-custom-theme='active']:not(.dark) header a[href='/offering']:hover {
   background-color: var(--hebron-primary);
   border-color: var(--hebron-primary);
+  color: var(--hebron-button-text);
 }
 
 html[data-custom-theme='active']:not(.dark) header a[href='/membership'] {
   background-color: var(--hebron-accent);
   border-color: var(--hebron-accent);
+  color: var(--hebron-accent-text);
+}
+
+html[data-custom-theme='active']:not(.dark) header a[href='/membership']:hover {
+  filter: brightness(0.92);
+}
+
+html[data-custom-theme='active']:not(.dark) header button[aria-controls='mobile-navigation-drawer'],
+html[data-custom-theme='active']:not(.dark) header a[href^='tel:'] {
   color: var(--hebron-primary);
 }
 
-/* Public page canvas, sections & cards (strictly excluding #admin-dashboard) */
+html[data-custom-theme='active']:not(.dark) header button[aria-controls='mobile-navigation-drawer']:hover,
+html[data-custom-theme='active']:not(.dark) header a[href^='tel:']:hover {
+  border-color: var(--hebron-secondary);
+  color: var(--hebron-secondary);
+  background-color: var(--hebron-section-bg);
+}
+
+/* Public page canvas, Hero controls, sections, cards, forms & buttons (excluding #admin-dashboard) */
 html[data-custom-theme='active']:not(.dark) #main-content > div > section:not(#admin-dashboard),
 html[data-custom-theme='active']:not(.dark) #main-content > div > div > section:not(#admin-dashboard) {
   color: var(--hebron-text-main);
+}
+
+html[data-custom-theme='active']:not(.dark) #home [role='tab'][aria-selected='true'] {
+  background-color: var(--hebron-accent);
+}
+
+html[data-custom-theme='active']:not(.dark) #home [aria-live='polite'] {
+  color: var(--hebron-accent);
+}
+
+html[data-custom-theme='active']:not(.dark) #home button[aria-label*='slide']:hover,
+html[data-custom-theme='active']:not(.dark) #home button[aria-label*='slideshow']:hover {
+  background-color: var(--hebron-accent);
+  color: var(--hebron-accent-text);
+}
+
+html[data-custom-theme='active']:not(.dark) #home [data-hero-cta]:first-child {
+  background-color: var(--hebron-accent);
+  color: var(--hebron-accent-text);
+}
+
+html[data-custom-theme='active']:not(.dark) #home [data-hero-cta]:first-child:hover {
+  filter: brightness(0.92);
+}
+
+html[data-custom-theme='active']:not(.dark) #home [data-hero-cta]:last-child {
+  background-color: var(--hebron-page-bg);
+  border-color: var(--hebron-secondary);
+  color: var(--hebron-text-main);
+}
+
+html[data-custom-theme='active']:not(.dark) #home [data-hero-cta]:last-child:hover {
+  background-color: var(--hebron-section-bg);
 }
 
 html[data-custom-theme='active']:not(.dark) #main-content :is(.bg-\[\#FFFFFF\], .bg-white):not(#admin-dashboard, #admin-dashboard *) {
@@ -601,21 +784,26 @@ html[data-custom-theme='active']:not(.dark) #main-content :is(.bg-\[\#10234F\], 
   color: var(--hebron-button-text);
 }
 
-html[data-custom-theme='active']:not(.dark) #main-content :is(.bg-\[\#1D4E89\], .bg-\[\#1B5CE6\]):not(#admin-dashboard, #admin-dashboard *) {
+html[data-custom-theme='active']:not(.dark) #main-content :is(.bg-\[\#1D4E89\], .bg-\[\#1B5CE6\], .bg-\[\#8B1E3F\]):not(#admin-dashboard, #admin-dashboard *) {
   background-color: var(--hebron-secondary);
+  color: var(--hebron-button-text);
+}
+
+html[data-custom-theme='active']:not(.dark) #main-content :is(.bg-\[\#1D4E89\], .bg-\[\#1B5CE6\], .bg-\[\#8B1E3F\]):not(#admin-dashboard, #admin-dashboard *):hover {
+  background-color: var(--hebron-primary);
   color: var(--hebron-button-text);
 }
 
 html[data-custom-theme='active']:not(.dark) #main-content :is(.bg-\[\#E5B52E\], .bg-\[\#F4B41A\]):not(#admin-dashboard, #admin-dashboard *) {
   background-color: var(--hebron-accent);
-  color: var(--hebron-primary);
+  color: var(--hebron-accent-text);
 }
 
 html[data-custom-theme='active']:not(.dark) #main-content :is(.text-\[\#10234F\], .text-\[\#0B1E47\]):not(#admin-dashboard, #admin-dashboard *) {
   color: var(--hebron-text-main);
 }
 
-html[data-custom-theme='active']:not(.dark) #main-content :is(.text-\[\#1D4E89\], .text-\[\#1B5CE6\]):not(#admin-dashboard, #admin-dashboard *) {
+html[data-custom-theme='active']:not(.dark) #main-content :is(.text-\[\#1D4E89\], .text-\[\#1B5CE6\], .text-\[\#8B1E3F\]):not(#admin-dashboard, #admin-dashboard *) {
   color: var(--hebron-secondary);
 }
 
@@ -623,7 +811,7 @@ html[data-custom-theme='active']:not(.dark) #main-content :is(.text-\[\#E5B52E\]
   color: var(--hebron-accent);
 }
 
-html[data-custom-theme='active']:not(.dark) #main-content :is(.border-\[\#1D4E89\], .border-\[\#1D4E89\]\/35, .border-\[\#1D4E89\]\/30, .border-\[\#1B5CE6\]\/30):not(#admin-dashboard, #admin-dashboard *) {
+html[data-custom-theme='active']:not(.dark) #main-content :is(.border-\[\#1D4E89\], .border-\[\#1D4E89\]\/35, .border-\[\#1D4E89\]\/30, .border-\[\#1B5CE6\]\/30, .border-\[\#8B1E3F\]):not(#admin-dashboard, #admin-dashboard *) {
   border-color: var(--hebron-secondary);
 }
 
@@ -631,10 +819,22 @@ html[data-custom-theme='active']:not(.dark) #main-content :is(.border-\[\#E5B52E
   border-color: var(--hebron-accent);
 }
 
+/* Back-to-top floating button */
+html[data-custom-theme='active']:not(.dark) button[aria-label='Back to top'] {
+  color: var(--hebron-secondary);
+  border-color: color-mix(in srgb, var(--hebron-secondary) 35%, transparent);
+}
+
+html[data-custom-theme='active']:not(.dark) button[aria-label='Back to top']:hover {
+  background-color: var(--hebron-secondary);
+  color: var(--hebron-button-text);
+}
+
 /* Footer */
 html[data-custom-theme='active']:not(.dark) footer {
   background-color: var(--hebron-footer-bg);
   border-top-color: var(--hebron-accent);
+  color: var(--hebron-footer-text);
 }
 
 html[data-custom-theme='active']:not(.dark) footer .church-wordmark,
@@ -643,12 +843,17 @@ html[data-custom-theme='active']:not(.dark) footer .text-\[\#E5B52E\] {
   color: var(--hebron-accent);
 }
 
-html[data-custom-theme='active']:not(.dark) footer a[href='/prayer-request'] {
+html[data-custom-theme='active']:not(.dark) footer a[href='/prayer-request'].rounded-full {
   background-color: var(--hebron-accent);
-  color: var(--hebron-primary);
+  color: var(--hebron-accent-text);
 }
 
-html[data-custom-theme='active']:not(.dark) footer a[href='/offering'] {
+html[data-custom-theme='active']:not(.dark) footer a[href='/offering'].rounded-full {
   background-color: var(--hebron-secondary);
+  color: var(--hebron-button-text);
+}
+
+html[data-custom-theme='active']:not(.dark) footer a[href='/offering'].rounded-full:hover {
+  background-color: var(--hebron-primary);
   color: var(--hebron-button-text);
 }

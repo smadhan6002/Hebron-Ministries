@@ -74,7 +74,8 @@ function MinistryIcon({ iconKey }: { iconKey: MinistryItem['iconKey'] }) {
 
 export function MinistriesSection() {
   const { lang, t } = useLanguage();
-  const { siteSettings } = useChurchContent();
+  const { siteSettings, ministries } = useChurchContent();
+  const publishedMinistries = ministries.filter((m) => m.published !== false);
   const { navigateTo } = useNavigation();
   const [selectedCategory, setSelectedCategory] = useState<MinistryCategory>('All');
   const [searchQuery, setSearchQuery] = useState('');
@@ -101,7 +102,7 @@ export function MinistriesSection() {
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
-  const visibleMinistries = MINISTRIES.filter((item) => {
+  const visibleMinistries = publishedMinistries.filter((item) => {
     const matchesCategory =
       selectedCategory === 'All' || item.category === selectedCategory;
     const matchesSearch =
@@ -183,8 +184,8 @@ export function MinistriesSection() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t(
-                `Search ${MINISTRIES.length} ministries...`,
-                `${MINISTRIES.length} ஊழியங்களைத் தேடுக...`
+                `Search ${publishedMinistries.length} ministries...`,
+                `${publishedMinistries.length} ஊழியங்களைத் தேடுக...`
               )}
               aria-label={t('Search ministries', 'ஊழியங்களைத் தேடுக')}
               className="w-full rounded-full border border-slate-200 bg-white py-2 pr-4 pl-10 font-tamil text-sm text-[#10234F] transition-colors placeholder:text-slate-400 focus:border-[#1D4E89] focus:outline-none dark:border-[#E5B52E]/30 dark:bg-[#10234F] dark:text-slate-100"
@@ -234,11 +235,6 @@ export function MinistriesSection() {
                           {lang === 'ta' ? ministry.nameTa : ministry.name}
                         </span>
                       </div>
-                    )}
-                    {ministry.isHistoricalPoster && (
-                      <span className="absolute top-2.5 left-2.5 rounded-full bg-[#10234F]/85 px-2.5 py-0.5 font-tamil text-[10px] font-semibold text-[#E5B52E] backdrop-blur-xs">
-                        {t('Poster Record', 'சுவரொட்டி பதிவு')}
-                      </span>
                     )}
                   </button>
 
@@ -298,7 +294,7 @@ export function MinistriesSection() {
                             className="inline-flex items-center gap-1.5 rounded-full bg-[#1D4E89] px-3 py-1.5 font-tamil text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#10234F] dark:bg-[#E5B52E] dark:text-[#10234F] dark:hover:bg-[#F4C438]"
                           >
                             <Youtube className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                            <span>{t('Watch Playlist', 'பிளேலிஸ்ட் காண்க')}</span>
+                            <span>{t('YouTube', 'YouTube')}</span>
                             <ArrowUpRight className="h-3 w-3 shrink-0" aria-hidden="true" />
                           </a>
                         )}
@@ -600,7 +596,7 @@ export function MinistriesSection() {
                       className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-[#1D4E89] px-5 py-2 font-tamil text-xs font-bold text-white transition-colors hover:bg-[#10234F] dark:bg-[#E5B52E] dark:text-[#10234F] dark:hover:bg-[#F4C438]"
                     >
                       <Youtube className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      <span>{t('Watch Playlist', 'பிளேலிஸ்ட் காண்க')}</span>
+                      <span>{t('YouTube', 'YouTube')}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                   )}

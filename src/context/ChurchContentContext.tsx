@@ -11,6 +11,7 @@ import {
   BRANCH_CHURCHES,
   DAILY_PROMISES,
   HERO_SLIDES,
+  REGIONAL_SEED_BRANCHES,
   SERMONS,
   SONGS,
   TESTIMONIES,
@@ -21,6 +22,30 @@ import {
   type SongItem,
   type TestimonyItem,
 } from '../data/churchData';
+import {
+  parseManagedBanners,
+  type ManagedBannerSlide,
+} from '../lib/managedMedia';
+import {
+  parseTestimonialsCatalog,
+  type ManagedTestimonialRecord,
+} from '../lib/managedTestimonials';
+import {
+  parseMinistriesCatalog,
+  type ManagedMinistryRecord,
+} from '../lib/ministriesCatalog';
+import {
+  parseAayuthathariMagazines,
+  type AayuthathariMagazineItem,
+} from '../lib/aayuthathariMagazines';
+import {
+  parseHomeFeaturedContent,
+  type HomeFeaturedContent,
+} from '../lib/homeFeaturedContent';
+import {
+  parseFellowshipChurches,
+  type FeaturedBranchChurch,
+} from '../lib/fellowshipChurches';
 import { SupabaseServiceError } from '../lib/supabase';
 import {
   changeAdminPassword as changeSupabaseAdminPassword,
@@ -103,6 +128,7 @@ export interface ManagedEventItem {
 
 export interface ManagedBranchItem extends BranchChurchItem {
   isCustom?: boolean;
+  isSeed?: boolean;
   createdAt?: string;
 }
 
@@ -150,6 +176,15 @@ export interface SiteSettings {
   familyPhotoImage?: string;
   hlcImage?: string;
   magazineCoverImage?: string;
+  hiddenSeedBranches?: string;
+  hiddenSeedSongs?: string;
+  hiddenSeedSermons?: string;
+  fellowshipChurches?: string;
+  homeFeaturedContent?: string;
+  aayuthathariMagazines?: string;
+  ministriesCatalog?: string;
+  testimonialsCatalog?: string;
+  sanctuaryBanners?: string;
 }
 
 interface AdminAuthStatus {
@@ -225,6 +260,13 @@ interface ChurchContentContextValue {
   testimonies: ManagedTestimonyItem[];
   events: ManagedEventItem[];
   branches: ManagedBranchItem[];
+  regionalBranches: ManagedBranchItem[];
+  fellowshipChurches: FeaturedBranchChurch[];
+  homeFeaturedContent: HomeFeaturedContent | null;
+  aayuthathariMagazines: AayuthathariMagazineItem[];
+  ministries: ManagedMinistryRecord[];
+  managedTestimonials: ManagedTestimonialRecord[];
+  sanctuaryBanners: ManagedBannerSlide[];
   siteSettings: SiteSettings;
   customSongs: ManagedSongItem[];
   customPhotos: ManagedPhotoItem[];
@@ -265,6 +307,9 @@ interface ChurchContentContextValue {
   addBranch: (input: AddBranchInput) => Promise<ManagedBranchItem>;
   editBranch: (id: string, input: UpdateBranchInput) => Promise<ManagedBranchItem>;
   deleteBranch: (id: string) => Promise<void>;
+  hideSeedBranch: (seedId: string) => Promise<void>;
+  hideSeedSong: (seedId: string) => Promise<void>;
+  hideSeedSermon: (seedId: string) => Promise<void>;
   updateSiteSettings: (
     input: SiteSettings,
     options?: SiteSettingsUploadOptions
@@ -612,12 +657,35 @@ export function ChurchContentProvider({ children }: { children: ReactNode }) {
     [runAdminMutation]
   );
 
+  const parseHiddenSet = (raw?: string): Set<string> => {
+    if (!raw) return new Set();
+    try {
+      const parsed = JSON.parse(raw);
+      return new Set(Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === 'string') : []);
+    } catch {
+      return new Set();
+    }
+  };
+
+  const hiddenSeedSongIds = useMemo(
+    () => parseHiddenSet(siteSettings.hiddenSeedSongs),
+    [siteSettings.hiddenSeedSongs]
+  );
+
+  const hiddenSeedSermonIds = useMemo(
+    () => parseHiddenSet(siteSettings.hiddenSeedSermons),
+    [siteSettings.hiddenSeedSermons]
+  );
+
   const songs = useMemo<ManagedSongItem[]>(
     () => [
       ...customSongs,
-      ...SONGS.map((song) => ({ ...song, isCustom: false })),
+      ...SONGS.filter((song) => !hiddenSeedSongIds.has(song.id)).map((song) => ({
+        ...song,
+        isCustom: false,
+      })),
     ],
-    [customSongs]
+    [customSongs, hiddenSeedSongIds]
   );
 
   const photos = useMemo<ManagedPhotoItem[]>(
@@ -639,9 +707,12 @@ export function ChurchContentProvider({ children }: { children: ReactNode }) {
   const sermons = useMemo<ManagedSermonItem[]>(
     () => [
       ...customSermons,
-      ...SERMONS.map((sermon) => ({ ...sermon, isCustom: false })),
+      ...SERMONS.filter((sermon) => !hiddenSeedSermonIds.has(sermon.id)).map((sermon) => ({
+        ...sermon,
+        isCustom: false,
+      })),
     ],
-    [customSermons]
+    [customSermons, hiddenSeedSermonIds]
   );
 
   const testimonies = useMemo<ManagedTestimonyItem[]>(
@@ -658,6 +729,106 @@ export function ChurchContentProvider({ children }: { children: ReactNode }) {
       ...BRANCH_CHURCHES.map((item) => ({ ...item, isCustom: false })),
     ],
     [customBranches]
+  );
+
+  const hiddenSeedBranchIds = useMemo<Set<string>>(() => {
+    const raw = siteSettings.hiddenSeedBranches;
+    if (!raw) return new Set();
+    try {
+      const parsed = JSON.parse(raw);
+      return new Set(Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === 'string') : []);
+    } catch {
+      return new Set();
+    }
+  }, [siteSettings.hiddenSeedBranches]);
+
+  const regionalBranches = useMemo<ManagedBranchItem[]>(() => {
+    const customNames = new Set(
+      customBranches.map((item) => item.name.trim().toLowerCase())
+    );
+    const activeSeedBranches: ManagedBranchItem[] = REGIONAL_SEED_BRANCHES.filter(
+      (seed) =>
+        !hiddenSeedBranchIds.has(seed.id) &&
+        !customNames.has(seed.name.trim().toLowerCase())
+    ).map((seed) => ({
+      ...seed,
+      isCustom: false,
+      isSeed: true,
+    }));
+    return [...customBranches, ...activeSeedBranches];
+  }, [customBranches, hiddenSeedBranchIds]);
+
+  const hideSeedBranch = useCallback(
+    async (seedId: string): Promise<void> => {
+      await runAdminMutation(async () => {
+        const nextSet = new Set(hiddenSeedBranchIds);
+        nextSet.add(seedId);
+        const serialized = JSON.stringify(Array.from(nextSet));
+        const saved = await upsertSiteSettings({
+          hiddenSeedBranches: serialized,
+        });
+        setSiteSettings(saved);
+      });
+    },
+    [hiddenSeedBranchIds, runAdminMutation]
+  );
+
+  const hideSeedSong = useCallback(
+    async (seedId: string): Promise<void> => {
+      await runAdminMutation(async () => {
+        const nextSet = new Set(hiddenSeedSongIds);
+        nextSet.add(seedId);
+        const saved = await upsertSiteSettings({
+          hiddenSeedSongs: JSON.stringify(Array.from(nextSet)),
+        });
+        setSiteSettings(saved);
+      });
+    },
+    [hiddenSeedSongIds, runAdminMutation]
+  );
+
+  const hideSeedSermon = useCallback(
+    async (seedId: string): Promise<void> => {
+      await runAdminMutation(async () => {
+        const nextSet = new Set(hiddenSeedSermonIds);
+        nextSet.add(seedId);
+        const saved = await upsertSiteSettings({
+          hiddenSeedSermons: JSON.stringify(Array.from(nextSet)),
+        });
+        setSiteSettings(saved);
+      });
+    },
+    [hiddenSeedSermonIds, runAdminMutation]
+  );
+
+  const aayuthathariMagazines = useMemo<AayuthathariMagazineItem[]>(
+    () => parseAayuthathariMagazines(siteSettings.aayuthathariMagazines),
+    [siteSettings.aayuthathariMagazines]
+  );
+
+  const ministries = useMemo<ManagedMinistryRecord[]>(
+    () => parseMinistriesCatalog(siteSettings.ministriesCatalog),
+    [siteSettings.ministriesCatalog]
+  );
+
+  const managedTestimonials = useMemo<ManagedTestimonialRecord[]>(
+    () => parseTestimonialsCatalog(siteSettings.testimonialsCatalog),
+    [siteSettings.testimonialsCatalog]
+  );
+
+  const sanctuaryBanners = useMemo<ManagedBannerSlide[]>(
+    () => parseManagedBanners(siteSettings.sanctuaryBanners),
+    [siteSettings.sanctuaryBanners]
+  );
+
+  const fellowshipChurches = useMemo<FeaturedBranchChurch[]>(
+    () => parseFellowshipChurches(siteSettings.fellowshipChurches),
+    [siteSettings.fellowshipChurches]
+  );
+
+  const homeFeaturedContent = useMemo<HomeFeaturedContent | null>(
+    () => parseHomeFeaturedContent(siteSettings.homeFeaturedContent),
+    [siteSettings.homeFeaturedContent]
   );
 
   const authStatus = useMemo<AdminAuthStatus>(
@@ -679,6 +850,13 @@ export function ChurchContentProvider({ children }: { children: ReactNode }) {
         testimonies,
         events: customEvents,
         branches,
+        regionalBranches,
+        fellowshipChurches,
+        homeFeaturedContent,
+        aayuthathariMagazines,
+        ministries,
+        managedTestimonials,
+        sanctuaryBanners,
         siteSettings,
         customSongs,
         customPhotos,
@@ -719,6 +897,9 @@ export function ChurchContentProvider({ children }: { children: ReactNode }) {
         addBranch,
         editBranch,
         deleteBranch,
+        hideSeedBranch,
+        hideSeedSong,
+        hideSeedSermon,
         updateSiteSettings,
       }}
     >

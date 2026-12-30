@@ -21,7 +21,6 @@ const NAV_ITEMS: Array<{
   { id: 'about', href: '/about', en: 'About Us', ta: 'எங்களைப் பற்றி' },
   { id: 'services', href: '/services', en: 'Services', ta: 'ஆராதனை' },
   { id: 'ministries', href: '/ministries', en: 'Ministries', ta: 'ஊழியங்கள்' },
-  { id: 'branches', href: '/branches', en: 'Branch Churches', ta: 'கிளை சபைகள்' },
   { id: 'publications', href: '/publications', en: 'Books & Magazine', ta: 'நூல்கள் & இதழ்' },
   { id: 'contact', href: '/contact', en: 'Contact Us', ta: 'தொடர்பு' },
 ];
@@ -132,9 +131,16 @@ export function Header() {
               </span>
             )}
           </span>
-          <span className="church-wordmark shrink-0 whitespace-nowrap text-[12.5px] font-bold leading-none tracking-[0.01em] min-[360px]:text-[15px] min-[360px]:tracking-[0.015em] min-[390px]:text-[16.5px] min-[414px]:text-[17.5px] sm:text-[26px] md:text-[30px] lg:text-[36px] xl:text-[42px]">
-            {siteSettings.churchName || CHURCH_INFO.name}
-          </span>
+          <img
+            src="/images/hebron-ministries-logo.png"
+            alt="Hebron Ministries"
+            width={2000}
+            height={666}
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+            className="block h-[38px] w-auto max-w-[180px] shrink-0 object-contain min-[390px]:h-[46px] sm:h-[58px] sm:max-w-none lg:h-[72px] xl:h-[78px]"
+          />
         </a>
 
         {/* Utility Controls */}
@@ -153,11 +159,11 @@ export function Header() {
             <LanguageSwitcherControl />
           </div>
 
-          {/* Maroon Red Offering CTA Button (Visible & unobstructed across 320px Mobile -> Desktop) */}
+          {/* Dynamic Theme-Synchronized Offering CTA Button (Visible & unobstructed across 320px Mobile -> Desktop) */}
           <a
             href="/offering"
             onClick={(e) => handleNavClick(e, 'offering', mobileMenuOpen)}
-            className="inline-flex h-7 items-center gap-1 rounded-full border border-[#8B1E3F] bg-[#8B1E3F] px-2.5 font-tamil text-[10.5px] font-bold text-white shadow-sm shadow-[#8B1E3F]/25 transition-all duration-200 ease-editorial hover:border-[#781D3A] hover:bg-[#781D3A] focus-visible:ring-2 focus-visible:ring-[#E5B52E] active:scale-[0.98] whitespace-nowrap shrink-0 min-[360px]:h-8 min-[360px]:px-3 min-[360px]:text-[11px] xl:px-4 xl:text-xs"
+            className="inline-flex h-7 items-center gap-1 rounded-full border border-[#1D4E89] bg-[#1D4E89] px-2.5 font-tamil text-[10.5px] font-bold text-white shadow-sm transition-all duration-200 ease-editorial hover:border-[#10234F] hover:bg-[#10234F] focus-visible:ring-2 focus-visible:ring-[#E5B52E] active:scale-[0.98] whitespace-nowrap shrink-0 min-[360px]:h-8 min-[360px]:px-3 min-[360px]:text-[11px] xl:px-4 xl:text-xs"
           >
             <span>{t('Offering', 'காணிக்கை')}</span>
           </a>
@@ -169,7 +175,7 @@ export function Header() {
             className="hidden h-8 items-center gap-1.5 rounded-full border border-[#E5B52E] bg-[#E5B52E] px-3 font-tamil text-[11px] font-bold text-[#10234F] shadow-xs transition-all duration-200 ease-editorial hover:border-[#D4A017] hover:bg-[#D4A017] active:scale-[0.98] whitespace-nowrap shrink-0 sm:inline-flex xl:px-4 xl:text-xs"
           >
             <UserPlus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>{t('Register', 'பதிவு')}</span>
+            <span>{t('Membership', 'அங்கத்துவம்')}</span>
           </a>
 
           {/* Mobile Hamburger Menu Button */}
@@ -267,7 +273,7 @@ export function Header() {
                 <a
                   href="/offering"
                   onClick={(e) => handleNavClick(e, 'offering', true)}
-                  className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[#8B1E3F] bg-[#8B1E3F] px-4 py-2 font-tamil text-sm font-bold text-white transition-colors hover:border-[#781D3A] hover:bg-[#781D3A]"
+                  className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[#1D4E89] bg-[#1D4E89] px-4 py-2 font-tamil text-sm font-bold text-white transition-colors hover:border-[#10234F] hover:bg-[#10234F]"
                 >
                   <span>{t('Offering', 'காணிக்கை')}</span>
                 </a>
@@ -277,7 +283,7 @@ export function Header() {
                   className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#E5B52E] px-4 py-2 font-tamil text-sm font-bold text-[#10234F] transition-colors hover:bg-[#D4A017]"
                 >
                   <UserPlus className="h-4 w-4" aria-hidden="true" />
-                  <span>{t('Register', 'பதிவு')}</span>
+                  <span>{t('Membership', 'அங்கத்துவம்')}</span>
                 </a>
               </div>
             </div>

@@ -22,7 +22,9 @@ export function SubPageBar() {
   const { lang, t } = useLanguage();
   const { currentPage, navigateTo } = useNavigation();
 
-  if (currentPage === 'home') return null;
+  // Breadcrumb / top-left back navigation removed across all public frontend pages.
+  // Preserved strictly for the Admin Dashboard.
+  if (currentPage !== 'admin') return null;
 
   const label = PAGE_LABELS[currentPage];
 

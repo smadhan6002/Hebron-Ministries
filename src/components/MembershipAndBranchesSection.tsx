@@ -13,6 +13,12 @@ import { useLanguage } from '../context/LanguageContext';
 import { useNavigation } from '../context/NavigationContext';
 import { refreshScrollTriggers } from '../lib/gsapConfig';
 import { submitMembershipApplication } from '../services/formsService';
+import {
+  createSubmissionRef,
+  formatMembershipWhatsApp,
+  formatSubmissionTimestamp,
+  openDirectWhatsApp,
+} from '../lib/whatsappNotification';
 import { GoldRule, Reveal, RevealMedia, StaggerGrid } from './Reveal';
 
 type YesNoValue = '' | 'Yes' | 'No';
@@ -70,7 +76,7 @@ export function MembershipAndBranchesSection({
 }: MembershipAndBranchesSectionProps) {
   const { lang, t } = useLanguage();
   const { navigateTo } = useNavigation();
-  const { branches } = useChurchContent();
+  const { branches, regionalBranches } = useChurchContent();
   const [failedBranchImg, setFailedBranchImg] = useState<Record<string, boolean>>({});
   const [form, setForm] = useState<MembershipFormState>(createInitialFormState);
   const [errors, setErrors] = useState<MembershipFormErrors>({});
@@ -201,9 +207,30 @@ export function MembershipAndBranchesSection({
         baptism: form.baptism,
       });
 
-      // Clear personal details only after confirmed Supabase insert.
+      const refId = createSubmissionRef('MEM');
+      const submittedAt = formatSubmissionTimestamp();
+      const waMessage = formatMembershipWhatsApp({
+        referenceId: refId,
+        fullName: form.name,
+        date: form.date,
+        age: form.age,
+        gender: form.gender,
+        familyMembers: form.familyMembers,
+        mobile: form.mobileNumber,
+        whatsapp: form.whatsappNumber,
+        address: form.address,
+        maritalStatus: form.maritalStatus,
+        acceptedChrist: form.acceptedChrist,
+        homeVisit: form.homeVisit,
+        seasonalGreetings: form.seasonalGreetings,
+        baptism: form.baptism,
+        submittedAt,
+      });
+
+      // Clear personal details only after confirmed Supabase insert, then redirect directly to WhatsApp.
       setForm(createInitialFormState());
       setSubmitted(true);
+      openDirectWhatsApp(waMessage);
     } catch (err) {
       setSubmitError(
         err instanceof Error && err.message.trim()
@@ -758,9 +785,11 @@ export function MembershipAndBranchesSection({
                 )}
               </p>
 
-              {branches.length > 0 ? (
+              {branches.filter((b) => !b.isCustom).length > 0 ? (
                 <div className="mt-6 space-y-4">
-                  {branches.map((branch) => (
+                  {branches
+                    .filter((b) => !b.isCustom)
+                    .map((branch) => (
                     <article
                       key={branch.id}
                       className="grid grid-cols-1 overflow-hidden rounded-2xl border border-slate-200/80 bg-[#F8FAFC]/70 sm:grid-cols-12 dark:border-[#F4B41A]/20 dark:bg-[#081636]"
@@ -852,14 +881,16 @@ export function MembershipAndBranchesSection({
                     {t('Tamil Nadu', 'தமிழ்நாடு')}
                   </h3>
                   <ol className="mt-3 list-decimal space-y-1.5 pl-5 font-tamil text-sm text-slate-700 dark:text-slate-200">
-                    <li>Chidambaram</li>
-                    <li>Kattumannar koil</li>
-                    <li>Royapuram</li>
-                    <li>Keelkandai</li>
-                    <li>Vandavasi</li>
-                    <li>Madhuranthagam</li>
-                    <li>Kunrathoor</li>
-                    <li>Tittakudi</li>
+                    {regionalBranches
+                      .filter((b) => {
+                        const c = `${b.city || ''} ${b.cityTa || ''}`.toLowerCase();
+                        return !(c.includes('andhra') || c.includes('ஆந்திர'));
+                      })
+                      .map((b) => (
+                        <li key={b.id}>
+                          {lang === 'ta' && b.nameTa ? b.nameTa : b.name}
+                        </li>
+                      ))}
                   </ol>
                 </div>
 
@@ -868,12 +899,16 @@ export function MembershipAndBranchesSection({
                     {t('Andhra Pradesh', 'ஆந்திரப் பிரதேசம்')}
                   </h3>
                   <ol className="mt-3 list-decimal space-y-1.5 pl-5 font-tamil text-sm text-slate-700 dark:text-slate-200">
-                    <li>Vadamalapet</li>
-                    <li>Thirupathi Rural</li>
-                    <li>Sri kalasthri</li>
-                    <li>Akkurti</li>
-                    <li>Nagalapuram</li>
-                    <li>Puttoor mandal</li>
+                    {regionalBranches
+                      .filter((b) => {
+                        const c = `${b.city || ''} ${b.cityTa || ''}`.toLowerCase();
+                        return c.includes('andhra') || c.includes('ஆந்திர');
+                      })
+                      .map((b) => (
+                        <li key={b.id}>
+                          {lang === 'ta' && b.nameTa ? b.nameTa : b.name}
+                        </li>
+                      ))}
                   </ol>
                 </div>
               </div>

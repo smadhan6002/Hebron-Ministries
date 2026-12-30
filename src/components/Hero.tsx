@@ -22,14 +22,16 @@ import { useTheme } from '../context/ThemeContext';
 import { CHURCH_INFO } from '../data/churchData';
 import { prefersReducedMotion } from '../lib/gsapConfig';
 import { CircularCarousel } from './CircularCarousel';
+import { DesktopCoverflowBanner } from './DesktopCoverflowBanner';
 
 interface HeroProps {
   onOpenVisitModal?: () => void;
 }
 
 const MOBILE_MEDIA_QUERY = '(max-width: 767px)';
-const SLIDE_DURATION_MS = 5800;
-const CROSSFADE_CLEANUP_MS = 1320;
+const DESKTOP_COVERFLOW_QUERY = '(min-width: 1024px)';
+const SLIDE_DURATION_MS = 5000;
+const CROSSFADE_CLEANUP_MS = 1120;
 
 interface HeroSlideView {
   src: string;
@@ -304,6 +306,7 @@ function DesktopKenBurnsBanner({
 }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [previousIndex, setPreviousIndex] = useState<number | null>(null);
+  const [slideDirection, setSlideDirection] = useState<'next' | 'prev'>('next');
   const [slideGens, setSlideGens] = useState<Record<number, number>>({});
   const [hasInteracted, setHasInteracted] = useState(false);
   const [manualPaused, setManualPaused] = useState(false);
@@ -325,11 +328,15 @@ function DesktopKenBurnsBanner({
     manualPaused || hoverPaused || !tabVisible || lightboxOpen;
 
   const goToSlide = useCallback(
-    (nextRawIndex: number) => {
+    (nextRawIndex: number, explicitDirection?: 'next' | 'prev') => {
       if (slideCount <= 1) return;
       const normalized = ((nextRawIndex % slideCount) + slideCount) % slideCount;
       if (normalized === activeIndex) return;
 
+      const resolvedDirection =
+        explicitDirection ??
+        (nextRawIndex < activeIndex ? 'prev' : 'next');
+      setSlideDirection(resolvedDirection);
       setHasInteracted(true);
       setSlideGens((prev) => ({
         ...prev,
@@ -356,11 +363,11 @@ function DesktopKenBurnsBanner({
   );
 
   const handlePrev = useCallback(() => {
-    goToSlide(activeIndex - 1);
+    goToSlide(activeIndex - 1, 'prev');
   }, [activeIndex, goToSlide]);
 
   const handleNext = useCallback(() => {
-    goToSlide(activeIndex + 1);
+    goToSlide(activeIndex + 1, 'next');
   }, [activeIndex, goToSlide]);
 
   useEffect(() => {
@@ -433,16 +440,18 @@ function DesktopKenBurnsBanner({
           <div
             key={`hero-slide-${outgoingIndex}-${slideGens[outgoingIndex] ?? 0}`}
             data-paused={isPaused ? 'true' : 'false'}
+            data-direction={slideDirection}
             className="hero-slide-layer hero-slide-leaving pointer-events-none absolute inset-0 z-10 h-full w-full overflow-hidden"
           >
             <SlideCanvas item={outgoingItem} />
           </div>
         )}
 
-        {/* Incoming Active Slide Layer: crossfades in cleanly while Ken Burns slowly zooms in */}
+        {/* Incoming Active Slide Layer: crossfades/parallax slides in cleanly */}
         <div
           key={`hero-slide-${activeIndex}-${slideGens[activeIndex] ?? 0}`}
           data-paused={isPaused ? 'true' : 'false'}
+          data-direction={slideDirection}
           className={`hero-slide-layer ${
             hasInteracted ? 'hero-slide-entering' : ''
           } absolute inset-0 z-20 h-full w-full overflow-hidden`}
@@ -503,11 +512,33 @@ function DesktopKenBurnsBanner({
   );
 }
 
+function useIsDesktopCoverflow(): boolean {
+  const [isDesktop, setIsDesktop] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return window.matchMedia(DESKTOP_COVERFLOW_QUERY).matches;
+  });
+
+  useEffect(() => {
+    const mq = window.matchMedia(DESKTOP_COVERFLOW_QUERY);
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
+  return isDesktop;
+}
+
 export function Hero({ onOpenVisitModal }: HeroProps) {
   const { lang, t } = useLanguage();
   const { navigateTo } = useNavigation();
-  const { photos: slides } = useChurchContent();
+  const { sanctuaryBanners } = useChurchContent();
+  const slides = useMemo(
+    () => sanctuaryBanners.filter((s) => s.published !== false),
+    [sanctuaryBanners]
+  );
   const isMobileHero = useIsMobileHero();
+  const isDesktopCoverflow = useIsDesktopCoverflow();
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const carouselItems = useMemo(
@@ -516,7 +547,7 @@ export function Hero({ onOpenVisitModal }: HeroProps) {
         src: slide.src,
         alt: slide.alt,
         title: lang === 'ta' ? slide.captionTa : slide.caption,
-        subtitle: lang === 'ta' ? slide.subtitleTa : slide.subtitle,
+        subtitle: (lang === 'ta' ? slide.subtitleTa : slide.subtitle) || '',
         objectPosition: resolveSlideObjectPosition(slide.src),
       })),
     [lang, slides]
@@ -561,6 +592,20 @@ export function Hero({ onOpenVisitModal }: HeroProps) {
             items={carouselItems}
             lightboxOpen={lightboxIndex !== null}
             onOpenLightbox={setLightboxIndex}
+          />
+        ) : isDesktopCoverflow ? (
+          <DesktopCoverflowBanner
+            items={carouselItems}
+            lightboxOpen={lightboxIndex !== null}
+            onOpenLightbox={setLightboxIndex}
+            tablistLabel={t(
+              'Homepage slide indicators',
+              'முகப்பு ஸ்லைடு குறிகள்'
+            )}
+            playLabel={t('Play slideshow', 'ஸ்லைடுஷோவை இயக்கு')}
+            pauseLabel={t('Pause slideshow', 'ஸ்லைடுஷோவை இடைநிறுத்து')}
+            prevLabel={t('Previous slide', 'முந்தைய ஸ்லைடு')}
+            nextLabel={t('Next slide', 'அடுத்த ஸ்லைடு')}
           />
         ) : (
           <DesktopKenBurnsBanner

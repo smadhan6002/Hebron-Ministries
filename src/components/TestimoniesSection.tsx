@@ -3,41 +3,33 @@ import { useChurchContent } from '../context/ChurchContentContext';
 import { useLanguage } from '../context/LanguageContext';
 import { GoldRule, Reveal, StaggerGrid } from './Reveal';
 
-const DEFAULT_TESTIMONY_SLOTS = [
-  {
-    id: 'slot-1',
-    authorName: 'Congregation Testimony 01',
-    location: 'Chennai Sanctuary',
-    quote:
-      '“Declare His marvellous works among all the peoples.” — Published praise reports from our church family will appear here.',
-  },
-  {
-    id: 'slot-2',
-    authorName: 'Congregation Testimony 02',
-    location: 'Hebron Ministries',
-    quote:
-      '“The Lord is my strength and my shield; my heart trusted in Him, and I am helped.” — Updated through Admin.',
-  },
-  {
-    id: 'slot-3',
-    authorName: 'Congregation Testimony 03',
-    location: 'Fellowship Praise',
-    quote:
-      '“I will give thanks to the Lord with my whole heart; I will recount all of Your wonderful deeds.”',
-  },
-];
-
 interface TestimoniesSectionProps {
   isMainPage?: boolean;
 }
 
 export function TestimoniesSection({ isMainPage = false }: TestimoniesSectionProps) {
   const { t } = useLanguage();
-  const { testimonies, siteSettings } = useChurchContent();
+  const { managedTestimonials, customTestimonies, siteSettings } = useChurchContent();
 
-  const cards = [0, 1, 2].map(
-    (idx) => testimonies[idx] ?? DEFAULT_TESTIMONY_SLOTS[idx]
-  );
+  // Merge any legacy DB testimonies not already migrated so nothing is ever lost
+  const existingIds = new Set(managedTestimonials.map((item) => item.id));
+  const legacyExtras = customTestimonies
+    .filter((item) => !existingIds.has(item.id))
+    .map((item, idx) => ({
+      id: item.id,
+      authorName: item.authorName,
+      location: item.location || '',
+      quote: item.quote,
+      imageUrl: undefined as string | undefined,
+      published: true,
+      displayOrder: managedTestimonials.length + idx,
+    }));
+
+  const cards = [...managedTestimonials, ...legacyExtras]
+    .filter((item) => item.published !== false)
+    .sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0));
+
+  if (cards.length === 0) return null;
 
   return (
     <section
@@ -79,13 +71,25 @@ export function TestimoniesSection({ isMainPage = false }: TestimoniesSectionPro
                 </blockquote>
               </div>
 
-              <div className="mt-6 border-t border-[#1D4E89]/10 pt-4 dark:border-[#E5B52E]/15">
-                <p className="font-tamil text-sm font-bold text-[#10234F] dark:text-white">
-                  {item.authorName}
-                </p>
-                <p className="font-tamil text-xs text-slate-500 dark:text-slate-300">
-                  {item.location}
-                </p>
+              <div className="mt-6 flex items-center gap-3 border-t border-[#1D4E89]/10 pt-4 dark:border-[#E5B52E]/15">
+                {item.imageUrl && (
+                  <img
+                    src={item.imageUrl}
+                    alt={item.authorName}
+                    loading="lazy"
+                    className="h-11 w-11 shrink-0 rounded-full border border-[#E5B52E]/40 object-cover"
+                  />
+                )}
+                <div className="min-w-0">
+                  <p className="font-tamil text-sm font-bold text-[#10234F] dark:text-white">
+                    {item.authorName}
+                  </p>
+                  {item.location && (
+                    <p className="font-tamil text-xs text-slate-500 dark:text-slate-300">
+                      {item.location}
+                    </p>
+                  )}
+                </div>
               </div>
             </article>
           ))}

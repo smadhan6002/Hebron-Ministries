@@ -58,6 +58,12 @@ import {
   MembershipApplicationsAdminPanel,
   PrayerRequestsAdminPanel,
 } from './admin/AdminSubmissionsPanels';
+import { AdminFellowshipChurchesPanel } from './admin/AdminFellowshipChurchesPanel';
+import { AdminHomeFeaturedContentPanel } from './admin/AdminHomeFeaturedContentPanel';
+import { AdminMagazinePanel } from './admin/AdminMagazinePanel';
+import { AdminMinistriesPanel } from './admin/AdminMinistriesPanel';
+import { AdminSanctuaryMediaPanel } from './admin/AdminSanctuaryMediaPanel';
+import { AdminTestimonialsPanel } from './admin/AdminTestimonialsPanel';
 import { AdminThemeCustomizerPanel } from './admin/AdminThemeCustomizerPanel';
 import { GoldRule } from './Reveal';
 
@@ -66,10 +72,12 @@ type AdminTab =
   | 'prayer-requests'
   | 'memberships'
   | 'promises'
+  | 'home-featured'
   | 'photos'
   | 'songs'
   | 'sermons'
-  | 'events'
+  | 'magazine'
+  | 'ministries'
   | 'branches'
   | 'testimonies'
   | 'settings'
@@ -94,7 +102,7 @@ export function AdminPage() {
     sermons,
     testimonies,
     events,
-    branches,
+    regionalBranches,
     siteSettings,
     customSongs,
     customPhotos,
@@ -130,6 +138,9 @@ export function AdminPage() {
     addBranch,
     editBranch,
     deleteBranch,
+    hideSeedBranch,
+    hideSeedSong,
+    hideSeedSermon,
     updateSiteSettings,
   } = useChurchContent();
 
@@ -162,12 +173,15 @@ export function AdminPage() {
 
   // Add / Edit Song Details form state
   const [editingSongId, setEditingSongId] = useState<string | null>(null);
+  const [editingSongIsSeed, setEditingSongIsSeed] = useState(false);
   const [songName, setSongName] = useState('');
   const [songNameTa, setSongNameTa] = useState('');
   const [songLink, setSongLink] = useState('');
   const [songError, setSongError] = useState('');
   const [songSuccess, setSongSuccess] = useState('');
   const [songSubmitting, setSongSubmitting] = useState(false);
+  const [songPendingDelete, setSongPendingDelete] = useState<ManagedSongItem | null>(null);
+  const [songDeleting, setSongDeleting] = useState(false);
 
   // Add / Edit Photo form state
   const [editingPhotoId, setEditingPhotoId] = useState<string | null>(null);
@@ -185,10 +199,12 @@ export function AdminPage() {
   const [failedGalleryImages, setFailedGalleryImages] = useState<Record<string, boolean>>({});
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  // Daily Promise Archive image-first form state
+  // Daily Promise Archive form state
   const [editingPromiseId, setEditingPromiseId] = useState<string | null>(null);
   const [editingIsCustom, setEditingIsCustom] = useState(false);
   const [promiseReference, setPromiseReference] = useState('');
+  const [promiseVerse, setPromiseVerse] = useState('');
+  const [promiseReflection, setPromiseReflection] = useState('');
   const [promiseImageMode, setPromiseImageMode] = useState<'upload' | 'url'>('upload');
   const [promiseImageUrl, setPromiseImageUrl] = useState('');
   const [promiseDataUrl, setPromiseDataUrl] = useState('');
@@ -197,16 +213,21 @@ export function AdminPage() {
   const [promiseError, setPromiseError] = useState('');
   const [promiseSuccess, setPromiseSuccess] = useState('');
   const [promiseSubmitting, setPromiseSubmitting] = useState(false);
+  const [promisePendingDelete, setPromisePendingDelete] = useState<ManagedPromiseItem | null>(null);
+  const [promiseDeleting, setPromiseDeleting] = useState(false);
   const promiseFileInputRef = useRef<HTMLInputElement | null>(null);
 
   // Sermons form state
   const [editingSermonId, setEditingSermonId] = useState<string | null>(null);
+  const [editingSermonIsSeed, setEditingSermonIsSeed] = useState(false);
   const [sermonTitle, setSermonTitle] = useState('');
   const [sermonSpeaker, setSermonSpeaker] = useState('Bishop Rev. Dr. K. B. Edison');
   const [sermonUrl, setSermonUrl] = useState('');
   const [sermonError, setSermonError] = useState('');
   const [sermonSuccess, setSermonSuccess] = useState('');
   const [sermonSubmitting, setSermonSubmitting] = useState(false);
+  const [sermonPendingDelete, setSermonPendingDelete] = useState<ManagedSermonItem | null>(null);
+  const [sermonDeleting, setSermonDeleting] = useState(false);
 
   // Testimonies form state
   const [editingTestimonyId, setEditingTestimonyId] = useState<string | null>(null);
@@ -230,6 +251,7 @@ export function AdminPage() {
 
   // Branches form state
   const [editingBranchId, setEditingBranchId] = useState<string | null>(null);
+  const [editingBranchIsSeed, setEditingBranchIsSeed] = useState(false);
   const [branchName, setBranchName] = useState('');
   const [branchAddress, setBranchAddress] = useState('');
   const [branchCity, setBranchCity] = useState('');
@@ -238,6 +260,8 @@ export function AdminPage() {
   const [branchError, setBranchError] = useState('');
   const [branchSuccess, setBranchSuccess] = useState('');
   const [branchSubmitting, setBranchSubmitting] = useState(false);
+  const [branchPendingDelete, setBranchPendingDelete] = useState<ManagedBranchItem | null>(null);
+  const [branchDeleting, setBranchDeleting] = useState(false);
 
   // Site Text & Contact settings form state
   const [churchName, setChurchName] = useState(siteSettings.churchName ?? '');
@@ -532,12 +556,38 @@ export function AdminPage() {
     setSongError('');
     setSongSuccess('');
     setEditingSongId(song.id);
+    setEditingSongIsSeed(!song.isCustom);
     setSongName(song.title);
     setSongNameTa(song.titleTa !== song.title ? song.titleTa : '');
     setSongLink(song.url);
     document
       .getElementById('admin-song-section')
       ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const handleConfirmDeleteSong = async () => {
+    if (!songPendingDelete || songDeleting) return;
+    setSongDeleting(true);
+    setSongError('');
+    setSongSuccess('');
+    const target = songPendingDelete;
+    try {
+      if (target.isCustom) {
+        await deleteSong(target.id);
+      } else {
+        await hideSeedSong(target.id);
+      }
+      if (editingSongId === target.id) {
+        resetSongForm();
+        setEditingSongIsSeed(false);
+      }
+      setSongPendingDelete(null);
+      setSongSuccess(t(`Deleted "${target.title}".`, `"${target.titleTa}" பாடல் நீக்கப்பட்டது.`));
+    } catch (err) {
+      setSongError(err instanceof Error ? err.message : t('Could not delete song.', 'நீக்க முடியவில்லை.'));
+    } finally {
+      setSongDeleting(false);
+    }
   };
 
   const handleAddSong = async (e: FormEvent) => {
@@ -566,18 +616,35 @@ export function AdminPage() {
     setSongSubmitting(true);
     try {
       if (editingSongId) {
-        const updated = await editSong(editingSongId, {
-          title: songName.trim(),
-          titleTa: songNameTa.trim() || songName.trim(),
-          url: songLink.trim(),
-        });
-        resetSongForm();
-        setSongSuccess(
-          t(
-            `Updated "${updated.title}" in the Song Section.`,
-            `"${updated.titleTa}" பாடல் புதுப்பிக்கப்பட்டது.`
-          )
-        );
+        if (editingSongIsSeed) {
+          const created = await addSong({
+            title: songName.trim(),
+            titleTa: songNameTa.trim() || songName.trim(),
+            url: songLink.trim(),
+          });
+          await hideSeedSong(editingSongId);
+          resetSongForm();
+          setEditingSongIsSeed(false);
+          setSongSuccess(
+            t(
+              `Updated "${created.title}" in the Song Section.`,
+              `"${created.titleTa}" பாடல் புதுப்பிக்கப்பட்டது.`
+            )
+          );
+        } else {
+          const updated = await editSong(editingSongId, {
+            title: songName.trim(),
+            titleTa: songNameTa.trim() || songName.trim(),
+            url: songLink.trim(),
+          });
+          resetSongForm();
+          setSongSuccess(
+            t(
+              `Updated "${updated.title}" in the Song Section.`,
+              `"${updated.titleTa}" பாடல் புதுப்பிக்கப்பட்டது.`
+            )
+          );
+        }
       } else {
         const created = await addSong({
           title: songName.trim(),
@@ -770,6 +837,8 @@ export function AdminPage() {
     setEditingPromiseId(null);
     setEditingIsCustom(false);
     setPromiseReference('');
+    setPromiseVerse('');
+    setPromiseReflection('');
     setPromiseImageUrl('');
     setPromiseDataUrl('');
     setPromiseFile(null);
@@ -785,15 +854,46 @@ export function AdminPage() {
     setEditingPromiseId(item.id);
     setEditingIsCustom(Boolean(item.isCustom));
     setPromiseReference(item.reference);
+    setPromiseVerse(item.verse || '');
+    setPromiseReflection(item.reflection || '');
     if (item.imageSrc) {
       setPromiseImageMode('url');
       setPromiseImageUrl(item.imageSrc);
+      setPromiseDataUrl('');
+      setPromiseFileName('');
+    } else {
+      setPromiseImageMode('upload');
+      setPromiseImageUrl('');
       setPromiseDataUrl('');
       setPromiseFileName('');
     }
     document
       .getElementById('admin-promise-section')
       ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const handleConfirmDeletePromise = async () => {
+    if (!promisePendingDelete || promiseDeleting) return;
+    setPromiseDeleting(true);
+    setPromiseError('');
+    setPromiseSuccess('');
+    const target = promisePendingDelete;
+    try {
+      await deletePromise(target.id);
+      if (editingPromiseId === target.id) {
+        resetPromiseForm();
+      }
+      setPromisePendingDelete(null);
+      setPromiseSuccess(
+        t(`Deleted "${target.reference}".`, `"${target.referenceTa}" நீக்கப்பட்டது.`)
+      );
+    } catch (err) {
+      setPromiseError(
+        err instanceof Error ? err.message : t('Could not delete promise quote.', 'நீக்க முடியவில்லை.')
+      );
+    } finally {
+      setPromiseDeleting(false);
+    }
   };
 
   const activePromisePreviewSrc =
@@ -809,14 +909,25 @@ export function AdminPage() {
     setPromiseError('');
     setPromiseSuccess('');
 
-    if (promiseImageMode === 'upload' && !promiseFile && !promiseDataUrl) {
+    const hasTextContent =
+      Boolean(promiseReference.trim()) ||
+      Boolean(promiseVerse.trim()) ||
+      Boolean(promiseReflection.trim());
+    const hasImageInput =
+      (promiseImageMode === 'upload' && (Boolean(promiseFile) || Boolean(promiseDataUrl))) ||
+      (promiseImageMode === 'url' && isValidSafeImageSrc(promiseImageUrl));
+
+    if (!hasImageInput && !hasTextContent) {
       setPromiseError(
-        t('Please select a Promise Word image to upload.', 'பதிவேற்ற ஒரு வாக்குத்தத்த படத்தைத் தேர்ந்தெடுக்கவும்.')
+        t(
+          'Please upload a Promise Word image or enter a Promise Quote.',
+          'வாக்குத்தத்த படம் அல்லது வசனத்தை உள்ளிடவும்.'
+        )
       );
       return;
     }
 
-    if (promiseImageMode === 'url' && !isValidSafeImageSrc(promiseImageUrl)) {
+    if (promiseImageMode === 'url' && promiseImageUrl.trim() && !isValidSafeImageSrc(promiseImageUrl)) {
       setPromiseError(
         t(
           'Please enter a valid image URL (https://...) or /assets/ path.',
@@ -830,10 +941,15 @@ export function AdminPage() {
     try {
       const payload = {
         reference: promiseReference.trim() || undefined,
+        verse: promiseVerse.trim() || undefined,
+        reflection: promiseReflection.trim() || undefined,
         file: promiseImageMode === 'upload' ? (promiseFile ?? undefined) : undefined,
         imageDataUrl:
           promiseImageMode === 'upload' && !promiseFile ? promiseDataUrl || undefined : undefined,
-        imageUrl: promiseImageMode === 'url' ? promiseImageUrl.trim() : undefined,
+        imageUrl:
+          promiseImageMode === 'url' && promiseImageUrl.trim()
+            ? promiseImageUrl.trim()
+            : undefined,
       };
 
       if (editingPromiseId && editingIsCustom) {
@@ -876,12 +992,40 @@ export function AdminPage() {
     setSermonError('');
     setSermonSuccess('');
     setEditingSermonId(sermon.id);
+    setEditingSermonIsSeed(!sermon.isCustom);
     setSermonTitle(sermon.titlePlaceholder);
     setSermonSpeaker(sermon.speakerPlaceholder);
     setSermonUrl(sermon.url);
     document
       .getElementById('admin-sermon-section')
       ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const handleConfirmDeleteSermon = async () => {
+    if (!sermonPendingDelete || sermonDeleting) return;
+    setSermonDeleting(true);
+    setSermonError('');
+    setSermonSuccess('');
+    const target = sermonPendingDelete;
+    try {
+      if (target.isCustom) {
+        await deleteSermon(target.id);
+      } else {
+        await hideSeedSermon(target.id);
+      }
+      if (editingSermonId === target.id) {
+        resetSermonForm();
+        setEditingSermonIsSeed(false);
+      }
+      setSermonPendingDelete(null);
+      setSermonSuccess(
+        t(`Deleted "${target.titlePlaceholder}".`, `"${target.titlePlaceholder}" நீக்கப்பட்டது.`)
+      );
+    } catch (err) {
+      setSermonError(err instanceof Error ? err.message : t('Could not delete sermon.', 'நீக்க முடியவில்லை.'));
+    } finally {
+      setSermonDeleting(false);
+    }
   };
 
   const handleAddSermon = async (e: FormEvent) => {
@@ -900,17 +1044,31 @@ export function AdminPage() {
     setSermonSubmitting(true);
     try {
       if (editingSermonId) {
-        const updated = await editSermon(editingSermonId, {
-          title: sermonTitle.trim(),
-          titleTa: sermonTitle.trim(),
-          speaker: sermonSpeaker.trim() || undefined,
-          speakerTa: sermonSpeaker.trim() || undefined,
-          url: sermonUrl.trim(),
-        });
-        resetSermonForm();
-        setSermonSuccess(
-          t(`Updated "${updated.titlePlaceholder}" in Sermons.`, `"${updated.titlePlaceholder}" புதுப்பிக்கப்பட்டது.`)
-        );
+        if (editingSermonIsSeed) {
+          const created = await addSermon({
+            title: sermonTitle.trim(),
+            speaker: sermonSpeaker.trim() || undefined,
+            url: sermonUrl.trim(),
+          });
+          await hideSeedSermon(editingSermonId);
+          resetSermonForm();
+          setEditingSermonIsSeed(false);
+          setSermonSuccess(
+            t(`Updated "${created.titlePlaceholder}" in Sermons.`, `"${created.titlePlaceholder}" புதுப்பிக்கப்பட்டது.`)
+          );
+        } else {
+          const updated = await editSermon(editingSermonId, {
+            title: sermonTitle.trim(),
+            titleTa: sermonTitle.trim(),
+            speaker: sermonSpeaker.trim() || undefined,
+            speakerTa: sermonSpeaker.trim() || undefined,
+            url: sermonUrl.trim(),
+          });
+          resetSermonForm();
+          setSermonSuccess(
+            t(`Updated "${updated.titlePlaceholder}" in Sermons.`, `"${updated.titlePlaceholder}" புதுப்பிக்கப்பட்டது.`)
+          );
+        }
       } else {
         const created = await addSermon({
           title: sermonTitle.trim(),
@@ -1061,6 +1219,7 @@ export function AdminPage() {
 
   const resetBranchForm = () => {
     setEditingBranchId(null);
+    setEditingBranchIsSeed(false);
     setBranchName('');
     setBranchAddress('');
     setBranchCity('');
@@ -1072,6 +1231,7 @@ export function AdminPage() {
     setBranchError('');
     setBranchSuccess('');
     setEditingBranchId(branch.id);
+    setEditingBranchIsSeed(Boolean(branch.isSeed));
     setBranchName(branch.name);
     setBranchAddress(branch.address);
     setBranchCity(branch.city);
@@ -1080,6 +1240,34 @@ export function AdminPage() {
     document
       .getElementById('admin-branch-section')
       ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const handleConfirmDeleteBranch = async () => {
+    if (!branchPendingDelete || branchDeleting) return;
+    setBranchDeleting(true);
+    setBranchError('');
+    setBranchSuccess('');
+    const target = branchPendingDelete;
+    try {
+      if (target.isSeed) {
+        await hideSeedBranch(target.id);
+      } else {
+        await deleteBranch(target.id);
+      }
+      if (editingBranchId === target.id) {
+        resetBranchForm();
+      }
+      setBranchPendingDelete(null);
+      setBranchSuccess(
+        t(`Deleted branch "${target.name}".`, `"${target.name}" கிளை நீக்கப்பட்டது.`)
+      );
+    } catch (err) {
+      setBranchError(
+        err instanceof Error ? err.message : t('Could not delete branch.', 'கிளையை நீக்க முடியவில்லை.')
+      );
+    } finally {
+      setBranchDeleting(false);
+    }
   };
 
   const handleAddBranch = async (e: FormEvent) => {
@@ -1098,21 +1286,37 @@ export function AdminPage() {
     setBranchSubmitting(true);
     try {
       if (editingBranchId) {
-        const updated = await editBranch(editingBranchId, {
-          name: branchName.trim(),
-          nameTa: branchName.trim(),
-          address: branchAddress.trim(),
-          addressTa: branchAddress.trim(),
-          city: branchCity.trim() || undefined,
-          cityTa: branchCity.trim() || undefined,
-          phone: branchPhone.trim() || undefined,
-          timing: branchTiming.trim() || undefined,
-          timingTa: branchTiming.trim() || undefined,
-        });
-        resetBranchForm();
-        setBranchSuccess(
-          t(`Updated branch "${updated.name}".`, `"${updated.name}" கிளை புதுப்பிக்கப்பட்டது.`)
-        );
+        if (editingBranchIsSeed) {
+          // Promote existing seed branch to a real Supabase DB record & hide old seed key (zero duplicates)
+          const saved = await addBranch({
+            name: branchName.trim(),
+            address: branchAddress.trim(),
+            city: branchCity.trim() || undefined,
+            phone: branchPhone.trim() || undefined,
+            timing: branchTiming.trim() || undefined,
+          });
+          await hideSeedBranch(editingBranchId);
+          resetBranchForm();
+          setBranchSuccess(
+            t(`Updated branch "${saved.name}".`, `"${saved.name}" கிளை புதுப்பிக்கப்பட்டது.`)
+          );
+        } else {
+          const updated = await editBranch(editingBranchId, {
+            name: branchName.trim(),
+            nameTa: branchName.trim(),
+            address: branchAddress.trim(),
+            addressTa: branchAddress.trim(),
+            city: branchCity.trim(),
+            cityTa: branchCity.trim(),
+            phone: branchPhone.trim() || undefined,
+            timing: branchTiming.trim() || undefined,
+            timingTa: branchTiming.trim() || undefined,
+          });
+          resetBranchForm();
+          setBranchSuccess(
+            t(`Updated branch "${updated.name}".`, `"${updated.name}" கிளை புதுப்பிக்கப்பட்டது.`)
+          );
+        }
       } else {
         const created = await addBranch({
           name: branchName.trim(),
@@ -1395,10 +1599,12 @@ export function AdminPage() {
   const showMembershipsBlock =
     activeTab === 'all' || activeTab === 'memberships';
   const showPromisesBlock = activeTab === 'all' || activeTab === 'promises';
+  const showHomeFeaturedBlock = activeTab === 'all' || activeTab === 'home-featured';
   const showPhotosBlock = activeTab === 'all' || activeTab === 'photos';
   const showSongsBlock = activeTab === 'all' || activeTab === 'songs';
   const showSermonsBlock = activeTab === 'all' || activeTab === 'sermons';
-  const showEventsBlock = activeTab === 'all' || activeTab === 'events';
+  const showMagazineBlock = activeTab === 'all' || activeTab === 'magazine';
+  const showMinistriesBlock = activeTab === 'all' || activeTab === 'ministries';
   const showBranchesBlock = activeTab === 'all' || activeTab === 'branches';
   const showTestimoniesBlock = activeTab === 'all' || activeTab === 'testimonies';
   const showSettingsBlock = activeTab === 'all' || activeTab === 'settings';
@@ -1447,12 +1653,14 @@ export function AdminPage() {
                     label: `${t('Memberships', 'அங்கத்துவம்')} (${membershipApplications.length})`,
                   },
                   { id: 'promises', label: t('1. Promise Word', '1. வாக்குத்தத்தம்') },
+                  { id: 'home-featured', label: t('Home Page Featured Content', 'முகப்பு சிறப்பு அறிவிப்பு') },
                   { id: 'photos', label: t('2. Photos', '2. புகைப்படம்') },
                   { id: 'songs', label: t('3. Songs', '3. பாடல்கள்') },
                   { id: 'sermons', label: t('4. Sermons', '4. செய்திகள்') },
-                  { id: 'events', label: t('5. Events', '5. நிகழ்வுகள்') },
+                  { id: 'magazine', label: t('Aayuthathari Magazine', 'ஆயுததாரி இதழ்') },
+                  { id: 'ministries', label: t('Ministries Management', 'ஊழியங்கள் நிர்வாகம்') },
                   { id: 'branches', label: t('6. Branches', '6. கிளைகள்') },
-                  { id: 'testimonies', label: t('7. Testimonies', '7. சாட்சிகள்') },
+                  { id: 'testimonies', label: t('Testimonials Management', 'சாட்சிகள் மேலாண்மை') },
                   { id: 'settings', label: t('8. Text & Contact', '8. உரை & தொடர்பு') },
                   { id: 'theme', label: t('Theme Customization', 'தீம் தனிப்பயனாக்கம்'), icon: 'palette' as const },
                   { id: 'security', label: t('9. Change Password', '9. கடவுச்சொல் மாற்றம்') },
@@ -1634,13 +1842,10 @@ export function AdminPage() {
           />
         )}
 
-        {/* 0. DAILY PROMISE ARCHIVE QUOTES MANAGER */}
+        {/* 0. DAILY PROMISE ARCHIVE CRUD (Add, Edit & Delete Admin-Managed Quotes & Images) */}
         {showPromisesBlock && (
-          <div
-            id="admin-promise-section"
-            className="grid grid-cols-1 gap-8 xl:grid-cols-12"
-          >
-            {/* Add / Update Daily Promise Quote */}
+          <div id="admin-promise-section" className="grid grid-cols-1 gap-8 xl:grid-cols-12">
+            {/* Add / Edit Promise Quote Form */}
             <div className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-7 xl:col-span-5 dark:border-[#F4B41A]/25 dark:bg-[#10285A]">
               <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-4 dark:border-[#F4B41A]/15">
                 <div>
@@ -1763,6 +1968,40 @@ export function AdminPage() {
                   />
                 </div>
 
+                <div>
+                  <label
+                    htmlFor="admin-promise-verse"
+                    className="block font-tamil text-xs font-semibold text-slate-700 dark:text-slate-200"
+                  >
+                    {t('Promise Quote Text (Optional)', 'வாக்குத்தத்த வசனம் (விரும்பினால்)')}
+                  </label>
+                  <textarea
+                    id="admin-promise-verse"
+                    rows={2}
+                    value={promiseVerse}
+                    onChange={(e) => setPromiseVerse(e.target.value)}
+                    placeholder={t('Enter the promise verse or quote...', 'வாக்குத்தத்த வசனத்தை உள்ளிடவும்...')}
+                    className={inputClass}
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="admin-promise-reflection"
+                    className="block font-tamil text-xs font-semibold text-slate-700 dark:text-slate-200"
+                  >
+                    {t('Description / Reflection (Optional)', 'விளக்கம் (விரும்பினால்)')}
+                  </label>
+                  <textarea
+                    id="admin-promise-reflection"
+                    rows={2}
+                    value={promiseReflection}
+                    onChange={(e) => setPromiseReflection(e.target.value)}
+                    placeholder={t('Optional short description...', 'விளக்கத்தை உள்ளிடவும்...')}
+                    className={inputClass}
+                  />
+                </div>
+
                 {promiseError && (
                   <p
                     role="alert"
@@ -1791,10 +2030,10 @@ export function AdminPage() {
                     <Plus className="h-4 w-4" aria-hidden="true" />
                     <span>
                       {promiseSubmitting
-                        ? t('Uploading Promise...', 'பதிவேற்றப்படுகிறது...')
+                        ? t('Saving Promise...', 'சேமிக்கிறது...')
                         : editingPromiseId && editingIsCustom
-                          ? t('Update Promise Image', 'படத்தைப் புதுப்பி')
-                          : t('Upload & Publish Promise Word', 'வாக்குத்தத்தப் படத்தை வெளியிடு')}
+                          ? t('Save Changes', 'மாற்றங்களைச் சேமி')
+                          : t('Save & Publish Promise Word', 'வாக்குத்தத்தத்தை வெளியிடு')}
                     </span>
                   </button>
                   {editingPromiseId && (
@@ -1810,98 +2049,131 @@ export function AdminPage() {
               </form>
             </div>
 
-            {/* Daily Promise Archive Quotes List */}
+            {/* Admin-Added Promise Quotes (Edit & Delete with Confirmation) */}
             <div className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-7 xl:col-span-7 dark:border-[#F4B41A]/25 dark:bg-[#10285A]">
               <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-4 dark:border-[#F4B41A]/15">
                 <div>
                   <p className="font-tamil text-xs font-semibold tracking-wider text-[#1B5CE6] uppercase dark:text-[#F4B41A]">
-                    {t('Live on Home Page', 'முகப்புப் பக்கத்தில் உள்ளது')}
+                    {t('Added / Saved in Database', 'தரவுத்தளத்தில் சேமிக்கப்பட்டவை')}
                   </p>
                   <h2 className="mt-1 font-tamil font-display text-xl font-bold text-[#0B1E47] dark:text-white">
-                    {t('Daily Promise Archive Quotes', 'தினசரி வாக்குத்தத்த வசனப் பட்டியல்')}
+                    {t('Published Promise Quotes', 'வெளியிடப்பட்ட வாக்குத்தத்தங்கள்')}
                   </h2>
                 </div>
                 <span className="font-mono text-xs font-semibold text-[#1B5CE6] tabular-nums dark:text-[#F4B41A]">
-                  {promises.length} {t('Total', 'மொத்தம்')}
+                  {customPromises.length} {t('Total', 'மொத்தம்')}
                 </span>
               </div>
 
-              <div className="mt-4 divide-y divide-amber-100 dark:divide-[#F4B41A]/15">
-                {promises.map((item, idx) => (
-                  <div
-                    key={item.id}
-                    className="flex flex-col justify-between gap-3 py-4 sm:flex-row sm:items-start"
-                  >
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2 text-xs">
-                        <span className="font-mono font-semibold text-slate-400 tabular-nums">
-                          {String(idx + 1).padStart(2, '0')}
-                        </span>
-                        <span className="font-tamil font-bold text-[#1B5CE6] uppercase dark:text-[#F4B41A]">
-                          {lang === 'ta' ? item.referenceTa : item.reference}
-                        </span>
-                        <span aria-hidden="true" className="text-slate-300">
-                          ·
-                        </span>
-                        <span className="font-tamil text-slate-500 dark:text-slate-300">
-                          {item.isCustom
-                            ? t('Edited / Added by Admin', 'நிர்வாகியால் சேர்க்கப்பட்டது')
-                            : t('Default Archive', 'இயல்புநிலைத் தொகுப்பு')}
-                        </span>
-                      </div>
-                      {item.imageSrc ? (
-                        <div className="mt-2 overflow-hidden rounded-xl border border-slate-200/80 bg-[#F8FAFC]/50 p-1.5 dark:border-[#F4B41A]/20 dark:bg-[#081636]">
-                          <img
-                            src={item.imageSrc}
-                            alt={lang === 'ta' ? item.referenceTa : item.reference}
-                            className="max-h-36 w-full rounded-lg object-contain"
-                          />
+              {customPromises.length === 0 ? (
+                <p className="mt-5 rounded-2xl border border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-center font-tamil text-xs text-slate-500 dark:border-[#F4B41A]/20 dark:bg-[#0B1E47] dark:text-slate-300">
+                  {t(
+                    'No custom Promise Quotes added yet. Use the form on the left to add one.',
+                    'புதிய வாக்குத்தத்தங்கள் எதுவும் இல்லை. இடதுபுற படிவத்தைப் பயன்படுத்தி சேர்க்கவும்.'
+                  )}
+                </p>
+              ) : (
+                <div className="mt-4 divide-y divide-amber-100 dark:divide-[#F4B41A]/15">
+                  {customPromises.map((item, idx) => (
+                    <div
+                      key={item.id}
+                      className="flex flex-col justify-between gap-3 py-4 sm:flex-row sm:items-start"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-2 text-xs">
+                          <span className="font-mono font-semibold text-slate-400 tabular-nums">
+                            {String(idx + 1).padStart(2, '0')}
+                          </span>
+                          <span className="font-tamil font-bold text-[#1B5CE6] uppercase dark:text-[#F4B41A]">
+                            {lang === 'ta' ? item.referenceTa : item.reference}
+                          </span>
                         </div>
-                      ) : (
-                        <>
-                          <p className="mt-1 font-tamil font-display text-base font-semibold text-[#0B1E47] dark:text-white">
+                        {item.imageSrc && (
+                          <div className="mt-2 overflow-hidden rounded-xl border border-slate-200/80 bg-[#F8FAFC]/50 p-1.5 dark:border-[#F4B41A]/20 dark:bg-[#081636]">
+                            <img
+                              src={item.imageSrc}
+                              alt={lang === 'ta' ? item.referenceTa : item.reference}
+                              className="max-h-36 w-full rounded-lg object-contain"
+                            />
+                          </div>
+                        )}
+                        {item.verse && (
+                          <p className="mt-2 font-tamil font-display text-sm font-semibold text-[#0B1E47] dark:text-white">
                             “{lang === 'ta' ? item.verseTa : item.verse}”
                           </p>
+                        )}
+                        {item.reflection && (
                           <p className="mt-1 font-tamil text-xs text-slate-500 dark:text-slate-300">
                             {lang === 'ta' ? item.reflectionTa : item.reflection}
                           </p>
-                        </>
-                      )}
-                    </div>
+                        )}
+                      </div>
 
-                    <div className="flex shrink-0 items-center gap-2 self-end sm:self-start">
-                      <button
-                        type="button"
-                        onClick={() => handleStartEditPromise(item)}
-                        aria-label={`Edit quote ${item.reference}`}
-                        className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 font-tamil text-xs font-semibold text-[#0B1E47] transition-colors hover:border-[#F4B41A] hover:text-[#1B5CE6] dark:border-[#F4B41A]/30 dark:bg-[#0B1E47] dark:text-slate-200"
-                      >
-                        <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>{t('Edit', 'திருத்து')}</span>
-                      </button>
-
-                      {item.isCustom && (
+                      <div className="flex shrink-0 items-center gap-2 self-end sm:self-start">
+                        <button
+                          type="button"
+                          onClick={() => handleStartEditPromise(item)}
+                          aria-label={`Edit quote ${item.reference}`}
+                          className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 font-tamil text-xs font-semibold text-[#0B1E47] transition-colors hover:border-[#F4B41A] hover:text-[#1B5CE6] dark:border-[#F4B41A]/30 dark:bg-[#0B1E47] dark:text-slate-200"
+                        >
+                          <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>{t('Edit', 'திருத்து')}</span>
+                        </button>
                         <button
                           type="button"
                           onClick={() => {
                             setPromiseError('');
-                            void deletePromise(item.id).catch((err) =>
-                              setPromiseError(
-                                err instanceof Error ? err.message : t('Could not delete promise.', 'நீக்க முடியவில்லை.')
-                              )
-                            );
+                            setPromisePendingDelete(item);
                           }}
                           aria-label={`Delete quote ${item.reference}`}
                           className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-rose-200 text-rose-600 transition-colors hover:bg-rose-50 dark:border-rose-500/30 dark:text-rose-400 dark:hover:bg-rose-950/40"
                         >
                           <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
-                      )}
+                      </div>
                     </div>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
+              )}
             </div>
+
+            {promisePendingDelete && (
+              <div
+                role="dialog"
+                aria-modal="true"
+                className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
+              >
+                <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-[#F4B41A]/30 dark:bg-[#10285A]">
+                  <h3 className="font-tamil font-display text-lg font-bold text-[#0B1E47] dark:text-white">
+                    {t('Delete Promise Quote?', 'வாக்குத்தத்தத்தை நீக்கவா?')}
+                  </h3>
+                  <p className="mt-2 font-tamil text-sm text-slate-600 dark:text-slate-300">
+                    {t(
+                      `Are you sure you want to delete "${promisePendingDelete.reference}"?`,
+                      `"${promisePendingDelete.referenceTa}" வாக்குத்தத்தத்தை நிச்சயமாக நீக்க விரும்புகிறீர்களா?`
+                    )}
+                  </p>
+                  <div className="mt-5 flex items-center justify-end gap-2.5">
+                    <button
+                      type="button"
+                      disabled={promiseDeleting}
+                      onClick={() => setPromisePendingDelete(null)}
+                      className="inline-flex min-h-[40px] items-center justify-center rounded-full border border-slate-200 bg-white px-5 py-2 font-tamil text-xs font-semibold text-slate-700"
+                    >
+                      {t('Cancel', 'ரத்து')}
+                    </button>
+                    <button
+                      type="button"
+                      disabled={promiseDeleting}
+                      onClick={() => void handleConfirmDeletePromise()}
+                      className="inline-flex min-h-[40px] items-center justify-center rounded-full bg-rose-600 px-5 py-2 font-tamil text-xs font-bold text-white hover:bg-rose-700 disabled:opacity-60"
+                    >
+                      {promiseDeleting ? t('Deleting...', 'நீக்குகிறது...') : t('Confirm Delete', 'நீக்குதலை உறுதிப்படுத்து')}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         )}
 
@@ -2149,33 +2421,27 @@ export function AdminPage() {
                                   <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                                 )}
                               </button>
-                              {song.isCustom && (
-                                <>
-                                  <button
-                                    type="button"
-                                    onClick={() => handleStartEditSong(song)}
-                                    aria-label={`Edit ${song.title}`}
-                                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition-colors hover:border-[#F4B41A] hover:text-[#1B5CE6] dark:border-[#F4B41A]/30 dark:text-slate-300 dark:hover:text-[#F4B41A]"
-                                  >
-                                    <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={() => {
-                                      setSongError('');
-                                      void deleteSong(song.id).catch((err) =>
-                                        setSongError(
-                                          err instanceof Error ? err.message : t('Could not delete song.', 'நீக்க முடியவில்லை.')
-                                        )
-                                      );
-                                    }}
-                                    aria-label={`Delete ${song.title}`}
-                                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-rose-200 text-rose-600 transition-colors hover:bg-rose-50 dark:border-rose-500/30 dark:text-rose-400 dark:hover:bg-rose-950/40"
-                                  >
-                                    <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                                  </button>
-                                </>
-                              )}
+                              <button
+                                type="button"
+                                onClick={() => handleStartEditSong(song)}
+                                aria-label={`Edit ${song.title}`}
+                                title={t('Edit Song', 'திருத்து')}
+                                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition-colors hover:border-[#F4B41A] hover:text-[#1B5CE6] dark:border-[#F4B41A]/30 dark:text-slate-300 dark:hover:text-[#F4B41A]"
+                              >
+                                <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setSongError('');
+                                  setSongPendingDelete(song);
+                                }}
+                                aria-label={`Delete ${song.title}`}
+                                title={t('Delete Song', 'நீக்கு')}
+                                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-rose-200 text-rose-600 transition-colors hover:bg-rose-50 dark:border-rose-500/30 dark:text-rose-400 dark:hover:bg-rose-950/40"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                              </button>
                             </div>
                           </td>
                         </tr>
@@ -2200,302 +2466,11 @@ export function AdminPage() {
           </div>
         )}
 
-        {/* 2. ADD PHOTO SECTION + PHOTO SECTION */}
-        {showPhotosBlock && (
-          <div
-            id="admin-photo-section"
-            className="grid grid-cols-1 gap-8 xl:grid-cols-12"
-          >
-            {/* Add Photo Section */}
-            <div className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-7 xl:col-span-5 dark:border-[#F4B41A]/25 dark:bg-[#10285A]">
-              <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-4 dark:border-[#F4B41A]/15">
-                <div>
-                  <p className="font-tamil text-xs font-semibold tracking-wider text-[#1B5CE6] uppercase dark:text-[#F4B41A]">
-                    {t('Gallery Upload', 'புகைப்படப் பதிவேற்றம்')}
-                  </p>
-                  <h2 className="mt-1 font-tamil font-display text-xl font-bold text-[#0B1E47] dark:text-white">
-                    {editingPhotoId
-                      ? t('Edit Photo', 'புகைப்படத்தைத் திருத்து')
-                      : t('Add Photo', 'புகைப்படம் சேர்')}
-                  </h2>
-                </div>
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-50 text-[#1B5CE6] dark:bg-[#0B1E47] dark:text-[#F4B41A]">
-                  <ImagePlus className="h-5 w-5" aria-hidden="true" />
-                </span>
-              </div>
+        {/* 1B. HOME PAGE FEATURED CONTENT (DAILY MANNA RIGHT-SIDE CARD) */}
+        {showHomeFeaturedBlock && <AdminHomeFeaturedContentPanel />}
 
-              <form onSubmit={handleAddPhoto} noValidate className="mt-5 space-y-4">
-                <div>
-                  <label
-                    htmlFor="admin-photo-title"
-                    className="block font-tamil text-xs font-semibold text-slate-700 dark:text-slate-200"
-                  >
-                    {t('Photo Title / Caption', 'புகைப்படத் தலைப்பு')}{' '}
-                    <span className="text-rose-600">*</span>
-                  </label>
-                  <input
-                    id="admin-photo-title"
-                    type="text"
-                    required
-                    maxLength={140}
-                    value={photoTitle}
-                    onChange={(e) => setPhotoTitle(e.target.value)}
-                    placeholder={t(
-                      'e.g. Sunday Morning Sanctuary Praise',
-                      'உதாரணம்: ஞாயிறு காலை ஆலய ஆராதனை'
-                    )}
-                    className={inputClass}
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="admin-photo-subtitle"
-                    className="block font-tamil text-xs font-semibold text-slate-700 dark:text-slate-200"
-                  >
-                    {t('Location / Subtitle (Optional)', 'இடம் / துணைத் தலைப்பு (விரும்பினால்)')}
-                  </label>
-                  <input
-                    id="admin-photo-subtitle"
-                    type="text"
-                    maxLength={140}
-                    value={photoSubtitle}
-                    onChange={(e) => setPhotoSubtitle(e.target.value)}
-                    placeholder={t('Main Sanctuary · Chennai', 'பிரதான ஆலயம் · சென்னை')}
-                    className={inputClass}
-                  />
-                </div>
-
-                <div>
-                  <span className="block font-tamil text-xs font-semibold text-slate-700 dark:text-slate-200">
-                    {t('Photo Source', 'புகைப்பட மூலம்')} <span className="text-rose-600">*</span>
-                  </span>
-                  <div className="mt-1.5 inline-flex w-full rounded-xl border border-slate-200 bg-[#F8FAFC]/70 p-1 dark:border-[#F4B41A]/25 dark:bg-[#0B1E47]">
-                    <button
-                      type="button"
-                      onClick={() => setPhotoMode('upload')}
-                      className={`flex-1 rounded-lg px-3 py-2 font-tamil text-xs font-semibold transition-colors ${
-                        photoMode === 'upload'
-                          ? 'bg-[#0B1E47] text-[#F4B41A] dark:bg-[#F4B41A] dark:text-[#0B1E47]'
-                          : 'text-slate-600 hover:text-[#0B1E47] dark:text-slate-300 dark:hover:text-[#F4B41A]'
-                      }`}
-                    >
-                      {t('Upload Photo File', 'புகைப்பட கோப்பு')}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setPhotoMode('url')}
-                      className={`flex-1 rounded-lg px-3 py-2 font-tamil text-xs font-semibold transition-colors ${
-                        photoMode === 'url'
-                          ? 'bg-[#0B1E47] text-[#F4B41A] dark:bg-[#F4B41A] dark:text-[#0B1E47]'
-                          : 'text-slate-600 hover:text-[#0B1E47] dark:text-slate-300 dark:hover:text-[#F4B41A]'
-                      }`}
-                    >
-                      {t('Paste Image URL', 'பட இணைப்பு (URL)')}
-                    </button>
-                  </div>
-                </div>
-
-                {photoMode === 'upload' ? (
-                  <div key="photo-mode-upload">
-                    <label
-                      htmlFor="admin-photo-file"
-                      className="flex min-h-[96px] cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-[#F8FAFC]/50 px-4 py-4 text-center transition-colors hover:border-[#F4B41A] hover:bg-[#F8FAFC] dark:border-[#F4B41A]/35 dark:bg-[#081636]"
-                    >
-                      <Upload className="h-5 w-5 text-[#1B5CE6] dark:text-[#F4B41A]" aria-hidden="true" />
-                      <span className="mt-2 font-tamil text-xs font-semibold text-[#0B1E47] dark:text-white">
-                        {photoFileName ||
-                          t(
-                            'Choose PNG, JPG, or WebP photo (max 5 MB)',
-                            'PNG, JPG அல்லது WebP புகைப்படத்தைத் தேர்ந்தெடுக்கவும்'
-                          )}
-                      </span>
-                    </label>
-                    <input
-                      ref={fileInputRef}
-                      id="admin-photo-file"
-                      type="file"
-                      accept="image/png,image/jpeg,image/webp"
-                      onChange={handlePhotoFileChange}
-                      className="sr-only"
-                    />
-                  </div>
-                ) : (
-                  <div key="photo-mode-url">
-                    <label
-                      htmlFor="admin-photo-url"
-                      className="block font-tamil text-xs font-semibold text-slate-700 dark:text-slate-200"
-                    >
-                      {t('Image URL', 'புகைப்பட URL')}
-                    </label>
-                    <input
-                      id="admin-photo-url"
-                      type="url"
-                      maxLength={1000}
-                      value={photoUrl}
-                      onChange={(e) => {
-                        setPhotoUrl(e.target.value);
-                        setFailedPreview(false);
-                      }}
-                      placeholder="https://... or /assets/aistudio/..."
-                      className={inputClass}
-                    />
-                  </div>
-                )}
-
-                {activePhotoPreviewSrc && !failedPreview && (
-                  <div className="overflow-hidden rounded-2xl border border-slate-200 bg-[#0B1E47] dark:border-[#F4B41A]/30">
-                    <div className="aspect-[16/9] w-full overflow-hidden">
-                      <img
-                        src={activePhotoPreviewSrc}
-                        alt={photoTitle || 'Photo preview'}
-                        referrerPolicy="no-referrer"
-                        onError={() => setFailedPreview(true)}
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
-                  </div>
-                )}
-
-                {photoError && (
-                  <p
-                    role="alert"
-                    className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 font-tamil text-xs font-medium text-rose-700 dark:border-rose-500/30 dark:bg-rose-950/30 dark:text-rose-300"
-                  >
-                    {photoError}
-                  </p>
-                )}
-
-                {photoSuccess && (
-                  <p
-                    role="status"
-                    className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 font-tamil text-xs font-medium text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-950/30 dark:text-emerald-200"
-                  >
-                    <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span>{photoSuccess}</span>
-                  </p>
-                )}
-
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <button
-                    type="submit"
-                    disabled={photoSubmitting}
-                    className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-[#F4B41A] px-6 py-2.5 font-tamil text-sm font-bold text-[#0B1E47] transition-colors hover:bg-[#E0A10C] disabled:opacity-60"
-                  >
-                    <ImagePlus className="h-4 w-4" aria-hidden="true" />
-                    <span>
-                      {photoSubmitting
-                        ? t('Saving Photo...', 'புகைப்படம் சேமிக்கப்படுகிறது...')
-                        : editingPhotoId
-                          ? t('Update Photo', 'புகைப்படத்தைப் புதுப்பி')
-                          : t('Add Photo to Gallery', 'புகைப்படத்தைச் சேர்க்கவும்')}
-                    </span>
-                  </button>
-                  {editingPhotoId && (
-                    <button
-                      type="button"
-                      onClick={resetPhotoForm}
-                      className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-slate-200 bg-white px-4 py-2 font-tamil text-xs font-semibold text-[#0B1E47] transition-colors hover:border-[#F4B41A] dark:border-[#F4B41A]/30 dark:bg-[#0B1E47] dark:text-slate-200"
-                    >
-                      {t('Cancel', 'ரத்து')}
-                    </button>
-                  )}
-                </div>
-              </form>
-            </div>
-
-            {/* Photo Section Gallery */}
-            <div className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-7 xl:col-span-7 dark:border-[#F4B41A]/25 dark:bg-[#10285A]">
-              <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-4 dark:border-[#F4B41A]/15">
-                <div>
-                  <p className="font-tamil text-xs font-semibold tracking-wider text-[#1B5CE6] uppercase dark:text-[#F4B41A]">
-                    {t('Sanctuary Carousel & Gallery', 'ஆலயப் படத்தொகுப்பு')}
-                  </p>
-                  <h2 className="mt-1 font-tamil font-display text-xl font-bold text-[#0B1E47] dark:text-white">
-                    {t('Photo Section', 'புகைப்படப் பிரிவு')}
-                  </h2>
-                </div>
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-50 text-[#1B5CE6] dark:bg-[#0B1E47] dark:text-[#F4B41A]">
-                  <Images className="h-5 w-5" aria-hidden="true" />
-                </span>
-              </div>
-
-              <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {photos.map((photo) => (
-                  <article
-                    key={photo.id}
-                    className="flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-[#F8FAFC]/50 dark:border-[#F4B41A]/20 dark:bg-[#081636]"
-                  >
-                    <div className="relative aspect-[16/10] overflow-hidden bg-[#0B1E47]">
-                      {!failedGalleryImages[photo.id] ? (
-                        <img
-                          src={photo.src}
-                          alt={photo.alt}
-                          loading="lazy"
-                          referrerPolicy="no-referrer"
-                          onError={() =>
-                            setFailedGalleryImages((prev) => ({ ...prev, [photo.id]: true }))
-                          }
-                          className="h-full w-full object-cover"
-                        />
-                      ) : (
-                        <div className="flex h-full w-full items-center justify-center bg-[#0B1E47] text-[#F4B41A]">
-                          <Images className="h-6 w-6" aria-hidden="true" />
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="flex flex-1 flex-col justify-between p-3.5">
-                      <div>
-                        <p className="font-tamil text-sm font-semibold text-[#0B1E47] dark:text-white">
-                          {lang === 'ta' ? photo.captionTa : photo.caption}
-                        </p>
-                        <p className="mt-0.5 font-tamil text-xs text-slate-500 dark:text-slate-400">
-                          {lang === 'ta' ? photo.subtitleTa : photo.subtitle}
-                        </p>
-                      </div>
-
-                      <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-200/70 pt-2.5 text-xs dark:border-[#F4B41A]/15">
-                        <span className="font-tamil text-slate-500 dark:text-slate-400">
-                          {photo.isCustom
-                            ? t('Added by Admin', 'சேர்க்கப்பட்ட படம்')
-                            : t('Sanctuary Photo', 'ஆலயப் படம்')}
-                        </span>
-                        {photo.isCustom && (
-                          <div className="inline-flex items-center gap-1.5">
-                            <button
-                              type="button"
-                              onClick={() => handleStartEditPhoto(photo)}
-                              aria-label={`Edit photo ${photo.caption}`}
-                              className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition-colors hover:border-[#F4B41A] hover:text-[#1B5CE6] dark:border-[#F4B41A]/30 dark:text-slate-300 dark:hover:text-[#F4B41A]"
-                            >
-                              <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setPhotoError('');
-                                void deletePhoto(photo.id).catch((err) =>
-                                  setPhotoError(
-                                    err instanceof Error ? err.message : t('Could not delete photo.', 'நீக்க முடியவில்லை.')
-                                  )
-                                );
-                              }}
-                              aria-label={`Delete photo ${photo.caption}`}
-                              className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-rose-200 text-rose-600 transition-colors hover:bg-rose-50 dark:border-rose-500/30 dark:text-rose-400 dark:hover:bg-rose-950/40"
-                            >
-                              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                            </button>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
+        {/* 2. SANCTUARY CAROUSEL & GALLERY MANAGEMENT */}
+        {showPhotosBlock && <AdminSanctuaryMediaPanel />}
 
         {/* 4. SERMONS MANAGER */}
         {showSermonsBlock && (
@@ -2603,33 +2578,29 @@ export function AdminPage() {
                         {lang === 'ta' ? item.speakerPlaceholderTa : item.speakerPlaceholder}
                       </p>
                     </div>
-                    {item.isCustom && (
-                      <div className="inline-flex shrink-0 items-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => handleStartEditSermon(item)}
-                          aria-label={`Edit sermon ${item.titlePlaceholder}`}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:border-[#F4B41A] hover:text-[#1B5CE6] dark:border-[#F4B41A]/30 dark:text-slate-300"
-                        >
-                          <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setSermonError('');
-                            void deleteSermon(item.id).catch((err) =>
-                              setSermonError(
-                                err instanceof Error ? err.message : t('Could not delete sermon.', 'நீக்க முடியவில்லை.')
-                              )
-                            );
-                          }}
-                          aria-label={`Delete sermon ${item.titlePlaceholder}`}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                        </button>
-                      </div>
-                    )}
+                    <div className="inline-flex shrink-0 items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => handleStartEditSermon(item)}
+                        aria-label={`Edit sermon ${item.titlePlaceholder}`}
+                        title={t('Edit Sermon', 'திருத்து')}
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:border-[#F4B41A] hover:text-[#1B5CE6] dark:border-[#F4B41A]/30 dark:text-slate-300"
+                      >
+                        <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSermonError('');
+                          setSermonPendingDelete(item);
+                        }}
+                        aria-label={`Delete sermon ${item.titlePlaceholder}`}
+                        title={t('Delete Sermon', 'நீக்கு')}
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 dark:border-rose-500/30 dark:text-rose-400"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -2637,172 +2608,85 @@ export function AdminPage() {
           </div>
         )}
 
-        {/* 5. EVENTS & ANNOUNCEMENTS MANAGER */}
-        {showEventsBlock && (
-          <div id="admin-event-section" className="grid grid-cols-1 gap-8 xl:grid-cols-12">
-            <div className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-7 xl:col-span-5 dark:border-[#F4B41A]/25 dark:bg-[#10285A]">
-              <h2 className="font-tamil font-display text-xl font-bold text-[#0B1E47] dark:text-white">
-                {editingEventId
-                  ? t('Edit Church Event / Meeting', 'நிகழ்வைத் திருத்து')
-                  : t('Add Church Event / Meeting', 'சிறப்பு நிகழ்வு / கூட்டம் சேர்')}
-              </h2>
-              <form onSubmit={handleAddEvent} noValidate className="mt-5 space-y-4">
-                <div>
-                  <label htmlFor="admin-event-title" className="block font-tamil text-xs font-semibold text-slate-700 dark:text-slate-200">
-                    {t('Event Name', 'நிகழ்வின் பெயர்')} <span className="text-rose-600">*</span>
-                  </label>
-                  <input
-                    id="admin-event-title"
-                    type="text"
-                    value={eventTitle}
-                    onChange={(e) => setEventTitle(e.target.value)}
-                    placeholder={t('e.g. Fasting Prayer / Christmas Carol', 'உதாரணம்: உபவாச ஜெபம்')}
-                    className={inputClass}
-                  />
-                </div>
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div>
-                    <label htmlFor="admin-event-date" className="block font-tamil text-xs font-semibold text-slate-700 dark:text-slate-200">
-                      {t('Date', 'தேதி')} <span className="text-rose-600">*</span>
-                    </label>
-                    <input
-                      id="admin-event-date"
-                      type="date"
-                      value={eventDate}
-                      onChange={(e) => setEventDate(e.target.value)}
-                      className={inputClass}
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="admin-event-time" className="block font-tamil text-xs font-semibold text-slate-700 dark:text-slate-200">
-                      {t('Time (Optional)', 'நேரம்')}
-                    </label>
-                    <input
-                      id="admin-event-time"
-                      type="text"
-                      value={eventTime}
-                      onChange={(e) => setEventTime(e.target.value)}
-                      placeholder="e.g. 6:30 PM"
-                      className={inputClass}
-                    />
-                  </div>
-                </div>
-                <div>
-                  <label htmlFor="admin-event-location" className="block font-tamil text-xs font-semibold text-slate-700 dark:text-slate-200">
-                    {t('Venue / Location', 'இடம்')}
-                  </label>
-                  <input
-                    id="admin-event-location"
-                    type="text"
-                    value={eventLocation}
-                    onChange={(e) => setEventLocation(e.target.value)}
-                    className={inputClass}
-                  />
-                </div>
-                <div>
-                  <label htmlFor="admin-event-desc" className="block font-tamil text-xs font-semibold text-slate-700 dark:text-slate-200">
-                    {t('Short Details (Optional)', 'சிறிய விளக்கம்')}
-                  </label>
-                  <textarea
-                    id="admin-event-desc"
-                    rows={2}
-                    value={eventDescription}
-                    onChange={(e) => setEventDescription(e.target.value)}
-                    placeholder={t('Event details shown on Home page...', 'நிகழ்வின் விவரங்கள்...')}
-                    className={`${inputClass} min-h-[70px] resize-y`}
-                  />
-                </div>
-                {eventError && (
-                  <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
-                    {eventError}
-                  </p>
-                )}
-                {eventSuccess && (
-                  <p role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-medium text-emerald-800">
-                    {eventSuccess}
-                  </p>
-                )}
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <button
-                    type="submit"
-                    disabled={eventSubmitting}
-                    className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-[#F4B41A] px-6 py-2.5 font-tamil text-sm font-bold text-[#0B1E47] hover:bg-[#E0A10C] disabled:opacity-60"
-                  >
-                    <Plus className="h-4 w-4" aria-hidden="true" />
-                    <span>
-                      {eventSubmitting
-                        ? t('Saving...', 'சேமிக்கிறது...')
-                        : editingEventId
-                          ? t('Update Event', 'நிகழ்வைப் புதுப்பி')
-                          : t('Publish Event', 'நிகழ்வை வெளியிடு')}
-                    </span>
-                  </button>
-                  {editingEventId && (
-                    <button
-                      type="button"
-                      onClick={resetEventForm}
-                      className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-slate-200 bg-white px-4 py-2 font-tamil text-xs font-semibold text-[#0B1E47] transition-colors hover:border-[#F4B41A] dark:border-[#F4B41A]/30 dark:bg-[#0B1E47] dark:text-slate-200"
-                    >
-                      {t('Cancel', 'ரத்து')}
-                    </button>
-                  )}
-                </div>
-              </form>
-            </div>
+        {/* 5. AAYUTHATHARI MAGAZINE MANAGEMENT */}
+        {showMagazineBlock && <AdminMagazinePanel />}
 
-            <div className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-7 xl:col-span-7 dark:border-[#F4B41A]/25 dark:bg-[#10285A]">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-4 dark:border-[#F4B41A]/15">
-                <h2 className="font-tamil font-display text-xl font-bold text-[#0B1E47] dark:text-white">
-                  {t('Published Events', 'வெளியிடப்பட்ட நிகழ்வுகள்')}
-                </h2>
-                <span className="font-mono text-xs font-semibold text-[#1B5CE6] dark:text-[#F4B41A]">
-                  {events.length} {t('Total', 'மொத்தம்')}
-                </span>
-              </div>
-              <div className="mt-4 max-h-80 divide-y divide-amber-100 overflow-y-auto dark:divide-[#F4B41A]/15">
-                {events.length === 0 ? (
-                  <p className="py-6 font-tamil text-sm text-slate-500 dark:text-slate-300">
-                    {t('No upcoming events added yet. Add one on the left to show it on the Home page!', 'நிகழ்வுகள் இல்லை.')}
-                  </p>
-                ) : (
-                  events.map((ev) => (
-                    <div key={ev.id} className="flex items-start justify-between gap-3 py-3">
-                      <div className="min-w-0">
-                        <p className="font-tamil text-sm font-semibold text-[#0B1E47] dark:text-white">
-                          {ev.title}
-                        </p>
-                        <p className="mt-0.5 font-tamil text-xs text-slate-500 dark:text-slate-300">
-                          {ev.date}{ev.time ? ` · ${ev.time}` : ''} · {ev.location}
-                        </p>
-                      </div>
-                      <div className="inline-flex shrink-0 items-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => handleStartEditEvent(ev)}
-                          aria-label={`Edit event ${ev.title}`}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:border-[#F4B41A] hover:text-[#1B5CE6] dark:border-[#F4B41A]/30 dark:text-slate-300"
-                        >
-                          <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setEventError('');
-                            void deleteEvent(ev.id).catch((err) =>
-                              setEventError(
-                                err instanceof Error ? err.message : t('Could not delete event.', 'நீக்க முடியவில்லை.')
-                              )
-                            );
-                          }}
-                          aria-label={`Delete event ${ev.title}`}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                        </button>
-                      </div>
-                    </div>
-                  ))
+        {/* 5B. MINISTRIES MANAGEMENT (FULL CRUD) */}
+        {showMinistriesBlock && <AdminMinistriesPanel />}
+
+        {/* Song Delete Confirmation Dialog */}
+        {songPendingDelete && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
+          >
+            <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-[#F4B41A]/30 dark:bg-[#10285A]">
+              <h3 className="font-tamil font-display text-lg font-bold text-[#0B1E47] dark:text-white">
+                {t('Delete Song?', 'பாடலை நீக்கவா?')}
+              </h3>
+              <p className="mt-2 font-tamil text-sm text-slate-600 dark:text-slate-300">
+                {t(
+                  `Are you sure you want to delete "${songPendingDelete.title}" from the Published Catalog?`,
+                  `"${songPendingDelete.titleTa}" பாடலை நிச்சயமாக நீக்க விரும்புகிறீர்களா?`
                 )}
+              </p>
+              <div className="mt-5 flex items-center justify-end gap-2.5">
+                <button
+                  type="button"
+                  disabled={songDeleting}
+                  onClick={() => setSongPendingDelete(null)}
+                  className="inline-flex min-h-[40px] items-center justify-center rounded-full border border-slate-200 bg-white px-5 py-2 font-tamil text-xs font-semibold text-slate-700"
+                >
+                  {t('Cancel', 'ரத்து')}
+                </button>
+                <button
+                  type="button"
+                  disabled={songDeleting}
+                  onClick={() => void handleConfirmDeleteSong()}
+                  className="inline-flex min-h-[40px] items-center justify-center rounded-full bg-rose-600 px-5 py-2 font-tamil text-xs font-bold text-white hover:bg-rose-700 disabled:opacity-60"
+                >
+                  {songDeleting ? t('Deleting...', 'நீக்குகிறது...') : t('Confirm Delete', 'நீக்குதலை உறுதிப்படுத்து')}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Sermon Delete Confirmation Dialog */}
+        {sermonPendingDelete && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
+          >
+            <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-[#F4B41A]/30 dark:bg-[#10285A]">
+              <h3 className="font-tamil font-display text-lg font-bold text-[#0B1E47] dark:text-white">
+                {t('Delete Sermon?', 'செய்தியை நீக்கவா?')}
+              </h3>
+              <p className="mt-2 font-tamil text-sm text-slate-600 dark:text-slate-300">
+                {t(
+                  `Are you sure you want to delete "${sermonPendingDelete.titlePlaceholder}" from Published Sermons?`,
+                  `"${sermonPendingDelete.titlePlaceholder}" செய்தியை நிச்சயமாக நீக்க விரும்புகிறீர்களா?`
+                )}
+              </p>
+              <div className="mt-5 flex items-center justify-end gap-2.5">
+                <button
+                  type="button"
+                  disabled={sermonDeleting}
+                  onClick={() => setSermonPendingDelete(null)}
+                  className="inline-flex min-h-[40px] items-center justify-center rounded-full border border-slate-200 bg-white px-5 py-2 font-tamil text-xs font-semibold text-slate-700"
+                >
+                  {t('Cancel', 'ரத்து')}
+                </button>
+                <button
+                  type="button"
+                  disabled={sermonDeleting}
+                  onClick={() => void handleConfirmDeleteSermon()}
+                  className="inline-flex min-h-[40px] items-center justify-center rounded-full bg-rose-600 px-5 py-2 font-tamil text-xs font-bold text-white hover:bg-rose-700 disabled:opacity-60"
+                >
+                  {sermonDeleting ? t('Deleting...', 'நீக்குகிறது...') : t('Confirm Delete', 'நீக்குதலை உறுதிப்படுத்து')}
+                </button>
               </div>
             </div>
           </div>
@@ -2810,7 +2694,9 @@ export function AdminPage() {
 
         {/* 6. BRANCH CHURCHES MANAGER */}
         {showBranchesBlock && (
-          <div id="admin-branch-section" className="grid grid-cols-1 gap-8 xl:grid-cols-12">
+          <div className="space-y-8">
+            <AdminFellowshipChurchesPanel />
+            <div id="admin-branch-section" className="grid grid-cols-1 gap-8 xl:grid-cols-12">
             <div className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-7 xl:col-span-5 dark:border-[#F4B41A]/25 dark:bg-[#10285A]">
               <h2 className="font-tamil font-display text-xl font-bold text-[#0B1E47] dark:text-white">
                 {editingBranchId
@@ -2929,197 +2815,109 @@ export function AdminPage() {
                   {t('Branch Churches List', 'கிளை சபைகள் பட்டியல்')}
                 </h2>
                 <span className="font-mono text-xs font-semibold text-[#1B5CE6] dark:text-[#F4B41A]">
-                  {branches.length} {t('Total', 'மொத்தம்')}
+                  {regionalBranches.length} {t('Total', 'மொத்தம்')}
                 </span>
               </div>
-              <div className="mt-4 max-h-80 divide-y divide-amber-100 overflow-y-auto dark:divide-[#F4B41A]/15">
-                {branches.map((branch) => (
+              <div className="mt-4 max-h-96 divide-y divide-amber-100 overflow-y-auto dark:divide-[#F4B41A]/15">
+                {regionalBranches.map((branch) => (
                   <div key={branch.id} className="flex items-start justify-between gap-3 py-3">
                     <div className="min-w-0">
                       <p className="font-tamil text-sm font-semibold text-[#0B1E47] dark:text-white">
                         {lang === 'ta' ? branch.nameTa : branch.name}
                       </p>
-                      <p className="mt-0.5 font-tamil text-xs text-slate-500 dark:text-slate-300">
-                        {lang === 'ta' ? branch.addressTa : branch.address}
-                      </p>
+                      {(lang === 'ta' ? branch.cityTa : branch.city) && (
+                        <p className="mt-0.5 font-tamil text-[11px] font-medium text-[#1D4E89] dark:text-[#F4B41A]">
+                          {lang === 'ta' ? branch.cityTa : branch.city}
+                        </p>
+                      )}
+                      {(lang === 'ta' ? branch.addressTa : branch.address) && (
+                        <p className="mt-0.5 font-tamil text-xs text-slate-500 dark:text-slate-300">
+                          {lang === 'ta' ? branch.addressTa : branch.address}
+                        </p>
+                      )}
                     </div>
-                    {branch.isCustom && (
-                      <div className="inline-flex shrink-0 items-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => handleStartEditBranch(branch)}
-                          aria-label={`Edit branch ${branch.name}`}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:border-[#F4B41A] hover:text-[#1B5CE6] dark:border-[#F4B41A]/30 dark:text-slate-300"
-                        >
-                          <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setBranchError('');
-                            void deleteBranch(branch.id).catch((err) =>
-                              setBranchError(
-                                err instanceof Error ? err.message : t('Could not delete branch.', 'நீக்க முடியவில்லை.')
-                              )
-                            );
-                          }}
-                          aria-label={`Delete branch ${branch.name}`}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                        </button>
-                      </div>
-                    )}
+                    <div className="inline-flex shrink-0 items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => handleStartEditBranch(branch)}
+                        aria-label={`Edit branch ${branch.name}`}
+                        title={t('Edit Branch', 'திருத்து')}
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition-colors hover:border-[#F4B41A] hover:text-[#1B5CE6] dark:border-[#F4B41A]/30 dark:text-slate-300"
+                      >
+                        <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setBranchError('');
+                          setBranchPendingDelete(branch);
+                        }}
+                        aria-label={`Delete branch ${branch.name}`}
+                        title={t('Delete Branch', 'நீக்கு')}
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-rose-200 text-rose-600 transition-colors hover:bg-rose-50 dark:border-rose-500/30 dark:text-rose-400 dark:hover:bg-rose-500/10"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                    </div>
                   </div>
                 ))}
               </div>
             </div>
-          </div>
-        )}
 
-        {/* 7. TESTIMONIES MANAGER */}
-        {showTestimoniesBlock && (
-          <div id="admin-testimony-section" className="grid grid-cols-1 gap-8 xl:grid-cols-12">
-            <div className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-7 xl:col-span-5 dark:border-[#F4B41A]/25 dark:bg-[#10285A]">
-              <h2 className="font-tamil font-display text-xl font-bold text-[#0B1E47] dark:text-white">
-                {editingTestimonyId
-                  ? t('Edit Faith Testimony', 'விசுவாச சாட்சியைத் திருத்து')
-                  : t('Add Faith Testimony', 'விசுவாச சாட்சி சேர்')}
-              </h2>
-              <form onSubmit={handleAddTestimony} noValidate className="mt-5 space-y-4">
-                <div>
-                  <label htmlFor="admin-testimony-author" className="block font-tamil text-xs font-semibold text-slate-700 dark:text-slate-200">
-                    {t('Person Name', 'பெயர்')} <span className="text-rose-600">*</span>
-                  </label>
-                  <input
-                    id="admin-testimony-author"
-                    type="text"
-                    value={testimonyAuthor}
-                    onChange={(e) => setTestimonyAuthor(e.target.value)}
-                    placeholder={t('e.g. Bro. Samuel', 'உதாரணம்: சகோ. சாமுவேல்')}
-                    className={inputClass}
-                  />
-                </div>
-                <div>
-                  <label htmlFor="admin-testimony-location" className="block font-tamil text-xs font-semibold text-slate-700 dark:text-slate-200">
-                    {t('Location / Church Branch', 'இடம் / கிளை')}
-                  </label>
-                  <input
-                    id="admin-testimony-location"
-                    type="text"
-                    value={testimonyLocation}
-                    onChange={(e) => setTestimonyLocation(e.target.value)}
-                    className={inputClass}
-                  />
-                </div>
-                <div>
-                  <label htmlFor="admin-testimony-quote" className="block font-tamil text-xs font-semibold text-slate-700 dark:text-slate-200">
-                    {t('Testimony Message', 'சாட்சி')} <span className="text-rose-600">*</span>
-                  </label>
-                  <textarea
-                    id="admin-testimony-quote"
-                    rows={3}
-                    value={testimonyQuote}
-                    onChange={(e) => setTestimonyQuote(e.target.value)}
-                    placeholder={t('Write the praise report...', 'தேவன் செய்த நன்மையை எழுதவும்...')}
-                    className={`${inputClass} min-h-[84px] resize-y`}
-                  />
-                </div>
-                {testimonyError && (
-                  <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
-                    {testimonyError}
-                  </p>
-                )}
-                {testimonySuccess && (
-                  <p role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-medium text-emerald-800">
-                    {testimonySuccess}
-                  </p>
-                )}
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <button
-                    type="submit"
-                    disabled={testimonySubmitting}
-                    className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-[#F4B41A] px-6 py-2.5 font-tamil text-sm font-bold text-[#0B1E47] hover:bg-[#E0A10C] disabled:opacity-60"
+            {branchPendingDelete && (
+              <div
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="delete-branch-dialog-title"
+                className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
+              >
+                <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-[#F4B41A]/30 dark:bg-[#10285A]">
+                  <h3
+                    id="delete-branch-dialog-title"
+                    className="font-tamil font-display text-lg font-bold text-[#0B1E47] dark:text-white"
                   >
-                    <Plus className="h-4 w-4" aria-hidden="true" />
-                    <span>
-                      {testimonySubmitting
-                        ? t('Saving...', 'சேமிக்கிறது...')
-                        : editingTestimonyId
-                          ? t('Update Testimony', 'சாட்சியைப் புதுப்பி')
-                          : t('Publish Testimony', 'சாட்சியை வெளியிடு')}
-                    </span>
-                  </button>
-                  {editingTestimonyId && (
+                    {t('Delete Branch Church?', 'கிளை சபையை நீக்கவா?')}
+                  </h3>
+                  <p className="mt-2 font-tamil text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                    {t(
+                      `Are you sure you want to delete "${branchPendingDelete.name}"${branchPendingDelete.city ? ` (${branchPendingDelete.city})` : ''}? It will be removed from the Regional Fellowship Directory.`,
+                      `"${branchPendingDelete.nameTa || branchPendingDelete.name}" கிளையை நிச்சயமாக நீக்க விரும்புகிறீர்களா? இது மண்டல சபைகளின் பட்டியலிலிருந்து நீக்கப்படும்.`
+                    )}
+                  </p>
+                  {branchError && (
+                    <p role="alert" className="mt-3 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700">
+                      {branchError}
+                    </p>
+                  )}
+                  <div className="mt-5 flex items-center justify-end gap-2.5">
                     <button
                       type="button"
-                      onClick={resetTestimonyForm}
-                      className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-slate-200 bg-white px-4 py-2 font-tamil text-xs font-semibold text-[#0B1E47] transition-colors hover:border-[#F4B41A] dark:border-[#F4B41A]/30 dark:bg-[#0B1E47] dark:text-slate-200"
+                      disabled={branchDeleting}
+                      onClick={() => setBranchPendingDelete(null)}
+                      className="inline-flex min-h-[40px] items-center justify-center rounded-full border border-slate-200 bg-white px-5 py-2 font-tamil text-xs font-semibold text-slate-700 transition-colors hover:border-slate-300 disabled:opacity-60 dark:border-[#F4B41A]/30 dark:bg-[#0B1E47] dark:text-slate-200"
                     >
                       {t('Cancel', 'ரத்து')}
                     </button>
-                  )}
+                    <button
+                      type="button"
+                      disabled={branchDeleting}
+                      onClick={() => void handleConfirmDeleteBranch()}
+                      className="inline-flex min-h-[40px] items-center justify-center rounded-full bg-rose-600 px-5 py-2 font-tamil text-xs font-bold text-white transition-colors hover:bg-rose-700 disabled:opacity-60"
+                    >
+                      {branchDeleting
+                        ? t('Deleting...', 'நீக்குகிறது...')
+                        : t('Confirm Delete', 'நீக்குதலை உறுதிப்படுத்து')}
+                    </button>
+                  </div>
                 </div>
-              </form>
-            </div>
-
-            <div className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-7 xl:col-span-7 dark:border-[#F4B41A]/25 dark:bg-[#10285A]">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-4 dark:border-[#F4B41A]/15">
-                <h2 className="font-tamil font-display text-xl font-bold text-[#0B1E47] dark:text-white">
-                  {t('Published Testimonies', 'வெளியிடப்பட்ட சாட்சிகள்')}
-                </h2>
-                <span className="font-mono text-xs font-semibold text-[#1B5CE6] dark:text-[#F4B41A]">
-                  {testimonies.length} {t('Total', 'மொத்தம்')}
-                </span>
               </div>
-              <div className="mt-4 max-h-80 divide-y divide-amber-100 overflow-y-auto dark:divide-[#F4B41A]/15">
-                {testimonies.length === 0 ? (
-                  <p className="py-6 font-tamil text-sm text-slate-500 dark:text-slate-300">
-                    {t('No testimonies added yet. Add one on the left!', 'இன்னும் சாட்சிகள் இல்லை.')}
-                  </p>
-                ) : (
-                  testimonies.map((item) => (
-                    <div key={item.id} className="flex items-start justify-between gap-3 py-3">
-                      <div className="min-w-0">
-                        <p className="font-tamil text-sm font-semibold text-[#0B1E47] dark:text-white">
-                          {item.authorName} · <span className="font-normal text-slate-500">{item.location}</span>
-                        </p>
-                        <p className="mt-1 font-tamil text-xs text-slate-600 dark:text-slate-300">“{item.quote}”</p>
-                      </div>
-                      {item.isCustom && (
-                        <div className="inline-flex shrink-0 items-center gap-1.5">
-                          <button
-                            type="button"
-                            onClick={() => handleStartEditTestimony(item)}
-                            aria-label={`Edit testimony by ${item.authorName}`}
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:border-[#F4B41A] hover:text-[#1B5CE6] dark:border-[#F4B41A]/30 dark:text-slate-300"
-                          >
-                            <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setTestimonyError('');
-                              void deleteTestimony(item.id).catch((err) =>
-                                setTestimonyError(
-                                  err instanceof Error ? err.message : t('Could not delete testimony.', 'நீக்க முடியவில்லை.')
-                                )
-                              );
-                            }}
-                            aria-label={`Delete testimony by ${item.authorName}`}
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50"
-                          >
-                            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                          </button>
-                        </div>
-                      )}
-                    </div>
-                  ))
-                )}
-              </div>
-            </div>
+            )}
+          </div>
           </div>
         )}
+
+        {/* 7. TESTIMONIES MANAGEMENT (FULL CRUD) */}
+        {showTestimoniesBlock && <AdminTestimonialsPanel />}
 
         {/* 6. WEBSITE TEXT, TIMINGS & CONTACT SETTINGS */}
         {showSettingsBlock && (

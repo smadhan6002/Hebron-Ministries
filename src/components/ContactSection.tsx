@@ -3,6 +3,7 @@ import { ArrowUpRight, Check, Copy, Mail, MapPin, MessageCircle, Phone } from 'l
 import { useChurchContent } from '../context/ChurchContentContext';
 import { useLanguage } from '../context/LanguageContext';
 import { CHURCH_INFO, HEBRON_MINISTRIES_INFO } from '../data/churchData';
+import { ContactEnquiryForm } from './ContactEnquiryForm';
 import { GoldRule, Reveal } from './Reveal';
 
 type MapFocus = 'church' | 'ministries';
@@ -365,6 +366,8 @@ export function ContactSection() {
             </div>
           </Reveal>
         </div>
+
+        <ContactEnquiryForm />
       </div>
     </section>
   );

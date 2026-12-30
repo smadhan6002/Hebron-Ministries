@@ -1,20 +1,26 @@
-import { BookOpen } from 'lucide-react';
+import { Clock } from 'lucide-react';
 import { useChurchContent } from '../context/ChurchContentContext';
 import { useLanguage } from '../context/LanguageContext';
-import { useNavigation } from '../context/NavigationContext';
 import { GoldRule, Reveal, RevealMedia } from './Reveal';
 
 const DEFAULT_PROMISE_IMAGE = '/assets/promise-word-default.jpg';
 
 export function PromiseWordSection() {
-  const { lang, t } = useLanguage();
-  const { navigateTo } = useNavigation();
-  const { customPromises, promises } = useChurchContent();
+  const { t } = useLanguage();
+  const { customPromises, homeFeaturedContent } = useChurchContent();
 
   const activePromiseImage =
     customPromises.find((item) => Boolean(item.imageSrc))?.imageSrc ??
     DEFAULT_PROMISE_IMAGE;
-  const featuredPromise = promises[0];
+
+  const hasPublishedFeatured =
+    Boolean(homeFeaturedContent?.published) &&
+    Boolean(
+      homeFeaturedContent?.imageUrl ||
+        homeFeaturedContent?.title.trim() ||
+        homeFeaturedContent?.description.trim() ||
+        homeFeaturedContent?.timing.trim()
+    );
 
   return (
     <section
@@ -36,8 +42,12 @@ export function PromiseWordSection() {
 
         <Reveal delay={0.05} className="mt-6">
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
-            {/* Full Uncropped Promise Image */}
-            <div className="flex items-center justify-center overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-3 shadow-sm lg:col-span-5 dark:border-[#E5B52E]/25 dark:bg-[#172B4D]">
+            {/* LEFT SIDE – Existing Daily Manna Image (preserved unchanged) */}
+            <div
+              className={`flex items-center justify-center overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-3 shadow-sm dark:border-[#E5B52E]/25 dark:bg-[#172B4D] ${
+                hasPublishedFeatured ? 'lg:col-span-5' : 'lg:col-span-6 lg:col-start-4'
+              }`}
+            >
               <RevealMedia className="w-full">
                 <img
                   src={activePromiseImage}
@@ -50,69 +60,53 @@ export function PromiseWordSection() {
               </RevealMedia>
             </div>
 
-            {/* Companion Scripture Meditation Card */}
-            <div className="flex h-full flex-col justify-between rounded-3xl border border-slate-200/90 bg-[#F5F7FA]/90 p-6 shadow-sm sm:p-8 lg:col-span-7 dark:border-[#E5B52E]/25 dark:bg-[#172B4D]">
-              <div>
-                <div className="inline-flex items-center gap-2 rounded-full bg-[#1D4E89]/10 px-3.5 py-1 font-tamil text-xs font-bold text-[#1D4E89] dark:bg-[#E5B52E]/15 dark:text-[#E5B52E]">
-                  <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>
-                    {featuredPromise
-                      ? lang === 'ta'
-                        ? featuredPromise.referenceTa
-                        : featuredPromise.reference
-                      : t('Isaiah 65:18', 'ஏசாயா 65:18')}
-                  </span>
-                </div>
-
-                <h3 className="mt-4 font-tamil font-display text-2xl font-bold text-[#0B1E47] dark:text-white">
-                  {featuredPromise
-                    ? lang === 'ta'
-                      ? featuredPromise.focusTa
-                      : featuredPromise.focus
-                    : t('Promise of Peace & Joy', 'சமாதானமும் மகிழ்ச்சியும் தரும் வாக்குத்தத்தம்')}
-                </h3>
-
-                <blockquote className="mt-4 rounded-2xl border border-[#E5B52E]/40 bg-white p-5 font-tamil text-base leading-relaxed font-medium text-[#0B1E47] shadow-xs dark:border-[#E5B52E]/25 dark:bg-[#10234F] dark:text-slate-100">
-                  “
-                  {featuredPromise
-                    ? lang === 'ta'
-                      ? featuredPromise.verseTa
-                      : featuredPromise.verse
-                    : t(
-                        'But be glad and rejoice forever in what I create; for behold, I create Jerusalem as a rejoicing, and her people a joy.',
-                        'நான் சிருஷ்டிக்கிறதினாலே நீங்கள் என்றென்றைக்கும் மகிழ்ந்து களிகூருங்கள்; இதோ, எருசலேமைக் களிகூருதலாகவும், அதின் ஜனத்தை மகிழ்ச்சியாகவும் சிருஷ்டிக்கிறேன்.'
-                      )}
-                  ”
-                </blockquote>
-
-                <p className="mt-4 font-tamil text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                  {featuredPromise
-                    ? lang === 'ta'
-                      ? featuredPromise.reflectionTa
-                      : featuredPromise.reflection
-                    : t(
-                        'Join us on the 1st of every month for Promise Word Service (Morning 6:00 AM – 7:30 AM & Evening 6:00 PM – 8:00 PM).',
-                        'ஒவ்வொரு மாதத்தின் முதல் நாளிலும் காலை (6:00 AM – 7:30 AM) மற்றும் மாலை (6:00 PM – 8:00 PM) வாக்குத்தத்த ஆராதனையில் இணையுங்கள்.'
-                      )}
-                </p>
-              </div>
-
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/80 pt-4 dark:border-[#E5B52E]/20">
-                <p className="font-tamil text-xs font-semibold text-[#1D4E89] dark:text-[#E5B52E]">
-                  {t(
-                    '1st of every month · Morning 6:00–7:30 AM · Evening 6:00–8:00 PM',
-                    'மாதம் 1-ம் தேதி · காலை 6:00–7:30 · மாலை 6:00–8:00'
+            {/* RIGHT SIDE – Dynamic Admin-Controlled Featured Announcement / Ministry Update Card */}
+            {hasPublishedFeatured && homeFeaturedContent && (
+              <div className="h-full overflow-hidden rounded-3xl border border-slate-200/90 bg-[#F5F7FA]/90 shadow-sm transition-[border-color,box-shadow] duration-300 hover:border-[#E5B52E] hover:shadow-md lg:col-span-7 dark:border-[#E5B52E]/25 dark:bg-[#172B4D]">
+                <div className="grid h-full grid-cols-1 md:grid-cols-12">
+                  {homeFeaturedContent.imageUrl && (
+                    <div className="flex items-center justify-center bg-white p-4 md:col-span-5 dark:bg-[#10234F]/70">
+                      <img
+                        src={homeFeaturedContent.imageUrl}
+                        alt={
+                          homeFeaturedContent.title.trim() ||
+                          t('Featured Ministry Announcement', 'சிறப்பு ஊழிய அறிவிப்பு')
+                        }
+                        loading="lazy"
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        className="block h-auto max-h-[340px] w-full rounded-2xl object-contain"
+                      />
+                    </div>
                   )}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => navigateTo('ministries')}
-                  className="inline-flex min-h-[40px] items-center justify-center rounded-full border border-[#1D4E89]/30 bg-white px-4 py-2 font-tamil text-xs font-bold text-[#1D4E89] transition-colors hover:bg-[#1D4E89] hover:text-white dark:border-[#E5B52E]/40 dark:bg-[#10234F] dark:text-[#E5B52E] dark:hover:bg-[#E5B52E] dark:hover:text-[#10234F]"
-                >
-                  {t('Explore Ministries', 'ஊழியங்களைக் காண்க')}
-                </button>
+
+                  <div
+                    className={`flex flex-col justify-center p-6 sm:p-8 ${
+                      homeFeaturedContent.imageUrl ? 'md:col-span-7' : 'md:col-span-12'
+                    }`}
+                  >
+                    {homeFeaturedContent.title.trim() && (
+                      <h3 className="font-tamil font-display text-2xl font-bold tracking-tight text-[#0B1E47] sm:text-3xl dark:text-white">
+                        {homeFeaturedContent.title.trim()}
+                      </h3>
+                    )}
+
+                    {homeFeaturedContent.description.trim() && (
+                      <p className="mt-3 whitespace-pre-line font-tamil text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-200">
+                        {homeFeaturedContent.description.trim()}
+                      </p>
+                    )}
+
+                    {homeFeaturedContent.timing.trim() && (
+                      <div className="mt-5 inline-flex w-fit max-w-full items-center gap-2 rounded-full border border-[#1D4E89]/15 bg-white px-4 py-2 font-tamil text-xs font-bold text-[#1D4E89] shadow-xs sm:text-sm dark:border-[#E5B52E]/25 dark:bg-[#10234F] dark:text-[#E5B52E]">
+                        <Clock className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        <span className="break-words">{homeFeaturedContent.timing.trim()}</span>
+                      </div>
+                    )}
+                  </div>
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </Reveal>
       </div>

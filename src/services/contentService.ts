@@ -240,15 +240,24 @@ function mapEventRow(row: EventRow): ManagedEventItem {
   };
 }
 
+function stripRedundantBranchPrefix(raw: string): string {
+  return raw
+    .trim()
+    .replace(/^(hebron\s+church|எபிரோன்\s+(?:சபை|தேவாலயம்))\s*(?:[—–\-:|]+)\s*/i, '')
+    .trim();
+}
+
 function mapBranchRow(row: BranchRow): ManagedBranchItem {
+  const cleanName = stripRedundantBranchPrefix(row.name);
+  const cleanNameTa = stripRedundantBranchPrefix(row.name_ta || row.name);
   return {
     id: row.id,
-    name: row.name,
-    nameTa: row.name_ta || row.name,
+    name: cleanName || row.name,
+    nameTa: cleanNameTa || cleanName || row.name,
     address: row.address || '',
     addressTa: row.address_ta || row.address || '',
-    city: row.city || 'Tamil Nadu',
-    cityTa: row.city_ta || row.city || 'தமிழ்நாடு',
+    city: (row.city || '').trim(),
+    cityTa: (row.city_ta || row.city || '').trim(),
     ...(row.phone ? { phone: row.phone } : {}),
     ...(row.service_timing_placeholder
       ? {
@@ -1123,9 +1132,9 @@ export async function fetchBranches(): Promise<ManagedBranchItem[]> {
 export async function createBranch(input: AddBranchInput): Promise<ManagedBranchItem> {
   await requireVerifiedAdminSession();
 
-  const name = input.name.trim();
+  const name = stripRedundantBranchPrefix(input.name);
   const address = input.address.trim();
-  const city = input.city?.trim() || 'Tamil Nadu';
+  const city = input.city?.trim() || null;
   const phone = input.phone?.trim();
   const timing = input.timing?.trim();
 
@@ -1146,7 +1155,7 @@ export async function createBranch(input: AddBranchInput): Promise<ManagedBranch
     address,
     address_ta: address,
     city,
-    city_ta: city || 'தமிழ்நாடு',
+    city_ta: city,
     phone: phone ? phone.slice(0, 40) : null,
     service_timing_placeholder: timing ? timing.slice(0, 120) : null,
     service_timing_placeholder_ta: timing ? timing.slice(0, 120) : null,
@@ -1175,7 +1184,7 @@ export async function updateBranch(
 
   const patch: TablesUpdate<'branches'> = {};
   if (input.name !== undefined) {
-    const name = input.name.trim();
+    const name = stripRedundantBranchPrefix(input.name);
     if (name.length < 2 || name.length > 140) {
       throw new SupabaseServiceError('Branch name must be between 2 and 140 characters.', {
         status: 400,
@@ -1183,7 +1192,9 @@ export async function updateBranch(
     }
     patch.name = name;
   }
-  if (input.nameTa !== undefined) patch.name_ta = input.nameTa.trim() || null;
+  if (input.nameTa !== undefined) {
+    patch.name_ta = stripRedundantBranchPrefix(input.nameTa) || null;
+  }
   if (input.address !== undefined) {
     const address = input.address.trim();
     if (address.length < 3 || address.length > 250) {

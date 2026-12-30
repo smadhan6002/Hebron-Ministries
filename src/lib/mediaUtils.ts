@@ -61,7 +61,11 @@ export function isValidSafeImageSrc(rawUrl: string): boolean {
   if (!trimmed || trimmed.length > 1000) return false;
   if (/[\u0000-\u001F\s]/.test(trimmed)) return false;
 
-  if (trimmed.startsWith('/assets/') || trimmed.startsWith('/uploads/')) {
+  if (
+    trimmed.startsWith('/assets/') ||
+    trimmed.startsWith('/images/') ||
+    trimmed.startsWith('/uploads/')
+  ) {
     return !trimmed.includes('..') && !trimmed.includes('\\');
   }
 

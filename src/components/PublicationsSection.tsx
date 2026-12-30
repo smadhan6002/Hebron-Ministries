@@ -5,7 +5,6 @@ import {
   Check,
   Copy,
   MessageCircle,
-  Settings2,
   Share2,
   X,
 } from 'lucide-react';
@@ -14,11 +13,14 @@ import { useChurchContent } from '../context/ChurchContentContext';
 import { useLanguage } from '../context/LanguageContext';
 import { BOOKS, MAGAZINE_CONFIG, PASTOR_INFO, type BookItem } from '../data/churchData';
 import { refreshScrollTriggers } from '../lib/gsapConfig';
+import { ADMIN_WHATSAPP_NUMBER, openDirectWhatsApp } from '../lib/whatsappNotification';
 import { GoldRule, Reveal, RevealMedia, StaggerGrid } from './Reveal';
 
 export function PublicationsSection() {
   const { lang, t } = useLanguage();
-  const { siteSettings } = useChurchContent();
+  const { siteSettings, aayuthathariMagazines } = useChurchContent();
+  const primaryMagazine = aayuthathariMagazines[0];
+  const extraMagazines = aayuthathariMagazines.slice(1);
   const [magImageFailed, setMagImageFailed] = useState(false);
   const [bookImgFailed, setBookImgFailed] = useState<Record<string, boolean>>({});
   const [selectedBook, setSelectedBook] = useState<BookItem | null>(null);
@@ -60,29 +62,13 @@ export function PublicationsSection() {
   }, [selectedBook]);
 
   const handleWhatsAppEnquiry = () => {
-    if (hasValidNumber) {
-      const encoded = encodeURIComponent(enquiryText.trim() || MAGAZINE_CONFIG.defaultEnquiryMessage);
-      window.open(`https://wa.me/${sanitizedNumber}?text=${encoded}`, '_blank', 'noopener,noreferrer');
-      setEnquiryNotice(null);
-    } else {
-      setShowConfig(true);
-      setEnquiryNotice(
-        t(
-          'Official WhatsApp number is not yet configured. Enter a test number below or copy your customized enquiry message.',
-          'அதிகாரப்பூர்வ வாட்ஸ்அப் எண் இன்னும் இணைக்கப்படவில்லை. கீழே எண்ணை உள்ளிடவும் அல்லது செய்தியை நகலெடுக்கவும்.'
-        )
-      );
+    const targetNumber = (siteSettings.whatsappNumber || ADMIN_WHATSAPP_NUMBER).replace(/[^\d]/g, '') || ADMIN_WHATSAPP_NUMBER;
+    const message = enquiryText.trim() || MAGAZINE_CONFIG.defaultEnquiryMessage;
+    if (targetNumber === ADMIN_WHATSAPP_NUMBER) {
+      openDirectWhatsApp(message);
+      return;
     }
-  };
-
-  const handleCopyMessage = async () => {
-    try {
-      await navigator.clipboard.writeText(enquiryText.trim() || MAGAZINE_CONFIG.defaultEnquiryMessage);
-      setCopiedMessage(true);
-      setTimeout(() => setCopiedMessage(false), 2400);
-    } catch {
-      setEnquiryNotice('Copy the enquiry message manually from the preview box.');
-    }
+    window.location.assign(`https://wa.me/${targetNumber}?text=${encodeURIComponent(message)}`);
   };
 
   const handleCopyBookLink = async (book: BookItem) => {
@@ -235,10 +221,10 @@ export function PublicationsSection() {
             <div className="grid grid-cols-1 items-stretch lg:grid-cols-12">
               <div className="relative flex items-center justify-center border-b border-[#1D4E89]/10 bg-[#F5F7FA] p-6 sm:p-8 lg:col-span-5 lg:border-r lg:border-b-0 dark:border-[#E5B52E]/20 dark:bg-[#0C1B3D]">
                 <RevealMedia parallax className="w-full max-w-[300px] overflow-hidden rounded-2xl border-2 border-[#E5B52E]/60 bg-[#10234F] p-1 shadow-xl sm:max-w-[320px]">
-                  {!magImageFailed ? (
+                  {primaryMagazine && !magImageFailed ? (
                     <img
-                      src={siteSettings.magazineCoverImage || MAGAZINE_CONFIG.image}
-                      alt="Aayuthathari – Hebron Castle Church Monthly Magazine Vol. 01 Issue 01"
+                      src={primaryMagazine.imageUrl}
+                      alt={primaryMagazine.title || 'Aayuthathari – Hebron Castle Church Monthly Magazine'}
                       loading="lazy"
                       referrerPolicy="no-referrer"
                       onError={() => setMagImageFailed(true)}
@@ -279,113 +265,38 @@ export function PublicationsSection() {
                     <MessageCircle className="h-4 w-4" aria-hidden="true" />
                     <span>{t('Enquire on WhatsApp', 'வாட்ஸ்அப்பில் விசாரிக்க')}</span>
                   </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setShowConfig((prev) => !prev)}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#1D4E89]/20 bg-white px-4 py-2.5 font-tamil text-xs font-semibold text-[#10234F] transition-colors duration-200 hover:border-[#1D4E89] hover:text-[#1D4E89] dark:border-[#E5B52E]/30 dark:bg-[#10234F] dark:text-slate-200"
-                  >
-                    <Settings2 className="h-4 w-4 text-[#1D4E89] dark:text-[#E5B52E]" aria-hidden="true" />
-                    <span>
-                      {showConfig
-                        ? t('Hide Enquiry Options', 'விருப்பங்களை மறைக்க')
-                        : t('Customize & Configure', 'தனிப்பயனாக்க')}
-                    </span>
-                  </button>
                 </div>
-
-                {enquiryNotice && (
-                  <p className="mt-4 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 font-tamil text-xs font-medium text-amber-800 dark:border-amber-900/50 dark:bg-amber-950/50 dark:text-amber-200">
-                    {enquiryNotice}
-                  </p>
-                )}
-
-                {(showConfig || !hasValidNumber) && (
-                  <div className="mt-6 rounded-2xl border border-[#1D4E89]/15 bg-[#F5F7FA] p-5 dark:border-[#E5B52E]/25 dark:bg-[#10234F]">
-                    <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-                      <p className="font-tamil text-xs font-semibold tracking-wider text-[#10234F] uppercase dark:text-white">
-                        {t('Editable WhatsApp Enquiry Configuration', 'வாட்ஸ்அப் விசாரணை அமைப்பு')}
-                      </p>
-                      <span className="font-tamil text-xs text-slate-500 dark:text-slate-300">
-                        {hasValidNumber
-                          ? t('WhatsApp number active', 'வாட்ஸ்அப் எண் செயலில் உள்ளது')
-                          : t('Enter WhatsApp number below', 'கீழே வாட்ஸ்அப் எண்ணை உள்ளிடவும்')}
-                      </span>
-                    </div>
-
-                    <p className="mt-1.5 font-tamil text-xs text-slate-500 dark:text-slate-300">
-                      {lang === 'ta'
-                        ? MAGAZINE_CONFIG.placeholderNoteTa
-                        : MAGAZINE_CONFIG.placeholderNote}
-                    </p>
-
-                    <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                      <div>
-                        <label
-                          htmlFor="magazine-whatsapp-number"
-                          className="block font-tamil text-xs font-medium text-slate-700 dark:text-slate-200"
-                        >
-                          {t(
-                            'WhatsApp Number (e.g. 919962000469)',
-                            'வாட்ஸ்அப் எண் (உதா. 919962000469)'
-                          )}
-                        </label>
-                        <input
-                          id="magazine-whatsapp-number"
-                          type="tel"
-                          value={customWhatsapp}
-                          onChange={(e) => {
-                            setCustomWhatsapp(e.target.value);
-                            setEnquiryNotice(null);
-                          }}
-                          placeholder={t(
-                            'Pending official magazine WhatsApp number',
-                            'அதிகாரப்பூர்வ எண் விரைவில்'
-                          )}
-                          className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-[#10234F] transition-colors placeholder:text-slate-400 focus:border-[#1D4E89] focus:outline-none dark:border-[#E5B52E]/30 dark:bg-[#172B4D] dark:text-white"
-                        />
-                      </div>
-
-                      <div>
-                        <label
-                          htmlFor="magazine-enquiry-message"
-                          className="block font-tamil text-xs font-medium text-slate-700 dark:text-slate-200"
-                        >
-                          {t('Customize Your Enquiry Message', 'விசாரணை செய்தியைத் திருத்தவும்')}
-                        </label>
-                        <div className="mt-1.5 flex items-center gap-2">
-                          <input
-                            id="magazine-enquiry-message"
-                            type="text"
-                            value={enquiryText}
-                            onChange={(e) => setEnquiryText(e.target.value)}
-                            className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs text-[#10234F] focus:border-[#1D4E89] focus:outline-none dark:border-[#E5B52E]/30 dark:bg-[#172B4D] dark:text-white"
-                          />
-                          <button
-                            type="button"
-                            onClick={handleCopyMessage}
-                            className="inline-flex min-h-[34px] shrink-0 items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1.5 font-tamil text-xs font-semibold text-[#10234F] transition-colors hover:border-[#1D4E89] hover:text-[#1D4E89] dark:border-[#E5B52E]/30 dark:bg-[#172B4D] dark:text-slate-200"
-                          >
-                            {copiedMessage ? (
-                              <>
-                                <Check className="h-3.5 w-3.5 text-[#1D4E89] dark:text-[#E5B52E]" aria-hidden="true" />
-                                <span>{t('Copied', 'நகல்')}</span>
-                              </>
-                            ) : (
-                              <>
-                                <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                                <span>{t('Copy', 'நகலெடு')}</span>
-                              </>
-                            )}
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                )}
               </div>
             </div>
           </div>
+
+          {extraMagazines.length > 0 && (
+            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {extraMagazines.map((mag) => (
+                <article
+                  key={mag.id}
+                  className="flex flex-col overflow-hidden rounded-2xl border border-[#E5B52E]/30 bg-white p-4 shadow-sm transition-shadow hover:shadow-md dark:bg-[#172B4D]"
+                >
+                  <div className="flex h-64 items-center justify-center overflow-hidden rounded-xl bg-[#F5F7FA] p-2 dark:bg-[#0C1B3D]">
+                    <img
+                      src={mag.imageUrl}
+                      alt={mag.title}
+                      loading="lazy"
+                      className="h-full w-full rounded-lg object-contain"
+                    />
+                  </div>
+                  <h4 className="mt-3 font-tamil font-display text-base font-bold text-[#10234F] dark:text-white">
+                    {mag.title}
+                  </h4>
+                  {mag.description && (
+                    <p className="mt-1 font-tamil text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                      {mag.description}
+                    </p>
+                  )}
+                </article>
+              ))}
+            </div>
+          )}
         </Reveal>
       </div>
 

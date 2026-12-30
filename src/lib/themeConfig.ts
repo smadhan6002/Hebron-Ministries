@@ -318,13 +318,19 @@ export function applyThemeCssVariables(
   element.style.setProperty('--hebron-primary', colors.primary);
   element.style.setProperty('--hebron-secondary', colors.secondary);
   element.style.setProperty('--hebron-accent', colors.accent);
+  element.style.setProperty('--hebron-accent-text', getContrastingTextColor(colors.accent));
   element.style.setProperty('--hebron-page-bg', colors.pageBg);
   element.style.setProperty('--hebron-section-bg', colors.sectionBg);
   element.style.setProperty('--hebron-text-main', colors.textMain);
   element.style.setProperty('--hebron-button-text', colors.buttonText);
   element.style.setProperty('--hebron-nav-bg', colors.navBg);
+  element.style.setProperty('--hebron-nav-text', getContrastingTextColor(colors.navBg));
   element.style.setProperty('--hebron-footer-bg', colors.footerBg);
-  element.dataset.customTheme = isOriginalThemeConfig(config) ? 'default' : 'active';
+  element.style.setProperty('--hebron-footer-text', getContrastingTextColor(colors.footerBg));
+  // Single source of truth: EVERY published theme (including Original Blue & Gold)
+  // drives the site through CSS variables so no hardcoded colour can ever leak through.
+  element.dataset.customTheme = 'active';
+  element.dataset.themePreset = config.presetId;
 }
 
 export function getContrastingTextColor(hex: string): '#10234F' | '#FFFFFF' {

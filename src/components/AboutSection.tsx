@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { ArrowRight, MapPin, Phone, UserRound } from 'lucide-react';
+import { MapPin, Phone, UserRound } from 'lucide-react';
 import { useChurchContent } from '../context/ChurchContentContext';
 import { useLanguage } from '../context/LanguageContext';
-import { useNavigation } from '../context/NavigationContext';
 import { HEBRON_MINISTRIES_INFO, PASTOR_INFO } from '../data/churchData';
+import { BranchesSection } from './BranchesSection';
 import { GoldRule, Reveal, RevealMedia } from './Reveal';
 
 const LEADERSHIP_ROLES: Array<{ titleEn: string; titleTa: string; bodyEn: string; bodyTa: string }> = [
@@ -109,7 +109,6 @@ const STRATEGIC_GOALS: Array<{ titleEn: string; titleTa: string; bodyEn: string;
 
 export function AboutSection() {
   const { lang, t } = useLanguage();
-  const { navigateTo } = useNavigation();
   const { siteSettings } = useChurchContent();
   const [portraitFailed, setPortraitFailed] = useState(false);
   const [ministryImgFailed, setMinistryImgFailed] = useState(false);
@@ -126,25 +125,14 @@ export function AboutSection() {
     >
       <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
         <Reveal>
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div className="max-w-2xl">
-              <p className="font-tamil text-xs font-semibold tracking-[0.18em] text-[#1D4E89] uppercase dark:text-[#E5B52E]">
-                {t('Leadership & Calling', 'தலைமைத்துவம் & தேவ அழைப்பு')}
-              </p>
-              <h1 className="mt-2 font-tamil font-display text-3xl font-bold tracking-tight text-[#0B1E47] [text-wrap:balance] sm:text-4xl dark:text-white">
-                {t('Get to Know Us', 'எங்களைப் பற்றி அறிந்து கொள்ளுங்கள்')}
-              </h1>
-              <GoldRule className="mt-4" />
-            </div>
-
-            <button
-              type="button"
-              onClick={() => navigateTo('branches')}
-              className="inline-flex min-h-[42px] shrink-0 items-center gap-2 self-start rounded-full border border-[#1D4E89]/30 bg-white px-5 py-2 font-tamil text-xs font-bold text-[#1D4E89] shadow-xs transition-colors hover:bg-[#1D4E89] hover:text-white sm:self-auto dark:border-[#E5B52E]/40 dark:bg-[#172B4D] dark:text-[#E5B52E] dark:hover:bg-[#E5B52E] dark:hover:text-[#10234F]"
-            >
-              <span>{t('Explore Branch Churches', 'கிளைத் திருச்சபைகளைக் காண்க')}</span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </button>
+          <div className="max-w-2xl">
+            <p className="font-tamil text-xs font-semibold tracking-[0.18em] text-[#1D4E89] uppercase dark:text-[#E5B52E]">
+              {t('Leadership & Calling', 'தலைமைத்துவம் & தேவ அழைப்பு')}
+            </p>
+            <h1 className="mt-2 font-tamil font-display text-3xl font-bold tracking-tight text-[#0B1E47] [text-wrap:balance] sm:text-4xl dark:text-white">
+              {t('Get to Know Us', 'எங்களைப் பற்றி அறிந்து கொள்ளுங்கள்')}
+            </h1>
+            <GoldRule className="mt-4" />
           </div>
         </Reveal>
 
@@ -456,6 +444,9 @@ export function AboutSection() {
             </div>
           </div>
         </Reveal>
+
+        {/* Subsection: Our Branch Churches (relocated inside About Us) */}
+        <BranchesSection embedded />
       </div>
     </section>
   );

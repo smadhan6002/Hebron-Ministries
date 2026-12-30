@@ -17,6 +17,12 @@ import { useChurchContent } from '../context/ChurchContentContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useNavigation } from '../context/NavigationContext';
 import { CHURCH_INFO } from '../data/churchData';
+import {
+  createSubmissionRef,
+  formatOfferingWhatsApp,
+  formatSubmissionTimestamp,
+  openDirectWhatsApp,
+} from '../lib/whatsappNotification';
 import { GoldRule, Reveal } from './Reveal';
 
 const OFFERING_BANNER_SRC = '/images/hebron-offering-banner.jpg';
@@ -108,6 +114,7 @@ export function OfferingSection() {
   const [recordAmount, setRecordAmount] = useState('');
   const [recordMethod, setRecordMethod] = useState<OfferingMethodChoice>('UPI QR');
   const [recordReference, setRecordReference] = useState('');
+  const [offeringWaSending, setOfferingWaSending] = useState(false);
 
   const timerRef = useRef<number | null>(null);
 
@@ -867,6 +874,38 @@ export function OfferingSection() {
                 </div>
 
                 <div className="mt-5 flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    disabled={offeringWaSending}
+                    onClick={() => {
+                      if (offeringWaSending) return;
+                      setOfferingWaSending(true);
+                      try {
+                        const refId = createSubmissionRef('OFF');
+                        const submittedAt = formatSubmissionTimestamp();
+                        const message = formatOfferingWhatsApp({
+                          referenceId: refId,
+                          donorName: recordName,
+                          mobile: recordMobile,
+                          amount: recordAmount,
+                          paymentMethod: recordMethod,
+                          transactionRef: recordReference,
+                          submittedAt,
+                        });
+                        openDirectWhatsApp(message);
+                      } finally {
+                        setOfferingWaSending(false);
+                      }
+                    }}
+                    className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-emerald-600 px-5 py-2 font-tamil text-xs font-bold text-white transition-colors hover:bg-emerald-700 disabled:opacity-60"
+                  >
+                    <span>
+                      {offeringWaSending
+                        ? t('Opening WhatsApp...', 'வாட்ஸ்அப் திறக்கிறது...')
+                        : t('Submit & Open WhatsApp', 'சமர்ப்பித்து வாட்ஸ்அப்பில் அனுப்பு')}
+                    </span>
+                  </button>
+
                   <button
                     type="button"
                     onClick={handleCopyRecordSummary}
