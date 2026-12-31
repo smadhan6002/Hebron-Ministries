@@ -58,6 +58,10 @@ import {
   MembershipApplicationsAdminPanel,
   PrayerRequestsAdminPanel,
 } from './admin/AdminSubmissionsPanels';
+import {
+  MagazineOrdersAdminPanel,
+  OfferingsAdminPanel,
+} from './admin/AdminOfferingsAndOrdersPanels';
 import { AdminFellowshipChurchesPanel } from './admin/AdminFellowshipChurchesPanel';
 import { AdminHomeFeaturedContentPanel } from './admin/AdminHomeFeaturedContentPanel';
 import { AdminMagazinePanel } from './admin/AdminMagazinePanel';
@@ -71,6 +75,8 @@ type AdminTab =
   | 'all'
   | 'prayer-requests'
   | 'memberships'
+  | 'offerings'
+  | 'magazine-orders'
   | 'promises'
   | 'home-featured'
   | 'photos'
@@ -1598,6 +1604,10 @@ export function AdminPage() {
     activeTab === 'all' || activeTab === 'prayer-requests';
   const showMembershipsBlock =
     activeTab === 'all' || activeTab === 'memberships';
+  const showOfferingsBlock =
+    activeTab === 'all' || activeTab === 'offerings';
+  const showMagazineOrdersBlock =
+    activeTab === 'all' || activeTab === 'magazine-orders';
   const showPromisesBlock = activeTab === 'all' || activeTab === 'promises';
   const showHomeFeaturedBlock = activeTab === 'all' || activeTab === 'home-featured';
   const showPhotosBlock = activeTab === 'all' || activeTab === 'photos';
@@ -1652,6 +1662,8 @@ export function AdminPage() {
                     id: 'memberships',
                     label: `${t('Memberships', 'அங்கத்துவம்')} (${membershipApplications.length})`,
                   },
+                  { id: 'offerings', label: t('Offerings', 'காணிக்கைகள்') },
+                  { id: 'magazine-orders', label: t('Magazine Orders', 'இதழ் ஆர்டர்கள்') },
                   { id: 'promises', label: t('1. Promise Word', '1. வாக்குத்தத்தம்') },
                   { id: 'home-featured', label: t('Home Page Featured Content', 'முகப்பு சிறப்பு அறிவிப்பு') },
                   { id: 'photos', label: t('2. Photos', '2. புகைப்படம்') },
@@ -1841,6 +1853,12 @@ export function AdminPage() {
             }}
           />
         )}
+
+        {/* OFFERING SUBMISSIONS */}
+        {showOfferingsBlock && <OfferingsAdminPanel />}
+
+        {/* MAGAZINE ORDERS */}
+        {showMagazineOrdersBlock && <MagazineOrdersAdminPanel />}
 
         {/* 0. DAILY PROMISE ARCHIVE CRUD (Add, Edit & Delete Admin-Managed Quotes & Images) */}
         {showPromisesBlock && (

@@ -13,12 +13,6 @@ import { useLanguage } from '../context/LanguageContext';
 import { useNavigation } from '../context/NavigationContext';
 import { refreshScrollTriggers } from '../lib/gsapConfig';
 import { submitMembershipApplication } from '../services/formsService';
-import {
-  createSubmissionRef,
-  formatMembershipWhatsApp,
-  formatSubmissionTimestamp,
-  openDirectWhatsApp,
-} from '../lib/whatsappNotification';
 import { GoldRule, Reveal, RevealMedia, StaggerGrid } from './Reveal';
 
 type YesNoValue = '' | 'Yes' | 'No';
@@ -207,30 +201,10 @@ export function MembershipAndBranchesSection({
         baptism: form.baptism,
       });
 
-      const refId = createSubmissionRef('MEM');
-      const submittedAt = formatSubmissionTimestamp();
-      const waMessage = formatMembershipWhatsApp({
-        referenceId: refId,
-        fullName: form.name,
-        date: form.date,
-        age: form.age,
-        gender: form.gender,
-        familyMembers: form.familyMembers,
-        mobile: form.mobileNumber,
-        whatsapp: form.whatsappNumber,
-        address: form.address,
-        maritalStatus: form.maritalStatus,
-        acceptedChrist: form.acceptedChrist,
-        homeVisit: form.homeVisit,
-        seasonalGreetings: form.seasonalGreetings,
-        baptism: form.baptism,
-        submittedAt,
-      });
-
-      // Clear personal details only after confirmed Supabase insert, then redirect directly to WhatsApp.
+      // Clear personal details only after confirmed Supabase insert.
+      // No WhatsApp redirect — saved directly to Admin Dashboard → Memberships Inbox.
       setForm(createInitialFormState());
       setSubmitted(true);
-      openDirectWhatsApp(waMessage);
     } catch (err) {
       setSubmitError(
         err instanceof Error && err.message.trim()

@@ -140,25 +140,27 @@ export const CHURCH_INFO = {
     name: 'Hebron Ministries',
     nameTa: 'எபிரோன் ஊழியங்கள்',
     lines: [
-      'No:53, Near Loyala College Church Main Road,',
-      '2nd St, Pushpa Nagar,',
+      'Peter Mansion,',
+      'No. 17, Pushpa Nagar Main Road,',
       'Nungambakkam,',
-      'Chennai, Tamil Nadu 600034',
+      'Chennai – 600034,',
+      'Tamil Nadu.',
     ],
     linesTa: [
-      'எண்: 53, லயோலா கல்லூரி சர்ச் மெயின் ரோடு அருகில்,',
-      '2வது தெரு, புஷ்பா நகர்,',
+      'பீட்டர் மேன்ஷன்,',
+      'எண் 17, புஷ்பா நகர் மெயின் ரோடு,',
       'நுங்கம்பாக்கம்,',
-      'சென்னை, தமிழ்நாடு 600034',
+      'சென்னை – 600034,',
+      'தமிழ்நாடு.',
     ],
     fullSingleLine:
-      'No:53, Near Loyala College Church Main Road, 2nd St, Pushpa Nagar, Nungambakkam, Chennai, Tamil Nadu 600034',
+      'Peter Mansion, No. 17, Pushpa Nagar Main Road, Nungambakkam, Chennai – 600034, Tamil Nadu.',
     phoneDisplay: '+91 99620 00469',
     phoneHref: 'tel:+919962000469',
     emailPlaceholder: 'Phone enquiries open (+91 99620 00469) · Official email coming soon',
     emailPlaceholderTa: 'தொலைபேசி தொடர்புக்கு (+91 99620 00469) · மின்னஞ்சல் விரைவில்',
     mapsQueryUrl:
-      'https://www.google.com/maps/search/?api=1&query=No%3A53%2C+Near+Loyala+College+Church+Main+Road%2C+2nd+St%2C+Pushpa+Nagar%2C+Nungambakkam%2C+Chennai%2C+Tamil+Nadu+600034',
+      'https://www.google.com/maps/search/?api=1&query=Peter+Mansion+No.+17+Pushpa+Nagar+Main+Road+Nungambakkam+Chennai+600034',
   },
 };
 

@@ -23,6 +23,7 @@ import {
   formatSubmissionTimestamp,
   openDirectWhatsApp,
 } from '../lib/whatsappNotification';
+import { submitOfferingSubmission } from '../services/ordersAndOfferingsService';
 import { GoldRule, Reveal } from './Reveal';
 
 const OFFERING_BANNER_SRC = '/images/hebron-offering-banner.jpg';
@@ -115,6 +116,8 @@ export function OfferingSection() {
   const [recordMethod, setRecordMethod] = useState<OfferingMethodChoice>('UPI QR');
   const [recordReference, setRecordReference] = useState('');
   const [offeringWaSending, setOfferingWaSending] = useState(false);
+  const [offeringError, setOfferingError] = useState('');
+  const [offeringSavedNotice, setOfferingSavedNotice] = useState('');
 
   const timerRef = useRef<number | null>(null);
 
@@ -877,10 +880,32 @@ export function OfferingSection() {
                   <button
                     type="button"
                     disabled={offeringWaSending}
-                    onClick={() => {
+                    onClick={async () => {
                       if (offeringWaSending) return;
+                      setOfferingError('');
+                      setOfferingSavedNotice('');
+                      if (!recordName.trim()) {
+                        setOfferingError(t('Please enter your name.', 'உங்கள் பெயரை உள்ளிடவும்.'));
+                        return;
+                      }
+                      if (recordMobile.replace(/\D/g, '').length < 7) {
+                        setOfferingError(t('Please enter a valid mobile number.', 'சரியான கைபேசி எண்ணை உள்ளிடவும்.'));
+                        return;
+                      }
                       setOfferingWaSending(true);
                       try {
+                        const parsedAmount = recordAmount.trim() ? Number(recordAmount.trim()) : null;
+                        await submitOfferingSubmission({
+                          donorName: recordName,
+                          mobileNumber: recordMobile,
+                          amount: parsedAmount !== null && Number.isFinite(parsedAmount) ? parsedAmount : null,
+                          paymentMethod: recordMethod,
+                          transactionReference: recordReference,
+                          purpose: 'Tithe & Offering',
+                        });
+                        setOfferingSavedNotice(
+                          t('Offering details saved. Opening WhatsApp...', 'காணிக்கை விவரம் சேமிக்கப்பட்டது. வாட்ஸ்அப் திறக்கிறது...')
+                        );
                         const refId = createSubmissionRef('OFF');
                         const submittedAt = formatSubmissionTimestamp();
                         const message = formatOfferingWhatsApp({
@@ -893,6 +918,12 @@ export function OfferingSection() {
                           submittedAt,
                         });
                         openDirectWhatsApp(message);
+                      } catch (err) {
+                        setOfferingError(
+                          err instanceof Error
+                            ? err.message
+                            : t('Could not save offering details. Please try again.', 'காணிக்கை விவரங்களைச் சேமிக்க முடியவில்லை.')
+                        );
                       } finally {
                         setOfferingWaSending(false);
                       }
@@ -901,7 +932,7 @@ export function OfferingSection() {
                   >
                     <span>
                       {offeringWaSending
-                        ? t('Opening WhatsApp...', 'வாட்ஸ்அப் திறக்கிறது...')
+                        ? t('Saving & Opening WhatsApp...', 'சேமிக்கிறது...')
                         : t('Submit & Open WhatsApp', 'சமர்ப்பித்து வாட்ஸ்அப்பில் அனுப்பு')}
                     </span>
                   </button>
@@ -943,6 +974,16 @@ export function OfferingSection() {
                     {t('View Church Contact Details', 'திருச்சபை தொடர்பு விவரங்கள்')}
                   </a>
                 </div>
+                {offeringError && (
+                  <p role="alert" className="mt-3 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 font-tamil text-xs font-medium text-rose-700">
+                    {offeringError}
+                  </p>
+                )}
+                {offeringSavedNotice && (
+                  <p role="status" className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 font-tamil text-xs font-medium text-emerald-800">
+                    {offeringSavedNotice}
+                  </p>
+                )}
               </div>
             )}
           </div>

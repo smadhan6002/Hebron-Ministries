@@ -115,8 +115,18 @@ export function AboutSection() {
 
   const ministryLines =
     lang === 'ta'
-      ? HEBRON_MINISTRIES_INFO.address.linesTa
-      : HEBRON_MINISTRIES_INFO.address.lines;
+      ? [
+          'எண்: 53, லயோலா கல்லூரி சர்ச் மெயின் ரோடு அருகில்,',
+          '2வது தெரு, புஷ்பா நகர்,',
+          'நுங்கம்பாக்கம்,',
+          'சென்னை, தமிழ்நாடு 600034',
+        ]
+      : [
+          'No:53, Near Loyala College Church Main Road,',
+          '2nd St, Pushpa Nagar,',
+          'Nungambakkam,',
+          'Chennai, Tamil Nadu 600034',
+        ];
 
   return (
     <section

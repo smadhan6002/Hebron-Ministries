@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import {
   CheckCircle2,
+  Download,
   Eye,
   HeartHandshake,
   Phone,
@@ -10,6 +11,10 @@ import {
   Users,
   X,
 } from 'lucide-react';
+import {
+  exportMembershipsToExcel,
+  exportPrayerRequestsToExcel,
+} from '../../lib/excelExport';
 import { useLanguage } from '../../context/LanguageContext';
 import {
   MEMBERSHIP_APPLICATION_STATUSES,
@@ -231,6 +236,18 @@ export function PrayerRequestsAdminPanel({
               </option>
             ))}
           </select>
+
+          <button
+            type="button"
+            onClick={() => {
+              const res = exportPrayerRequestsToExcel(requests);
+              setActionSuccess(`Exported ${res.rowCount} Prayer Requests to ${res.filename}.`);
+            }}
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-emerald-600 px-3.5 py-1.5 font-tamil text-xs font-bold text-white transition-colors hover:bg-emerald-700"
+          >
+            <Download className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Export Prayer Requests – Excel</span>
+          </button>
 
           <button
             type="button"
@@ -709,6 +726,18 @@ export function MembershipApplicationsAdminPanel({
             <option value="home_visit">{t('Requests Home Visit', 'இல்ல சந்திப்பு வேண்டும்')}</option>
             <option value="unbaptized">{t('Needs Baptism Follow-up', 'ஞானஸ்நானம் பெறாதவர்')}</option>
           </select>
+
+          <button
+            type="button"
+            onClick={() => {
+              const res = exportMembershipsToExcel(applications);
+              setActionSuccess(`Exported ${res.rowCount} Memberships to ${res.filename}.`);
+            }}
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-emerald-600 px-3.5 py-1.5 font-tamil text-xs font-bold text-white transition-colors hover:bg-emerald-700"
+          >
+            <Download className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Export Memberships – Excel</span>
+          </button>
 
           <button
             type="button"

@@ -56,7 +56,7 @@ export function ContactSection() {
           phoneHref: churchPhoneHref,
           mapsUrl: CHURCH_INFO.address.mapsQueryUrl,
           embedUrl:
-            'https://maps.google.com/maps?q=No:53,+Near+Loyala+College+Church+Main+Road,+2nd+St,+Pushpa+Nagar,+Nungambakkam,+Chennai,+Tamil+Nadu+600034&t=&z=16&ie=UTF8&iwloc=&output=embed',
+            'https://maps.google.com/maps?q=Peter+Mansion,+No.+17,+Pushpa+Nagar+Main+Road,+Nungambakkam,+Chennai+600034&t=&z=16&ie=UTF8&iwloc=&output=embed',
         }
       : {
           title:

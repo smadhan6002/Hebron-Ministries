@@ -5,12 +5,6 @@ import { useLanguage } from '../context/LanguageContext';
 import { SANCTUARY_VISUALS } from '../data/churchData';
 import { refreshScrollTriggers } from '../lib/gsapConfig';
 import { submitPrayerRequest } from '../services/formsService';
-import {
-  createSubmissionRef,
-  formatPrayerRequestWhatsApp,
-  formatSubmissionTimestamp,
-  openDirectWhatsApp,
-} from '../lib/whatsappNotification';
 import { Reveal } from './Reveal';
 
 type PrayerLanguage = 'en' | 'ta';
@@ -186,24 +180,13 @@ export function PrayerRequestSection({ inMinistries = false }: PrayerRequestSect
         language,
       });
 
-      const refId = createSubmissionRef('PRY');
-      const submittedAt = formatSubmissionTimestamp();
-      const waMessage = formatPrayerRequestWhatsApp({
-        referenceId: refId,
-        name,
-        mobile: contactNumber,
-        requestText: prayerRequest,
-        consentToContact: wantContact,
-        submittedAt,
-      });
-
-      // Clear submitted personal fields only after confirmed Supabase insert, then redirect directly to WhatsApp.
+      // Clear submitted personal fields only after confirmed Supabase insert.
+      // No WhatsApp redirect — saved directly to Admin Dashboard → Prayer Requests Inbox.
       setName('');
       setContactNumber('');
       setPrayerRequest('');
       setWantContact(false);
       setSubmitted(true);
-      openDirectWhatsApp(waMessage);
     } catch (err) {
       setSubmitError(
         err instanceof Error && err.message.trim()

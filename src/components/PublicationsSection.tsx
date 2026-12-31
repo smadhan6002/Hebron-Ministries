@@ -14,6 +14,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { BOOKS, MAGAZINE_CONFIG, PASTOR_INFO, type BookItem } from '../data/churchData';
 import { refreshScrollTriggers } from '../lib/gsapConfig';
 import { ADMIN_WHATSAPP_NUMBER, openDirectWhatsApp } from '../lib/whatsappNotification';
+import { submitMagazineOrder } from '../services/ordersAndOfferingsService';
 import { GoldRule, Reveal, RevealMedia, StaggerGrid } from './Reveal';
 
 export function PublicationsSection() {
@@ -25,6 +26,14 @@ export function PublicationsSection() {
   const [bookImgFailed, setBookImgFailed] = useState<Record<string, boolean>>({});
   const [selectedBook, setSelectedBook] = useState<BookItem | null>(null);
   const [copiedBookLink, setCopiedBookLink] = useState(false);
+
+  // Magazine Order form state (direct Supabase save — NO WhatsApp redirect)
+  const [orderName, setOrderName] = useState('');
+  const [orderMobile, setOrderMobile] = useState('');
+  const [orderCopies, setOrderCopies] = useState('1');
+  const [orderSubmitting, setOrderSubmitting] = useState(false);
+  const [orderError, setOrderError] = useState('');
+  const [orderSuccess, setOrderSuccess] = useState(false);
 
   const [customWhatsapp, setCustomWhatsapp] = useState(
     () => siteSettings.whatsappNumber || MAGAZINE_CONFIG.whatsappNumber
@@ -265,6 +274,141 @@ export function PublicationsSection() {
                     <MessageCircle className="h-4 w-4" aria-hidden="true" />
                     <span>{t('Enquire on WhatsApp', 'வாட்ஸ்அப்பில் விசாரிக்க')}</span>
                   </button>
+                </div>
+
+                {/* New Magazine Order Form (Direct Supabase Save — NO WhatsApp Redirect) */}
+                <div className="mt-8 rounded-2xl border border-[#1D4E89]/15 bg-[#F5F7FA] p-5 sm:p-6 dark:border-[#E5B52E]/25 dark:bg-[#10234F]">
+                  <h4 className="font-tamil font-display text-lg font-bold text-[#10234F] dark:text-white">
+                    {t('Order Aayuthathari Magazine', 'ஆயுததாரி இதழ் ஆர்டர் செய்க')}
+                  </h4>
+                  <p className="mt-1 font-tamil text-xs text-slate-600 dark:text-slate-300">
+                    {t(
+                      'Submit your copy request below. Our church office will follow up with you.',
+                      'கீழே உங்கள் விவரங்களைப் பதிவு செய்யவும். திருச்சபை அலுவலகம் உங்களைத் தொடர்பு கொள்ளும்.'
+                    )}
+                  </p>
+
+                  {orderSuccess ? (
+                    <div role="status" className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4 font-tamil text-sm text-emerald-900 dark:border-emerald-500/30 dark:bg-emerald-950/40 dark:text-emerald-200">
+                      <p className="font-bold">
+                        {t(
+                          'Your magazine order has been submitted successfully! Thank you.',
+                          'உங்கள் இதழ் ஆர்டர் வெற்றிகரமாகப் பதிவு செய்யப்பட்டது! நன்றி.'
+                        )}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => setOrderSuccess(false)}
+                        className="mt-3 inline-flex min-h-[38px] items-center rounded-full border border-emerald-300 bg-white px-4 py-1.5 font-tamil text-xs font-semibold text-emerald-800 hover:bg-emerald-50"
+                      >
+                        {t('Place Another Order', 'மற்றொரு ஆர்டர் செய்க')}
+                      </button>
+                    </div>
+                  ) : (
+                    <form
+                      noValidate
+                      onSubmit={async (e) => {
+                        e.preventDefault();
+                        if (orderSubmitting) return;
+                        setOrderError('');
+                        if (!orderName.trim()) {
+                          setOrderError(t('Please enter your name.', 'உங்கள் பெயரை உள்ளிடவும்.'));
+                          return;
+                        }
+                        if (orderMobile.replace(/\D/g, '').length < 7) {
+                          setOrderError(t('Please enter a valid mobile number.', 'சரியான கைபேசி எண்ணை உள்ளிடவும்.'));
+                          return;
+                        }
+                        const copiesNum = Number(orderCopies);
+                        if (!Number.isInteger(copiesNum) || copiesNum < 1) {
+                          setOrderError(
+                            t('Number of copies must be a positive whole number.', 'இதழ் எண்ணிக்கை 1 அல்லது அதற்கு மேல் முழு எண்ணாக இருக்க வேண்டும்.')
+                          );
+                          return;
+                        }
+                        setOrderSubmitting(true);
+                        try {
+                          await submitMagazineOrder({
+                            customerName: orderName,
+                            mobileNumber: orderMobile,
+                            copies: copiesNum,
+                          });
+                          setOrderName('');
+                          setOrderMobile('');
+                          setOrderCopies('1');
+                          setOrderSuccess(true);
+                        } catch (err) {
+                          setOrderError(
+                            err instanceof Error
+                              ? err.message
+                              : t('Could not submit order. Please try again.', 'ஆர்டரைச் சமர்ப்பிக்க முடியவில்லை.')
+                          );
+                        } finally {
+                          setOrderSubmitting(false);
+                        }
+                      }}
+                      className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-3"
+                    >
+                      <div>
+                        <label htmlFor="mag-order-name" className="block font-tamil text-xs font-semibold text-slate-700 dark:text-slate-200">
+                          {t('Customer Name *', 'பெயர் *')}
+                        </label>
+                        <input
+                          id="mag-order-name"
+                          type="text"
+                          value={orderName}
+                          onChange={(e) => setOrderName(e.target.value)}
+                          placeholder={t('Your full name', 'உங்கள் முழுப் பெயர்')}
+                          className="mt-1 w-full min-h-[42px] rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-[#10234F] focus:border-[#1D4E89] focus:outline-none dark:border-[#E5B52E]/30 dark:bg-[#172B4D] dark:text-white"
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="mag-order-mobile" className="block font-tamil text-xs font-semibold text-slate-700 dark:text-slate-200">
+                          {t('Mobile Number *', 'கைபேசி எண் *')}
+                        </label>
+                        <input
+                          id="mag-order-mobile"
+                          type="tel"
+                          value={orderMobile}
+                          onChange={(e) => setOrderMobile(e.target.value)}
+                          placeholder="+91 ..."
+                          className="mt-1 w-full min-h-[42px] rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-[#10234F] focus:border-[#1D4E89] focus:outline-none dark:border-[#E5B52E]/30 dark:bg-[#172B4D] dark:text-white"
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="mag-order-copies" className="block font-tamil text-xs font-semibold text-slate-700 dark:text-slate-200">
+                          {t('Number of Copies *', 'எண்ணிக்கை *')}
+                        </label>
+                        <input
+                          id="mag-order-copies"
+                          type="number"
+                          min={1}
+                          step={1}
+                          value={orderCopies}
+                          onChange={(e) => setOrderCopies(e.target.value)}
+                          className="mt-1 w-full min-h-[42px] rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-[#10234F] focus:border-[#1D4E89] focus:outline-none dark:border-[#E5B52E]/30 dark:bg-[#172B4D] dark:text-white"
+                        />
+                      </div>
+
+                      {orderError && (
+                        <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-medium text-rose-700 sm:col-span-3">
+                          {orderError}
+                        </p>
+                      )}
+
+                      <div className="sm:col-span-3">
+                        <button
+                          type="submit"
+                          disabled={orderSubmitting}
+                          className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#E5B52E] px-6 py-2.5 font-tamil text-sm font-bold text-[#10234F] shadow-sm transition-colors hover:bg-[#D4A017] disabled:opacity-60"
+                        >
+                          {orderSubmitting
+                            ? t('Submitting...', 'சமர்ப்பிக்கிறது...')
+                            : t('Submit Magazine Order', 'ஆர்டரைச் சமர்ப்பி')}
+                        </button>
+                      </div>
+                    </form>
+                  )}
                 </div>
               </div>
             </div>
