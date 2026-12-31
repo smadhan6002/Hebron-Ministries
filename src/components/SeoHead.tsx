@@ -84,6 +84,7 @@ export function SeoHead() {
 
     // Twitter Card
     upsertMetaTag('name', 'twitter:card', 'summary_large_image');
+    upsertMetaTag('name', 'twitter:url', canonicalUrl);
     upsertMetaTag('name', 'twitter:title', seo.title);
     upsertMetaTag('name', 'twitter:description', seo.description);
     upsertMetaTag('name', 'twitter:image', OG_IMAGE_URL);

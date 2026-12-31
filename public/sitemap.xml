@@ -1,80 +1,80 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://hebronministriesorg.vercel.app/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://hebronministries.org/</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://hebronministriesorg.vercel.app/about</loc>
+    <loc>https://hebronministries.org/about</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hebronministries.org/branches</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://hebronministriesorg.vercel.app/branches</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hebronministriesorg.vercel.app/services</loc>
+    <loc>https://hebronministries.org/services</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://hebronministriesorg.vercel.app/sermons</loc>
+    <loc>https://hebronministries.org/sermons</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://hebronministriesorg.vercel.app/songs</loc>
+    <loc>https://hebronministries.org/songs</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://hebronministriesorg.vercel.app/ministries</loc>
+    <loc>https://hebronministries.org/ministries</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://hebronministriesorg.vercel.app/publications</loc>
+    <loc>https://hebronministries.org/publications</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hebronministries.org/membership</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://hebronministriesorg.vercel.app/membership</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://hebronministriesorg.vercel.app/testimonies</loc>
+    <loc>https://hebronministries.org/testimonies</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://hebronministriesorg.vercel.app/prayer-request</loc>
+    <loc>https://hebronministries.org/prayer-request</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://hebronministriesorg.vercel.app/offering</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://hebronministries.org/offering</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://hebronministriesorg.vercel.app/contact</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://hebronministries.org/contact</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>

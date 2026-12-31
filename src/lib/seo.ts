@@ -3,7 +3,7 @@ import type { SiteLanguage } from '../context/LanguageContext';
 import type { PageId } from '../context/NavigationContext';
 import { CHURCH_INFO, PASTOR_INFO } from '../data/churchData';
 
-export const SITE_ORIGIN = 'https://hebronministriesorg.vercel.app';
+export const SITE_ORIGIN = 'https://hebronministries.org';
 export const OG_IMAGE_URL = `${SITE_ORIGIN}/og-image.png`;
 export const CHURCH_LOGO_URL = `${SITE_ORIGIN}/assets/aistudio/1599115761397_hcc_logo__2__cbfb01c2.png`;
 
@@ -46,7 +46,7 @@ const SEO_BY_PAGE: Record<PageId, BilingualSeoEntry> = {
       description:
         'Hebron Ministries and Hebron Castle Church in Nungambakkam, Chennai. Join Sunday worship services, Daily Manna promise words, Tamil Christian sermons, worship songs, and ministries.',
       keywords:
-        'Hebron Ministries, Hebron Castle Church, Hebron Ministries Chennai, Christian Church Nungambakkam, Tamil Christian Ministry, Church Prayer Services, Christian Worship, Christian Sermons',
+        'Hebron Ministries, Hebron Ministries India, Hebron Christian Ministries, Hebron Castle Church, Christian Ministry, Christian Worship, Daily Bible Promise, Christian Fellowship, Christian Events',
       breadcrumbName: 'Home',
     },
     ta: {
@@ -118,7 +118,7 @@ const SEO_BY_PAGE: Record<PageId, BilingualSeoEntry> = {
       description:
         'Watch biblical Christian sermons, Promise Word messages, and Sunday broadcasts by Bishop Rev. Dr. K. B. Edison and Pastor Richie Edison at Hebron Castle Church.',
       keywords:
-        'Christian Sermons, Tamil Christian Sermons, Hebron Castle Church Sermons, Bishop K B Edison Messages, Pastor Richie Edison',
+        'Bible Messages, Christian Sermons, Tamil Christian Sermons, Hebron Castle Church Sermons, Bishop K B Edison Messages, Pastor Richie Edison',
       breadcrumbName: 'Sermons',
     },
     ta: {
@@ -154,7 +154,7 @@ const SEO_BY_PAGE: Record<PageId, BilingualSeoEntry> = {
       description:
         'Explore Hebron Ministries fellowships including Fasting Prayer, Wednesday Family Prayer, Gideon Army, Deborah Army, Women’s Fellowship, Hebron Kingdom Kids, and Hospital & Care Ministry.',
       keywords:
-        'Hebron Ministries, Church Prayer Services, Prayer Meeting Chennai, Youth Ministry, Gideon Army, Deborah Army, Fasting Prayer, Tamil Christian Ministry',
+        'Church Ministries, Hebron Ministries, Christian Fellowship, Church Prayer Services, Prayer Meeting Chennai, Youth Ministry, Gideon Army, Deborah Army, Fasting Prayer',
       breadcrumbName: 'Our Ministries',
     },
     ta: {
@@ -172,7 +172,7 @@ const SEO_BY_PAGE: Record<PageId, BilingualSeoEntry> = {
       description:
         'Discover Christian books by Rev. Dr. K. B. Edison including Power of Tears and Oppatra namangal, Aayuthathari Hebron Magazine, and Hebron Literature Centre (HLC).',
       keywords:
-        'Hebron Literature Centre, Aayuthathari Magazine, Power of Tears K B Edison, Tamil Christian Books, Christian Literature Chennai',
+        'Hebron Magazine, Aayuthathari Magazine, Hebron Literature Centre, Power of Tears K B Edison, Tamil Christian Books, Christian Literature Chennai',
       breadcrumbName: 'Books & Magazine',
     },
     ta: {
