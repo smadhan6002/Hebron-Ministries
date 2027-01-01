@@ -42,9 +42,9 @@ interface BilingualSeoEntry {
 const SEO_BY_PAGE: Record<PageId, BilingualSeoEntry> = {
   home: {
     en: {
-      title: 'Hebron Ministries | Hebron Castle Church',
+      title: 'Hebron Ministries | Official Website – Hebron Castle Church, Chennai',
       description:
-        'Hebron Ministries and Hebron Castle Church in Nungambakkam, Chennai. Join Sunday worship services, Daily Manna promise words, Tamil Christian sermons, worship songs, and ministries.',
+        'Official website of Hebron Ministries (Hebron Castle Church), Nungambakkam, Chennai, India. Explore Sunday worship services, Bible messages, Daily Bible Promise, worship songs, Christian fellowship, ministries, and branch churches.',
       keywords:
         'Hebron Ministries, Hebron Ministries India, Hebron Christian Ministries, Hebron Castle Church, Christian Ministry, Christian Worship, Daily Bible Promise, Christian Fellowship, Christian Events',
       breadcrumbName: 'Home',
@@ -342,6 +342,21 @@ export function buildStructuredDataJsonLd(
     image: OG_IMAGE_URL,
     description:
       'A place of faith, worship, prayer and spiritual fellowship in Nungambakkam, Chennai, founded under Bishop Rev. Dr. K. B. Edison.',
+    disambiguatingDescription:
+      'Hebron Ministries (Hebron Castle Church) is a Christian church and ministry headquartered in Nungambakkam, Chennai, Tamil Nadu, India, led by Founder & Senior Pastor Bishop Rev. Dr. K. B. Edison, serving branch churches across Tamil Nadu and Andhra Pradesh.',
+    areaServed: [
+      { '@type': 'City', name: 'Chennai' },
+      { '@type': 'State', name: 'Tamil Nadu' },
+      { '@type': 'State', name: 'Andhra Pradesh' },
+      { '@type': 'Country', name: 'India' },
+    ],
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone,
+      contactType: 'church office',
+      areaServed: 'IN',
+      availableLanguage: ['en', 'ta'],
+    },
     telephone,
     address: {
       '@type': 'PostalAddress',
